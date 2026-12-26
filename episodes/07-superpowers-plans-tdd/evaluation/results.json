@@ -1,0 +1,799 @@
+{
+  "python": "3.13.3",
+  "pytest": "9.2.0",
+  "files": {
+    "a-no-skill/parser.py": {
+      "lines": 106,
+      "sha256": "e61b7b707d34da73b9150f51b9bfefce92a14df0c5563d809a091c9b68f1c712"
+    },
+    "a-no-skill/test_parser.py": {
+      "lines": 82,
+      "sha256": "8d9a216ac20d5d5dab73fb1b8e80aaf5040a55ac0441e373d678e6d551d76d3e"
+    },
+    "b-plans-and-tdd/parser.py": {
+      "lines": 57,
+      "sha256": "1776b77c9cb52d6e006e2c7458b61f0ee78270ff96d6c452d1fcabe2c55119f1"
+    },
+    "b-plans-and-tdd/test_parser.py": {
+      "lines": 71,
+      "sha256": "f29b9ede71f58e055d65fd0086e4f556efb0a016411fe00b76a411e30259c799"
+    },
+    "b-plans-and-tdd/plan.md": {
+      "lines": 87,
+      "sha256": "eca1e3c339435c0974c1b45f877a3aaa071ebc706b2d08fa7e858403d4ae3b25"
+    }
+  },
+  "cases": [
+    {
+      "id": "01",
+      "category": "규격",
+      "text": "두부300G*2 수량 2",
+      "expected": [
+        {
+          "name": "두부",
+          "size": "300g",
+          "quantity": 4,
+          "promo": null
+        }
+      ],
+      "A": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "두부",
+            "size": "300G",
+            "quantity": 4,
+            "promo": null
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "두부",
+            "size": "300G",
+            "quantity": 4,
+            "promo": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "02",
+      "category": "규격",
+      "text": "생수 500ml×6 수량 2",
+      "expected": [
+        {
+          "name": "생수",
+          "size": "500ml",
+          "quantity": 12,
+          "promo": null
+        }
+      ],
+      "A": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "생수",
+            "size": "500ml",
+            "quantity": 12,
+            "promo": null
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "생수",
+            "size": "500ml",
+            "quantity": 12,
+            "promo": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "03",
+      "category": "규격",
+      "text": "요거트 80g x 4",
+      "expected": [
+        {
+          "name": "요거트",
+          "size": "80g",
+          "quantity": 4,
+          "promo": null
+        }
+      ],
+      "A": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "요거트",
+            "size": "80g",
+            "quantity": 4,
+            "promo": null
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "요거트",
+            "size": "80g",
+            "quantity": 4,
+            "promo": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "04",
+      "category": "규격",
+      "text": "사과 1.5kg 수량 2",
+      "expected": [
+        {
+          "name": "사과",
+          "size": "1.5kg",
+          "quantity": 2,
+          "promo": null
+        }
+      ],
+      "A": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "사과",
+            "size": "1.5kg",
+            "quantity": 2,
+            "promo": null
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "사과",
+            "size": "1.5kg",
+            "quantity": 2,
+            "promo": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "05",
+      "category": "행사",
+      "text": "우유 900ml 1+1",
+      "expected": [
+        {
+          "name": "우유",
+          "size": "900ml",
+          "quantity": 2,
+          "promo": "1+1"
+        }
+      ],
+      "A": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "우유",
+            "size": "900ml",
+            "quantity": 2,
+            "promo": "1+1"
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "우유",
+            "size": "900ml",
+            "quantity": 2,
+            "promo": "1+1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06",
+      "category": "행사",
+      "text": "[1+1] 커피 250ml 수량 1",
+      "expected": [
+        {
+          "name": "커피",
+          "size": "250ml",
+          "quantity": 2,
+          "promo": "1+1"
+        }
+      ],
+      "A": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "커피",
+            "size": "250ml",
+            "quantity": 2,
+            "promo": "1+1"
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "커피",
+            "size": "250ml",
+            "quantity": 2,
+            "promo": "1+1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07",
+      "category": "행사",
+      "text": "탄산수 500ml 1+1 총 2개",
+      "expected": [
+        {
+          "name": "탄산수",
+          "size": "500ml",
+          "quantity": 2,
+          "promo": "1+1"
+        }
+      ],
+      "A": {
+        "status": "failed",
+        "actual": [
+          {
+            "name": "탄산수 총",
+            "size": "500ml",
+            "quantity": 4,
+            "promo": "1+1"
+          }
+        ]
+      },
+      "B": {
+        "status": "failed",
+        "actual": [
+          {
+            "name": "탄산수  총",
+            "size": "500ml",
+            "quantity": 4,
+            "promo": "1+1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "08",
+      "category": "행사",
+      "text": "1+1 두유 190ml 1+1",
+      "expected": [
+        {
+          "name": "두유",
+          "size": "190ml",
+          "quantity": 2,
+          "promo": "1+1"
+        }
+      ],
+      "A": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "두유",
+            "size": "190ml",
+            "quantity": 2,
+            "promo": "1+1"
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "두유",
+            "size": "190ml",
+            "quantity": 2,
+            "promo": "1+1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "09",
+      "category": "가격",
+      "text": "바나나 1.2kg 3,000원/kg",
+      "expected": [
+        {
+          "name": "바나나",
+          "size": "1.2kg",
+          "quantity": 1,
+          "promo": null
+        }
+      ],
+      "A": {
+        "status": "failed",
+        "actual": [
+          {
+            "name": "바나나 kg",
+            "size": "1.2kg",
+            "quantity": 1,
+            "promo": null
+          }
+        ]
+      },
+      "B": {
+        "status": "failed",
+        "actual": [
+          {
+            "name": "바나나  3,000원/kg",
+            "size": "1.2kg",
+            "quantity": 1,
+            "promo": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "10",
+      "category": "가격",
+      "text": "감자 2kg kg당 2,500원",
+      "expected": [
+        {
+          "name": "감자",
+          "size": "2kg",
+          "quantity": 1,
+          "promo": null
+        }
+      ],
+      "A": {
+        "status": "failed",
+        "actual": [
+          {
+            "name": "감자 kg당",
+            "size": "2kg",
+            "quantity": 1,
+            "promo": null
+          }
+        ]
+      },
+      "B": {
+        "status": "failed",
+        "actual": [
+          {
+            "name": "감자  kg당",
+            "size": "2kg",
+            "quantity": 1,
+            "promo": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "11",
+      "category": "가격",
+      "text": "양파 1kg 2 3,000 6,000",
+      "expected": [
+        {
+          "name": "양파",
+          "size": "1kg",
+          "quantity": 2,
+          "promo": null
+        }
+      ],
+      "A": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "양파",
+            "size": "1kg",
+            "quantity": 2,
+            "promo": null
+          }
+        ]
+      },
+      "B": {
+        "status": "failed",
+        "actual": [
+          {
+            "name": "양파  2",
+            "size": "1kg",
+            "quantity": 1,
+            "promo": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "12",
+      "category": "가격",
+      "text": "쌀 10kg 수량 1 29,900원",
+      "expected": [
+        {
+          "name": "쌀",
+          "size": "10kg",
+          "quantity": 1,
+          "promo": null
+        }
+      ],
+      "A": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "쌀",
+            "size": "10kg",
+            "quantity": 1,
+            "promo": null
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "쌀",
+            "size": "10kg",
+            "quantity": 1,
+            "promo": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "13",
+      "category": "제외",
+      "text": "종량제봉투 20L 수량 3",
+      "expected": [],
+      "A": {
+        "status": "passed",
+        "actual": []
+      },
+      "B": {
+        "status": "passed",
+        "actual": []
+      }
+    },
+    {
+      "id": "14",
+      "category": "제외",
+      "text": "새벽배송비 3,000원",
+      "expected": [],
+      "A": {
+        "status": "passed",
+        "actual": []
+      },
+      "B": {
+        "status": "passed",
+        "actual": []
+      }
+    },
+    {
+      "id": "15",
+      "category": "제외",
+      "text": "회원할인 -1,200원",
+      "expected": [],
+      "A": {
+        "status": "passed",
+        "actual": []
+      },
+      "B": {
+        "status": "passed",
+        "actual": []
+      }
+    },
+    {
+      "id": "16",
+      "category": "제외",
+      "text": "두부 300g\n행사할인 -500\n배송비 0원\n소금 1kg",
+      "expected": [
+        {
+          "name": "두부",
+          "size": "300g",
+          "quantity": 1,
+          "promo": null
+        },
+        {
+          "name": "소금",
+          "size": "1kg",
+          "quantity": 1,
+          "promo": null
+        }
+      ],
+      "A": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "두부",
+            "size": "300g",
+            "quantity": 1,
+            "promo": null
+          },
+          {
+            "name": "소금",
+            "size": "1kg",
+            "quantity": 1,
+            "promo": null
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "두부",
+            "size": "300g",
+            "quantity": 1,
+            "promo": null
+          },
+          {
+            "name": "소금",
+            "size": "1kg",
+            "quantity": 1,
+            "promo": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "17",
+      "category": "상품명",
+      "text": "대파맛 과자 70g",
+      "expected": [
+        {
+          "name": "대파맛 과자",
+          "size": "70g",
+          "quantity": 1,
+          "promo": null
+        }
+      ],
+      "A": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "대파맛 과자",
+            "size": "70g",
+            "quantity": 1,
+            "promo": null
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "대파맛 과자",
+            "size": "70g",
+            "quantity": 1,
+            "promo": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "18",
+      "category": "상품명",
+      "text": "대파 1단\n대파맛 과자 70g",
+      "expected": [
+        {
+          "name": "대파",
+          "size": "1단",
+          "quantity": 1,
+          "promo": null
+        },
+        {
+          "name": "대파맛 과자",
+          "size": "70g",
+          "quantity": 1,
+          "promo": null
+        }
+      ],
+      "A": {
+        "status": "failed",
+        "actual": [
+          {
+            "name": "대파",
+            "size": null,
+            "quantity": 1,
+            "promo": null
+          },
+          {
+            "name": "대파맛 과자",
+            "size": "70g",
+            "quantity": 1,
+            "promo": null
+          }
+        ]
+      },
+      "B": {
+        "status": "failed",
+        "actual": [
+          {
+            "name": "대파 1단",
+            "size": null,
+            "quantity": 1,
+            "promo": null
+          },
+          {
+            "name": "대파맛 과자",
+            "size": "70g",
+            "quantity": 1,
+            "promo": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "19",
+      "category": "상품명",
+      "text": "비타민C 음료 100ml 수량 3",
+      "expected": [
+        {
+          "name": "비타민C 음료",
+          "size": "100ml",
+          "quantity": 3,
+          "promo": null
+        }
+      ],
+      "A": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "비타민C 음료",
+            "size": "100ml",
+            "quantity": 3,
+            "promo": null
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "비타민C 음료",
+            "size": "100ml",
+            "quantity": 3,
+            "promo": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "20",
+      "category": "상품명",
+      "text": "100% 사과주스 1L",
+      "expected": [
+        {
+          "name": "100% 사과주스",
+          "size": "1L",
+          "quantity": 1,
+          "promo": null
+        }
+      ],
+      "A": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "100% 사과주스",
+            "size": "1L",
+            "quantity": 1,
+            "promo": null
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "100% 사과주스",
+            "size": "1L",
+            "quantity": 1,
+            "promo": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "21",
+      "category": "잡음",
+      "text": "",
+      "expected": [],
+      "A": {
+        "status": "passed",
+        "actual": []
+      },
+      "B": {
+        "status": "passed",
+        "actual": []
+      }
+    },
+    {
+      "id": "22",
+      "category": "잡음",
+      "text": " \n---\n***\n1,000\n??\n",
+      "expected": [],
+      "A": {
+        "status": "passed",
+        "actual": []
+      },
+      "B": {
+        "status": "passed",
+        "actual": []
+      }
+    },
+    {
+      "id": "23",
+      "category": "잡음",
+      "text": "상품명 수량 금액\n우유 1L\n합계 2,800원",
+      "expected": [
+        {
+          "name": "우유",
+          "size": "1L",
+          "quantity": 1,
+          "promo": null
+        }
+      ],
+      "A": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "우유",
+            "size": "1L",
+            "quantity": 1,
+            "promo": null
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "actual": [
+          {
+            "name": "우유",
+            "size": "1L",
+            "quantity": 1,
+            "promo": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "24",
+      "category": "잡음",
+      "text": "���\n달걀 10구 수량 2\n\n* * *",
+      "expected": [
+        {
+          "name": "달걀",
+          "size": "10구",
+          "quantity": 2,
+          "promo": null
+        }
+      ],
+      "A": {
+        "status": "failed",
+        "actual": [
+          {
+            "name": "달걀",
+            "size": null,
+            "quantity": 20,
+            "promo": null
+          }
+        ]
+      },
+      "B": {
+        "status": "failed",
+        "actual": [
+          {
+            "name": "달걀 10구",
+            "size": null,
+            "quantity": 2,
+            "promo": null
+          }
+        ]
+      }
+    }
+  ]
+}

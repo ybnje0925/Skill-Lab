@@ -1,0 +1,2599 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>화요배전소 | 성산동 스페셜티 로스터리 원두 정기구독</title>
+  <meta name="description" content="서울 성산동 화요배전소에서 매주 화요일 주문량만큼만 볶아 수요일에 보내드리는 스페셜티 원두 정기구독 서비스입니다.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       화요배전소 Design System Tokens
+       Palette rooted in cobalt-enamel drum roaster, cupping porcelain,
+       deep indigo ink, and raw green-bean botanical green.
+       ========================================================================== */
+    :root {
+      --color-porcelain: #F4F7FB;
+      --color-surface: #FFFFFF;
+      --color-ink: #0E1C36;
+      --color-slate: #4B5D7A;
+      --color-cobalt: #163E8C;
+      --color-cobalt-hover: #0F2E6B;
+      --color-botanical: #1F6B4E;
+      --color-botanical-tint: #E7F3EE;
+      --color-cobalt-tint: #E8EEF8;
+      --color-rule: #D3DCE8;
+      --color-rule-strong: #9EB0C9;
+      --color-error: #B3261E;
+      --color-error-tint: #FDECEB;
+
+      --font-display: 'Hahmlet', 'Batang', Georgia, serif;
+      --font-body: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.5rem;
+      --space-6: 2rem;
+      --space-7: 3rem;
+      --space-8: 4.5rem;
+      --space-9: 6.5rem;
+
+      --radius-sharp: 2px;
+      --radius-control: 6px;
+      --radius-stage: 16px;
+
+      --container-max: 1160px;
+      --measure-prose: 56ch;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--color-ink);
+      background-color: var(--color-porcelain);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: var(--color-cobalt);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+    }
+
+    a:hover {
+      color: var(--color-cobalt-hover);
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--color-cobalt);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: var(--space-4);
+      top: -100px;
+      z-index: 100;
+      padding: var(--space-3) var(--space-4);
+      background: var(--color-cobalt);
+      color: var(--color-surface);
+      border-radius: var(--radius-control);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      top: var(--space-4);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--space-5);
+    }
+
+    /* ==========================================================================
+       Header Navigation
+       ========================================================================== */
+    .site-header {
+      border-bottom: 1px solid var(--color-rule);
+      background-color: var(--color-porcelain);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-5);
+      min-height: 76px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--color-ink);
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.03em;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-6);
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-link {
+      color: var(--color-ink);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding-block: var(--space-2);
+    }
+
+    .nav-link:hover {
+      color: var(--color-cobalt);
+      text-decoration: underline;
+    }
+
+    .nav-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0.5rem 1.15rem;
+      background-color: var(--color-cobalt);
+      color: var(--color-surface);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-radius: var(--radius-control);
+      transition: background-color 140ms ease;
+    }
+
+    .nav-action:hover {
+      background-color: var(--color-cobalt-hover);
+      color: var(--color-surface);
+    }
+
+    /* ==========================================================================
+       Hero: Asymmetric Split with Bold Cobalt Specimen Stage
+       ========================================================================== */
+    .hero-band {
+      padding-block: var(--space-7) var(--space-8);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-7);
+      align-items: center;
+    }
+
+    .hero-copy {
+      max-width: 520px;
+    }
+
+    .hero-title {
+      margin: 0 0 var(--space-5);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.25rem, 4.4vw, 3.55rem);
+      line-height: 1.2;
+      letter-spacing: -0.035em;
+      color: var(--color-ink);
+    }
+
+    .hero-lead {
+      margin: 0 0 var(--space-6);
+      max-width: 44ch;
+      font-size: 1.06rem;
+      line-height: 1.75;
+      color: var(--color-slate);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-4);
+      margin-bottom: var(--space-7);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0.75rem 1.6rem;
+      border: 0;
+      border-radius: var(--radius-control);
+      background-color: var(--color-cobalt);
+      color: var(--color-surface);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-cobalt-hover);
+      color: var(--color-surface);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0.75rem 1.25rem;
+      border: 1.5px solid var(--color-rule-strong);
+      border-radius: var(--radius-control);
+      background-color: transparent;
+      color: var(--color-ink);
+      font-size: 0.98rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--color-cobalt);
+      background-color: var(--color-surface);
+      color: var(--color-cobalt);
+    }
+
+    .next-roast-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--color-rule);
+    }
+
+    .roast-fact-label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--color-slate);
+      margin-bottom: 0.2rem;
+    }
+
+    .roast-fact-value {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--color-ink);
+    }
+
+    /* Bold Focal Point: Cobalt Enamel Specimen Stage */
+    .bag-stage {
+      background-color: var(--color-cobalt);
+      color: var(--color-surface);
+      border-radius: var(--radius-stage);
+      padding: var(--space-6) var(--space-6) var(--space-5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: stage-settle 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes stage-settle {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .bag-stage-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+      font-size: 0.88rem;
+      color: #D2DEF4;
+    }
+
+    .bag-stage-batch {
+      font-weight: 600;
+      color: var(--color-surface);
+    }
+
+    .bag-figure {
+      width: 100%;
+      max-width: 332px;
+      margin: 0 auto var(--space-5);
+    }
+
+    .bag-svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .bag-label-group {
+      transform-origin: 180px 255px;
+    }
+
+    .bag-label-group.is-stamping {
+      animation: label-stamp 220ms cubic-bezier(0.2, 0.85, 0.3, 1);
+    }
+
+    @keyframes label-stamp {
+      0% {
+        opacity: 0.55;
+        transform: scale(0.975);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .bag-switcher {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+      padding-top: var(--space-4);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .bag-switch-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius-control);
+      background-color: transparent;
+      color: #DCE6F7;
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1.3;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .bag-switch-btn:hover {
+      border-color: var(--color-surface);
+      color: var(--color-surface);
+    }
+
+    .bag-switch-btn[aria-pressed="true"] {
+      background-color: var(--color-surface);
+      border-color: var(--color-surface);
+      color: var(--color-cobalt);
+      font-weight: 600;
+    }
+
+    .bag-switch-btn:focus-visible {
+      outline-color: var(--color-surface);
+    }
+
+    /* ==========================================================================
+       Section 2: Cupping Sheet (Interactive Bean Ledger)
+       ========================================================================== */
+    .cupping-band {
+      background-color: var(--color-surface);
+      border-top: 1px solid var(--color-rule);
+      border-bottom: 1px solid var(--color-rule);
+      padding-block: var(--space-8);
+    }
+
+    .section-intro {
+      max-width: 60ch;
+      margin-bottom: var(--space-6);
+    }
+
+    .section-heading {
+      margin: 0 0 var(--space-3);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+      line-height: 1.28;
+      letter-spacing: -0.03em;
+      color: var(--color-ink);
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--color-slate);
+      line-height: 1.72;
+    }
+
+    .cupping-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: var(--space-7);
+      align-items: start;
+    }
+
+    .lot-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1.5px solid var(--color-ink);
+    }
+
+    .lot-row-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--color-rule);
+      padding: var(--space-5) var(--space-4);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-2) var(--space-4);
+      align-items: center;
+      transition: background-color 140ms ease;
+    }
+
+    .lot-row-btn:hover {
+      background-color: var(--color-porcelain);
+    }
+
+    .lot-row-btn[aria-selected="true"] {
+      background-color: var(--color-cobalt-tint);
+      border-left: 4px solid var(--color-cobalt);
+      padding-left: calc(var(--space-4) - 4px);
+    }
+
+    .lot-row-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.12rem;
+      color: var(--color-ink);
+      letter-spacing: -0.02em;
+    }
+
+    .lot-row-price {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-cobalt);
+      white-space: nowrap;
+    }
+
+    .lot-row-meta {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-4);
+      font-size: 0.9rem;
+      color: var(--color-slate);
+    }
+
+    .lot-roast-tag {
+      color: var(--color-botanical);
+      font-weight: 600;
+    }
+
+    /* Right side Cupping Sheet Specimen */
+    .cupping-sheet {
+      background-color: var(--color-porcelain);
+      border: 1px solid var(--color-rule);
+      border-radius: var(--radius-control);
+      padding: var(--space-6);
+    }
+
+    .sheet-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-4);
+      padding-bottom: var(--space-5);
+      border-bottom: 1px solid var(--color-rule);
+      margin-bottom: var(--space-5);
+    }
+
+    .sheet-lot-name {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.5rem;
+      line-height: 1.28;
+      letter-spacing: -0.025em;
+    }
+
+    .sheet-origin {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--color-slate);
+    }
+
+    .sheet-roast-badge {
+      display: inline-block;
+      padding: 0.32rem 0.72rem;
+      border-radius: var(--radius-sharp);
+      background-color: var(--color-botanical-tint);
+      color: var(--color-botanical);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .sheet-summary {
+      margin: 0 0 var(--space-5);
+      max-width: 54ch;
+      font-size: 0.98rem;
+      line-height: 1.72;
+      color: var(--color-ink);
+    }
+
+    .flavor-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 0 var(--space-5);
+      padding: 0;
+      list-style: none;
+    }
+
+    .flavor-tag {
+      padding: 0.3rem 0.75rem;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-rule-strong);
+      border-radius: var(--radius-sharp);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--color-ink);
+    }
+
+    .sensory-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4) var(--space-6);
+      margin-bottom: var(--space-5);
+      padding: var(--space-4) var(--space-5);
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-rule);
+      border-radius: var(--radius-sharp);
+    }
+
+    .sensory-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .sensory-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+    }
+
+    .sensory-name {
+      font-weight: 600;
+      color: var(--color-ink);
+    }
+
+    .sensory-score {
+      color: var(--color-slate);
+    }
+
+    .sensory-bars {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .sensory-segment {
+      height: 7px;
+      border-radius: 1px;
+      background-color: var(--color-rule);
+    }
+
+    .sensory-segment.is-filled {
+      background-color: var(--color-cobalt);
+    }
+
+    .spec-table {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+      padding-block: var(--space-4);
+      border-top: 1px solid var(--color-rule);
+      border-bottom: 1px solid var(--color-rule);
+      margin-bottom: var(--space-5);
+    }
+
+    .spec-key {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--color-slate);
+      margin-bottom: 0.2rem;
+    }
+
+    .spec-val {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--color-ink);
+    }
+
+    .brew-guide {
+      margin: 0 0 var(--space-5);
+      font-size: 0.92rem;
+      color: var(--color-slate);
+    }
+
+    .brew-guide strong {
+      color: var(--color-ink);
+      font-weight: 600;
+      margin-right: 0.45rem;
+    }
+
+    /* ==========================================================================
+       Section 3: Weekly Roasting Timeline (Chronological Sequence)
+       ========================================================================== */
+    .schedule-band {
+      padding-block: var(--space-8);
+    }
+
+    .schedule-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: var(--space-7);
+      align-items: end;
+      margin-bottom: var(--space-6);
+    }
+
+    .curve-panel {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-rule);
+      border-radius: var(--radius-control);
+      padding: var(--space-4) var(--space-5);
+      min-width: 0;
+    }
+
+    .curve-panel svg,
+    .roastery-map-box svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .curve-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-3);
+      margin-bottom: var(--space-3);
+      font-size: 0.86rem;
+      color: var(--color-slate);
+    }
+
+    .curve-caption strong {
+      color: var(--color-ink);
+      font-weight: 600;
+    }
+
+    .timeline-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-6);
+      list-style: none;
+      margin: 0;
+      padding: var(--space-6) 0 0;
+      border-top: 1.5px solid var(--color-ink);
+    }
+
+    .timeline-day {
+      display: inline-block;
+      margin-bottom: var(--space-3);
+      padding: 0.22rem 0.65rem;
+      background-color: var(--color-cobalt);
+      color: var(--color-surface);
+      border-radius: var(--radius-sharp);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .timeline-title {
+      margin: 0 0 var(--space-2);
+      font-family: var(--font-display);
+      font-size: 1.16rem;
+      font-weight: 600;
+      color: var(--color-ink);
+      letter-spacing: -0.02em;
+    }
+
+    .timeline-text {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--color-slate);
+      line-height: 1.68;
+      max-width: 34ch;
+    }
+
+    /* ==========================================================================
+       Section 4: Subscription Configurator & Live Order Slip
+       ========================================================================== */
+    .subscribe-band {
+      background-color: var(--color-surface);
+      border-top: 1px solid var(--color-rule);
+      border-bottom: 1px solid var(--color-rule);
+      padding-block: var(--space-8);
+    }
+
+    .config-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-7);
+      align-items: start;
+    }
+
+    .config-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    .option-group {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    .option-legend {
+      width: 100%;
+      padding: 0 0 var(--space-3);
+      margin-bottom: var(--space-3);
+      border-bottom: 1px solid var(--color-rule);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.08rem;
+      color: var(--color-ink);
+      letter-spacing: -0.02em;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+
+    .choice-grid--three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .choice-option {
+      position: relative;
+    }
+
+    .choice-input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .choice-label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-height: 64px;
+      padding: var(--space-4);
+      border: 1.5px solid var(--color-rule);
+      border-radius: var(--radius-control);
+      background-color: var(--color-porcelain);
+      cursor: pointer;
+      transition: border-color 130ms ease, background-color 130ms ease;
+    }
+
+    .choice-label:hover {
+      border-color: var(--color-rule-strong);
+      background-color: var(--color-surface);
+    }
+
+    .choice-input:checked + .choice-label {
+      border-color: var(--color-cobalt);
+      background-color: var(--color-cobalt-tint);
+    }
+
+    .choice-input:focus-visible + .choice-label {
+      outline: 2.5px solid var(--color-cobalt);
+      outline-offset: 2px;
+    }
+
+    .choice-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-2);
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--color-ink);
+    }
+
+    .choice-accent {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--color-botanical);
+      white-space: nowrap;
+    }
+
+    .choice-sub {
+      font-size: 0.85rem;
+      color: var(--color-slate);
+      line-height: 1.45;
+    }
+
+    .grind-note {
+      margin: var(--space-3) 0 0;
+      padding: 0.65rem 0.9rem;
+      background-color: var(--color-porcelain);
+      border-left: 3px solid var(--color-botanical);
+      font-size: 0.88rem;
+      color: var(--color-slate);
+    }
+
+    /* Sticky Batch Order Slip */
+    .order-slip {
+      position: sticky;
+      top: var(--space-5);
+      background-color: var(--color-porcelain);
+      border: 1.5px solid var(--color-ink);
+      border-radius: var(--radius-sharp);
+      padding: var(--space-6);
+    }
+
+    .slip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-3);
+      padding-bottom: var(--space-4);
+      border-bottom: 1.5px solid var(--color-ink);
+      margin-bottom: var(--space-4);
+    }
+
+    .slip-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.24rem;
+      letter-spacing: -0.02em;
+    }
+
+    .slip-date {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--color-cobalt);
+    }
+
+    .slip-rows {
+      margin: 0 0 var(--space-4);
+      padding: 0 0 var(--space-4);
+      border-bottom: 1px dashed var(--color-rule-strong);
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .slip-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-4);
+      font-size: 0.92rem;
+    }
+
+    .slip-row dt {
+      color: var(--color-slate);
+    }
+
+    .slip-row dd {
+      margin: 0;
+      font-weight: 600;
+      color: var(--color-ink);
+      text-align: right;
+    }
+
+    .slip-pricing {
+      margin: 0 0 var(--space-5);
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .price-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--color-slate);
+    }
+
+    .price-line--discount {
+      color: var(--color-botanical);
+      font-weight: 500;
+    }
+
+    .price-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: var(--space-3);
+      margin-top: var(--space-2);
+      border-top: 1px solid var(--color-rule-strong);
+    }
+
+    .price-total-label {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--color-ink);
+    }
+
+    .price-total-amount {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.55rem;
+      color: var(--color-cobalt);
+      letter-spacing: -0.02em;
+    }
+
+    .order-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--color-ink);
+    }
+
+    .field-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.6rem 0.8rem;
+      border: 1.5px solid var(--color-rule-strong);
+      border-radius: var(--radius-control);
+      background-color: var(--color-surface);
+      font-size: 0.95rem;
+      color: var(--color-ink);
+    }
+
+    .field-input:focus {
+      border-color: var(--color-cobalt);
+    }
+
+    .field-input[aria-invalid="true"] {
+      border-color: var(--color-error);
+      background-color: var(--color-error-tint);
+    }
+
+    .field-error {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--color-error);
+      font-weight: 500;
+      min-height: 1.2em;
+    }
+
+    .field-error:empty {
+      display: none;
+    }
+
+    .form-submit {
+      width: 100%;
+    }
+
+    .slip-policy {
+      margin: var(--space-3) 0 0;
+      font-size: 0.82rem;
+      color: var(--color-slate);
+      line-height: 1.55;
+    }
+
+    .confirmation-box {
+      padding: var(--space-5);
+      background-color: var(--color-surface);
+      border: 1.5px solid var(--color-botanical);
+      border-radius: var(--radius-control);
+    }
+
+    .confirmation-box[hidden] {
+      display: none;
+    }
+
+    .confirmation-title {
+      margin: 0 0 var(--space-3);
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--color-botanical);
+    }
+
+    .confirmation-detail {
+      margin: 0 0 var(--space-4);
+      font-size: 0.92rem;
+      color: var(--color-ink);
+      line-height: 1.65;
+    }
+
+    .confirmation-code {
+      margin: 0 0 var(--space-4);
+      padding: var(--space-3);
+      background-color: var(--color-botanical-tint);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-ink);
+    }
+
+    /* ==========================================================================
+       Section 5: Neighborhood Roastery & FAQ
+       ========================================================================== */
+    .local-band {
+      padding-block: var(--space-8);
+    }
+
+    .local-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: var(--space-7);
+      align-items: start;
+    }
+
+    .roastery-map-box {
+      margin-top: var(--space-5);
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-rule);
+      border-radius: var(--radius-control);
+      padding: var(--space-4);
+    }
+
+    .roastery-address-list {
+      margin: var(--space-5) 0 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .roastery-address-item {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr);
+      gap: var(--space-3);
+      font-size: 0.94rem;
+    }
+
+    .roastery-address-item dt {
+      color: var(--color-slate);
+      font-weight: 500;
+    }
+
+    .roastery-address-item dd {
+      margin: 0;
+      color: var(--color-ink);
+      font-weight: 500;
+    }
+
+    .faq-list {
+      border-top: 1.5px solid var(--color-ink);
+      margin-top: var(--space-5);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .faq-summary {
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-4) 0;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--color-ink);
+      cursor: pointer;
+    }
+
+    .faq-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--color-cobalt);
+      transition: transform 160ms ease;
+    }
+
+    .faq-item[open] .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      margin: 0 0 var(--space-5);
+      max-width: 54ch;
+      font-size: 0.94rem;
+      color: var(--color-slate);
+      line-height: 1.72;
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--color-ink);
+      color: #DCE5F2;
+      padding-block: var(--space-7);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-6);
+    }
+
+    .footer-brand {
+      margin: 0 0 var(--space-2);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--color-surface);
+    }
+
+    .footer-meta {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: #AEBFD9;
+    }
+
+    .footer-right {
+      font-size: 0.86rem;
+      color: #AEBFD9;
+      text-align: right;
+    }
+
+    /* ==========================================================================
+       Responsive Rules
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .cupping-layout,
+      .schedule-top,
+      .config-layout,
+      .local-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-6);
+      }
+
+      .hero-copy {
+        max-width: 100%;
+      }
+
+      .order-slip {
+        position: static;
+      }
+
+      .timeline-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-5);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding-inline: var(--space-4);
+      }
+
+      .header-inner {
+        min-height: 64px;
+        gap: var(--space-3);
+      }
+
+      .nav-list {
+        display: none;
+      }
+
+      .hero-band {
+        padding-block: var(--space-6) var(--space-7);
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .cupping-band,
+      .schedule-band,
+      .subscribe-band,
+      .local-band {
+        padding-block: var(--space-7);
+      }
+
+      .bag-stage {
+        padding: var(--space-5) var(--space-4);
+      }
+
+      .bag-switcher {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .choice-grid,
+      .choice-grid--three,
+      .sensory-grid,
+      .spec-table,
+      .next-roast-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .cupping-sheet,
+      .order-slip {
+        padding: var(--space-5) var(--space-4);
+      }
+
+      .footer-right {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .bag-stage,
+      .bag-label-group.is-stamping,
+      .faq-icon {
+        animation: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top" aria-label="화요배전소 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="4" fill="#163E8C"/>
+          <circle cx="16" cy="16" r="8.5" stroke="#FFFFFF" stroke-width="2"/>
+          <path d="M16 7.5C13.8 11.2 18.2 20.8 16 24.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">화요배전소</span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#lineup">이번 주 원두</a></li>
+          <li><a class="nav-link" href="#schedule">배전 일정</a></li>
+          <li><a class="nav-link" href="#roastery">성산동 작업실</a></li>
+        </ul>
+        <a class="nav-action" href="#subscribe">구독 신청하기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="top" class="hero-band">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">화요일 아침에 볶아<br>수요일 문 앞에 둡니다.</h1>
+          <p class="hero-lead">
+            성산동 5kg 주철 로스터기에서 매주 화요일 주문량만큼만 볶습니다.
+            갓 볶은 원두의 향이 가장 또렷한 배전 24시간 뒤, 택배나 동네 매장 픽업으로 받아보세요.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#subscribe">구독 원두 고르기</a>
+            <a class="btn-secondary" href="#lineup">이번 주 커핑 시트 보기</a>
+          </div>
+          <div class="next-roast-strip" aria-label="이번 주 로스팅 안내">
+            <div>
+              <span class="roast-fact-label">다음 배전일</span>
+              <span class="roast-fact-value" id="hero-roast-date">매주 화요일 오전 7시</span>
+            </div>
+            <div>
+              <span class="roast-fact-label">출고 및 매장 픽업</span>
+              <span class="roast-fact-value" id="hero-ship-date">매주 수요일 오전 10시</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Single Bold Focal Point: Interactive Coffee Bag Specimen -->
+        <div class="bag-stage" aria-label="이번 주 출고 봉투 미리보기">
+          <div class="bag-stage-header">
+            <span>이번 주 출고 봉투 미리보기</span>
+            <span class="bag-stage-batch" id="bag-batch-code">배치 51호</span>
+          </div>
+
+          <figure class="bag-figure">
+            <svg class="bag-svg" viewBox="0 0 360 436" fill="none" role="img" aria-labelledby="bag-svg-title">
+              <title id="bag-svg-title">화요배전소 원두 정기구독 봉투 라벨 미리보기</title>
+              <!-- Stand-up pouch base shadow line -->
+              <ellipse cx="180" cy="416" rx="134" ry="10" fill="#0B2352"/>
+              <!-- Side gussets -->
+              <path d="M52 54L68 24H292L308 54L320 392C320 404 310 412 298 412H62C50 412 40 404 40 392L52 54Z" fill="#E6ECF5"/>
+              <!-- Front bag panel -->
+              <path d="M68 24H292L302 396C302 405 295 412 286 412H74C65 412 58 405 58 396L68 24Z" fill="#FFFFFF"/>
+              <!-- Top heat-seal crimp strip -->
+              <rect x="68" y="24" width="224" height="24" fill="#EDF2F9"/>
+              <line x1="68" y1="30" x2="292" y2="30" stroke="#CBD6E6" stroke-width="1"/>
+              <line x1="68" y1="36" x2="292" y2="36" stroke="#CBD6E6" stroke-width="1"/>
+              <line x1="68" y1="42" x2="292" y2="42" stroke="#CBD6E6" stroke-width="1"/>
+              <line x1="68" y1="48" x2="292" y2="48" stroke="#BAC7DC" stroke-width="1.5"/>
+              <!-- Tear notches -->
+              <path d="M67 60L75 64L67 68Z" fill="#163E8C"/>
+              <path d="M293 60L285 64L293 68Z" fill="#163E8C"/>
+              <!-- Degassing valve -->
+              <circle cx="180" cy="82" r="11" fill="#F4F7FB" stroke="#BAC7DC" stroke-width="1.5"/>
+              <circle cx="180" cy="82" r="4.5" fill="#CBD6E6"/>
+
+              <!-- Printed Cotton-Paper Bag Label -->
+              <g id="bag-label-group" class="bag-label-group">
+                <rect x="82" y="114" width="196" height="270" rx="2" fill="#FFFFFF" stroke="#163E8C" stroke-width="2"/>
+                <rect x="82" y="114" width="196" height="32" fill="#163E8C"/>
+                <text x="94" y="135" fill="#FFFFFF" font-family="'Hahmlet', serif" font-size="12.5" font-weight="700">화요배전소</text>
+                <text id="svg-bag-roast-type" x="266" y="134" text-anchor="end" fill="#DCE6F7" font-family="'IBM Plex Sans KR', sans-serif" font-size="10.5" font-weight="600">약배전</text>
+
+                <!-- Dynamic Origin Emblem Frame -->
+                <rect x="94" y="158" width="172" height="74" fill="#F4F7FB" stroke="#D3DCE8" stroke-width="1"/>
+                <g id="svg-origin-art">
+                  <!-- Ethiopian coffee cherry branch motif (default) -->
+                  <path d="M126 218C144 198 168 188 228 176" stroke="#1F6B4E" stroke-width="2" stroke-linecap="round"/>
+                  <ellipse cx="156" cy="186" rx="14" ry="7" transform="rotate(-24 156 186)" fill="#1F6B4E"/>
+                  <ellipse cx="196" cy="197" rx="14" ry="7" transform="rotate(18 196 197)" fill="#1F6B4E"/>
+                  <circle cx="174" cy="196" r="6" fill="#163E8C"/>
+                  <circle cx="187" cy="184" r="5.5" fill="#163E8C"/>
+                  <circle cx="145" cy="208" r="5.5" fill="#163E8C"/>
+                  <circle cx="212" cy="179" r="5" fill="#163E8C"/>
+                </g>
+
+                <!-- Coffee Lot Title -->
+                <text id="svg-bag-country" x="94" y="254" fill="#1F6B4E" font-family="'IBM Plex Sans KR', sans-serif" font-size="11" font-weight="600">에티오피아 게데브</text>
+                <text id="svg-bag-name" x="94" y="278" fill="#0E1C36" font-family="'Hahmlet', serif" font-size="16.5" font-weight="700">예가체프 첼베사</text>
+
+                <!-- Flavor Notes -->
+                <line x1="94" y1="292" x2="266" y2="292" stroke="#D3DCE8" stroke-width="1"/>
+                <text id="svg-bag-notes" x="94" y="311" fill="#4B5D7A" font-family="'IBM Plex Sans KR', sans-serif" font-size="11.5" font-weight="500">흰 자스민, 백도, 얼그레이 홍차</text>
+
+                <!-- Roast Scale Indicator -->
+                <text x="94" y="336" fill="#4B5D7A" font-family="'IBM Plex Sans KR', sans-serif" font-size="10">배전도</text>
+                <g id="svg-roast-dots" transform="translate(134, 328)">
+                  <rect x="0" y="0" width="22" height="7" rx="1" fill="#163E8C"/>
+                  <rect x="26" y="0" width="22" height="7" rx="1" fill="#163E8C"/>
+                  <rect x="52" y="0" width="22" height="7" rx="1" fill="#D3DCE8"/>
+                  <rect x="78" y="0" width="22" height="7" rx="1" fill="#D3DCE8"/>
+                  <rect x="104" y="0" width="22" height="7" rx="1" fill="#D3DCE8"/>
+                </g>
+
+                <!-- Bottom Stamp Spec -->
+                <line x1="94" y1="352" x2="266" y2="352" stroke="#163E8C" stroke-width="1.2"/>
+                <text id="svg-bag-spec" x="94" y="372" fill="#0E1C36" font-family="'IBM Plex Sans KR', sans-serif" font-size="11" font-weight="600">200g, 홀빈</text>
+                <text id="svg-bag-date" x="266" y="372" text-anchor="end" fill="#163E8C" font-family="'IBM Plex Sans KR', sans-serif" font-size="10.5" font-weight="600">화요일 배전</text>
+              </g>
+            </svg>
+          </figure>
+
+          <div class="bag-switcher" role="group" aria-label="봉투 미리보기 원두 선택">
+            <button type="button" class="bag-switch-btn" data-bag-lot="chelbesa" aria-pressed="true">예가체프 첼베사</button>
+            <button type="button" class="bag-switch-btn" data-bag-lot="huila" aria-pressed="false">우일라 핑크버번</button>
+            <button type="button" class="bag-switch-btn" data-bag-lot="antigua" aria-pressed="false">안티구아 라폴리</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Cupping Sheet (Interactive Bean Lineup) -->
+    <section id="lineup" class="cupping-band" aria-labelledby="lineup-heading">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="lineup-heading" class="section-heading">이번 주 화요일에 볶는 원두</h2>
+          <p class="section-desc">
+            한 번에 많은 종류를 볶기보다 제철 생두 세 가지에 집중합니다.
+            매주 원두를 고르기 번거롭다면 세 산지를 번갈아 보내드리는 순환 구독을 선택할 수 있습니다.
+          </p>
+        </div>
+
+        <div class="cupping-layout">
+          <div class="lot-list" role="tablist" aria-label="원두 목록">
+            <button type="button" class="lot-row-btn" role="tab" id="tab-chelbesa" aria-selected="true" aria-controls="cupping-panel" data-lot="chelbesa">
+              <span class="lot-row-title">에티오피아 예가체프 첼베사</span>
+              <span class="lot-row-price">18,000원 / 200g</span>
+              <span class="lot-row-meta">
+                <span class="lot-roast-tag">약배전</span>
+                <span>워시드 가공</span>
+                <span>흰 자스민, 백도, 얼그레이</span>
+              </span>
+            </button>
+
+            <button type="button" class="lot-row-btn" role="tab" id="tab-huila" aria-selected="false" aria-controls="cupping-panel" data-lot="huila">
+              <span class="lot-row-title">콜롬비아 우일라 핑크버번</span>
+              <span class="lot-row-price">19,000원 / 200g</span>
+              <span class="lot-row-meta">
+                <span class="lot-roast-tag">중약배전</span>
+                <span>워시드 가공</span>
+                <span>붉은 자몽, 사탕수수, 청사과</span>
+              </span>
+            </button>
+
+            <button type="button" class="lot-row-btn" role="tab" id="tab-antigua" aria-selected="false" aria-controls="cupping-panel" data-lot="antigua">
+              <span class="lot-row-title">과테말라 안티구아 라폴리</span>
+              <span class="lot-row-price">17,500원 / 200g</span>
+              <span class="lot-row-meta">
+                <span class="lot-roast-tag">중배전</span>
+                <span>워시드 가공</span>
+                <span>구운 아몬드, 다크초콜릿, 카라멜</span>
+              </span>
+            </button>
+
+            <button type="button" class="lot-row-btn" role="tab" id="tab-rotation" aria-selected="false" aria-controls="cupping-panel" data-lot="rotation">
+              <span class="lot-row-title">로스터 추천 순환 구독</span>
+              <span class="lot-row-price">17,000원 / 200g</span>
+              <span class="lot-row-meta">
+                <span class="lot-roast-tag">약배전에서 중배전</span>
+                <span>매회 다른 싱글오리진</span>
+                <span>커핑 노트 동봉</span>
+              </span>
+            </button>
+          </div>
+
+          <div id="cupping-panel" class="cupping-sheet" role="tabpanel" aria-labelledby="tab-chelbesa" aria-live="polite">
+            <div class="sheet-head">
+              <div>
+                <h3 class="sheet-lot-name" id="sheet-name">에티오피아 예가체프 첼베사</h3>
+                <p class="sheet-origin" id="sheet-origin">에티오피아 게데브 지역, 해발 2,150m</p>
+              </div>
+              <span class="sheet-roast-badge" id="sheet-roast">약배전</span>
+            </div>
+
+            <p class="sheet-summary" id="sheet-summary">
+              차가 식을수록 흰 꽃 향과 복숭아의 깨끗한 단맛이 살아납니다.
+              산미가 날카롭지 않고 홍차처럼 부드럽게 이어져 아침 핸드드립으로 마시기 좋습니다.
+            </p>
+
+            <ul class="flavor-tags" id="sheet-flavors" aria-label="향미 노트">
+              <li class="flavor-tag">흰 자스민</li>
+              <li class="flavor-tag">백도</li>
+              <li class="flavor-tag">얼그레이 홍차</li>
+            </ul>
+
+            <div class="sensory-grid" id="sheet-sensory" aria-label="향미 균형 지표">
+              <div class="sensory-item">
+                <div class="sensory-head">
+                  <span class="sensory-name">산미</span>
+                  <span class="sensory-score">4 / 5</span>
+                </div>
+                <div class="sensory-bars" aria-hidden="true">
+                  <span class="sensory-segment is-filled"></span>
+                  <span class="sensory-segment is-filled"></span>
+                  <span class="sensory-segment is-filled"></span>
+                  <span class="sensory-segment is-filled"></span>
+                  <span class="sensory-segment"></span>
+                </div>
+              </div>
+              <div class="sensory-item">
+                <div class="sensory-head">
+                  <span class="sensory-name">단맛</span>
+                  <span class="sensory-score">4 / 5</span>
+                </div>
+                <div class="sensory-bars" aria-hidden="true">
+                  <span class="sensory-segment is-filled"></span>
+                  <span class="sensory-segment is-filled"></span>
+                  <span class="sensory-segment is-filled"></span>
+                  <span class="sensory-segment is-filled"></span>
+                  <span class="sensory-segment"></span>
+                </div>
+              </div>
+              <div class="sensory-item">
+                <div class="sensory-head">
+                  <span class="sensory-name">바디감</span>
+                  <span class="sensory-score">2 / 5</span>
+                </div>
+                <div class="sensory-bars" aria-hidden="true">
+                  <span class="sensory-segment is-filled"></span>
+                  <span class="sensory-segment is-filled"></span>
+                  <span class="sensory-segment"></span>
+                  <span class="sensory-segment"></span>
+                  <span class="sensory-segment"></span>
+                </div>
+              </div>
+              <div class="sensory-item">
+                <div class="sensory-head">
+                  <span class="sensory-name">여운</span>
+                  <span class="sensory-score">5 / 5</span>
+                </div>
+                <div class="sensory-bars" aria-hidden="true">
+                  <span class="sensory-segment is-filled"></span>
+                  <span class="sensory-segment is-filled"></span>
+                  <span class="sensory-segment is-filled"></span>
+                  <span class="sensory-segment is-filled"></span>
+                  <span class="sensory-segment is-filled"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="spec-table">
+              <div>
+                <span class="spec-key">품종</span>
+                <span class="spec-val" id="sheet-varietal">에티오피아 토착종</span>
+              </div>
+              <div>
+                <span class="spec-key">가공 방식</span>
+                <span class="spec-val" id="sheet-process">워시드 (수세식)</span>
+              </div>
+              <div>
+                <span class="spec-key">권장 음용 시점</span>
+                <span class="spec-val" id="sheet-rest">배전 후 4일부터 28일</span>
+              </div>
+            </div>
+
+            <p class="brew-guide" id="sheet-brew">
+              <strong>권장 레시피</strong>원두 18g, 물 290ml (92도), 2분 30초 핸드드립 추출
+            </p>
+
+            <button type="button" class="btn-primary" id="sheet-select-btn">이 원두로 구독 구성하기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Weekly Roasting Schedule (Genuine Chronological Sequence) -->
+    <section id="schedule" class="schedule-band" aria-labelledby="schedule-heading">
+      <div class="container">
+        <div class="schedule-top">
+          <div>
+            <h2 id="schedule-heading" class="section-heading">일주일에 딱 하루, 화요일에만 불을 켭니다</h2>
+            <p class="section-desc">
+              미리 볶아두고 재고에서 꺼내 보내지 않습니다.
+              월요일 밤 주문서를 모아 화요일 아침에 배전하고, 수요일에 모든 봉투를 비웁니다.
+            </p>
+          </div>
+
+          <div class="curve-panel">
+            <div class="curve-caption">
+              <strong>5kg 주철 드럼 배전 프로파일 예시</strong>
+              <span>총 배전 시간 10분 20초</span>
+            </div>
+            <svg viewBox="0 0 460 132" fill="none" role="img" aria-label="투입 온도 195도에서 터닝포인트 84도를 거쳐 1차 크랙 198도, 배출 207도로 이어지는 로스팅 온도 곡선">
+              <!-- Horizontal reference lines -->
+              <line x1="36" y1="22" x2="444" y2="22" stroke="#E5ECF5" stroke-width="1"/>
+              <line x1="36" y1="62" x2="444" y2="62" stroke="#E5ECF5" stroke-width="1"/>
+              <line x1="36" y1="102" x2="444" y2="102" stroke="#D3DCE8" stroke-width="1"/>
+              <!-- Temperature axis labels -->
+              <text x="4" y="26" fill="#4B5D7A" font-family="'IBM Plex Sans KR', sans-serif" font-size="10">210도</text>
+              <text x="4" y="66" fill="#4B5D7A" font-family="'IBM Plex Sans KR', sans-serif" font-size="10">150도</text>
+              <text x="10" y="106" fill="#4B5D7A" font-family="'IBM Plex Sans KR', sans-serif" font-size="10">80도</text>
+              <!-- Bean temperature curve -->
+              <path d="M40 34 C66 94, 92 98, 120 96 C192 88, 286 58, 366 34 C394 26, 418 22, 434 20" stroke="#163E8C" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Key checkpoints -->
+              <circle cx="40" cy="34" r="4" fill="#163E8C"/>
+              <circle cx="114" cy="96" r="4" fill="#4B5D7A"/>
+              <circle cx="366" cy="34" r="4.5" fill="#1F6B4E"/>
+              <circle cx="434" cy="20" r="4.5" fill="#163E8C"/>
+              <!-- Labels -->
+              <text x="48" y="29" fill="#0E1C36" font-family="'IBM Plex Sans KR', sans-serif" font-size="10" font-weight="600">투입 195도</text>
+              <text x="122" y="116" fill="#4B5D7A" font-family="'IBM Plex Sans KR', sans-serif" font-size="10">터닝포인트 1분 30초</text>
+              <text x="366" y="56" text-anchor="middle" fill="#1F6B4E" font-family="'IBM Plex Sans KR', sans-serif" font-size="10" font-weight="600">1차 크랙 8분 50초</text>
+              <text x="440" y="14" text-anchor="end" fill="#163E8C" font-family="'IBM Plex Sans KR', sans-serif" font-size="10" font-weight="600">배출 207도</text>
+            </svg>
+          </div>
+        </div>
+
+        <ol class="timeline-list">
+          <li>
+            <span class="timeline-day">월요일 밤 11시</span>
+            <h3 class="timeline-title">구독 수량 마감과 생두 선별</h3>
+            <p class="timeline-text">
+              이번 주 출고할 원두 수량을 확정하고, 배전에 들어가기 전 손으로 결점두를 골라냅니다.
+              건너뛰기나 분쇄도 변경도 이 시간 전까지 자유롭게 바꿀 수 있습니다.
+            </p>
+          </li>
+          <li>
+            <span class="timeline-day">화요일 오전 7시</span>
+            <h3 class="timeline-title">소량 배전과 당일 오후 커핑</h3>
+            <p class="timeline-text">
+              5kg 주철 드럼에 배치별 온도 곡선을 맞춰 볶습니다.
+              식힌 원두는 당일 오후 전량 커핑해 향미가 기준에 미치지 못한 배치는 출고하지 않습니다.
+            </p>
+          </li>
+          <li>
+            <span class="timeline-day">수요일 오전 10시</span>
+            <h3 class="timeline-title">택배 발송과 동네 매장 픽업</h3>
+            <p class="timeline-text">
+              아로마 밸브 봉투에 담아 택배로 발송합니다.
+              성산동 작업실로 직접 오시면 오전 11시부터 원두를 수령하고 필터커피 한 잔을 함께 드실 수 있습니다.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Section 4: Interactive Subscription Configurator -->
+    <section id="subscribe" class="subscribe-band" aria-labelledby="subscribe-heading">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="subscribe-heading" class="section-heading">내 커피 생활에 맞게 정기구독 구성하기</h2>
+          <p class="section-desc">
+            약정 기간은 없습니다. 원두와 분쇄도, 배송 주기를 고르면 오른쪽 주문서에서 회차당 금액과 첫 배전일을 바로 확인할 수 있습니다.
+          </p>
+        </div>
+
+        <div class="config-layout">
+          <div class="config-controls">
+            <!-- 1. Bean selection -->
+            <fieldset class="option-group">
+              <legend class="option-legend">원두 선택</legend>
+              <div class="choice-grid">
+                <div class="choice-option">
+                  <input class="choice-input" type="radio" name="lot" id="opt-lot-rotation" value="rotation" checked>
+                  <label class="choice-label" for="opt-lot-rotation">
+                    <span class="choice-main">
+                      <span>로스터 추천 순환</span>
+                      <span class="choice-accent">17,000원부터</span>
+                    </span>
+                    <span class="choice-sub">매회 가장 상태 좋은 제철 싱글오리진을 번갈아 발송</span>
+                  </label>
+                </div>
+
+                <div class="choice-option">
+                  <input class="choice-input" type="radio" name="lot" id="opt-lot-chelbesa" value="chelbesa">
+                  <label class="choice-label" for="opt-lot-chelbesa">
+                    <span class="choice-main">
+                      <span>예가체프 첼베사</span>
+                      <span class="choice-accent">18,000원부터</span>
+                    </span>
+                    <span class="choice-sub">약배전, 흰 자스민과 백도의 화사한 산미</span>
+                  </label>
+                </div>
+
+                <div class="choice-option">
+                  <input class="choice-input" type="radio" name="lot" id="opt-lot-huila" value="huila">
+                  <label class="choice-label" for="opt-lot-huila">
+                    <span class="choice-main">
+                      <span>우일라 핑크버번</span>
+                      <span class="choice-accent">19,000원부터</span>
+                    </span>
+                    <span class="choice-sub">중약배전, 붉은 자몽과 사탕수수의 또렷한 균형</span>
+                  </label>
+                </div>
+
+                <div class="choice-option">
+                  <input class="choice-input" type="radio" name="lot" id="opt-lot-antigua" value="antigua">
+                  <label class="choice-label" for="opt-lot-antigua">
+                    <span class="choice-main">
+                      <span>안티구아 라폴리</span>
+                      <span class="choice-accent">17,500원부터</span>
+                    </span>
+                    <span class="choice-sub">중배전, 구운 아몬드와 다크초콜릿의 묵직한 단맛</span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 2. Weight -->
+            <fieldset class="option-group">
+              <legend class="option-legend">용량 선택</legend>
+              <div class="choice-grid">
+                <div class="choice-option">
+                  <input class="choice-input" type="radio" name="weight" id="opt-weight-200" value="200" checked>
+                  <label class="choice-label" for="opt-weight-200">
+                    <span class="choice-main">
+                      <span>200g 한 봉투</span>
+                      <span class="choice-accent">약 13잔</span>
+                    </span>
+                    <span class="choice-sub">하루 한 잔 마시는 1인 홈카페 기준</span>
+                  </label>
+                </div>
+
+                <div class="choice-option">
+                  <input class="choice-input" type="radio" name="weight" id="opt-weight-500" value="500">
+                  <label class="choice-label" for="opt-weight-500">
+                    <span class="choice-main">
+                      <span>500g 대용량</span>
+                      <span class="choice-accent">12% 할인</span>
+                    </span>
+                    <span class="choice-sub">하루 두 잔 이상 또는 2인 가정, 소규모 작업실 기준</span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 3. Grind -->
+            <fieldset class="option-group">
+              <legend class="option-legend">분쇄도 선택</legend>
+              <div class="choice-grid">
+                <div class="choice-option">
+                  <input class="choice-input" type="radio" name="grind" id="opt-grind-whole" value="whole" checked>
+                  <label class="choice-label" for="opt-grind-whole">
+                    <span class="choice-main"><span>홀빈 (통원두)</span></span>
+                    <span class="choice-sub">그라인더로 추출 직전 직접 갈아 드시는 분</span>
+                  </label>
+                </div>
+
+                <div class="choice-option">
+                  <input class="choice-input" type="radio" name="grind" id="opt-grind-drip" value="drip">
+                  <label class="choice-label" for="opt-grind-drip">
+                    <span class="choice-main"><span>핸드드립용</span></span>
+                    <span class="choice-sub">V60, 칼리타, 클레버 등 종이 필터 드리퍼</span>
+                  </label>
+                </div>
+
+                <div class="choice-option">
+                  <input class="choice-input" type="radio" name="grind" id="opt-grind-espresso" value="espresso">
+                  <label class="choice-label" for="opt-grind-espresso">
+                    <span class="choice-main"><span>에스프레소용</span></span>
+                    <span class="choice-sub">가정용 반자동 머신 및 모카포트 추출</span>
+                  </label>
+                </div>
+
+                <div class="choice-option">
+                  <input class="choice-input" type="radio" name="grind" id="opt-grind-coldbrew" value="coldbrew">
+                  <label class="choice-label" for="opt-grind-coldbrew">
+                    <span class="choice-main"><span>콜드브루용</span></span>
+                    <span class="choice-sub">찬물 침출식 및 프렌치프레스 추출</span>
+                  </label>
+                </div>
+              </div>
+              <p class="grind-note" id="grind-tip">
+                분쇄 팁: 통원두 상태로 보관하면 배전 후 3주까지 향미 손실이 가장 적습니다.
+              </p>
+            </fieldset>
+
+            <!-- 4. Cadence -->
+            <fieldset class="option-group">
+              <legend class="option-legend">배송 주기</legend>
+              <div class="choice-grid choice-grid--three">
+                <div class="choice-option">
+                  <input class="choice-input" type="radio" name="cadence" id="opt-cadence-weekly" value="weekly">
+                  <label class="choice-label" for="opt-cadence-weekly">
+                    <span class="choice-main">
+                      <span>매주 수요일</span>
+                      <span class="choice-accent">10% 할인</span>
+                    </span>
+                    <span class="choice-sub">일주일마다 새로 배전</span>
+                  </label>
+                </div>
+
+                <div class="choice-option">
+                  <input class="choice-input" type="radio" name="cadence" id="opt-cadence-biweekly" value="biweekly" checked>
+                  <label class="choice-label" for="opt-cadence-biweekly">
+                    <span class="choice-main">
+                      <span>격주 수요일</span>
+                      <span class="choice-accent">7% 할인</span>
+                    </span>
+                    <span class="choice-sub">가장 많이 고르는 주기</span>
+                  </label>
+                </div>
+
+                <div class="choice-option">
+                  <input class="choice-input" type="radio" name="cadence" id="opt-cadence-monthly" value="monthly">
+                  <label class="choice-label" for="opt-cadence-monthly">
+                    <span class="choice-main">
+                      <span>4주마다 수요일</span>
+                      <span class="choice-accent">5% 할인</span>
+                    </span>
+                    <span class="choice-sub">한 달에 한 번 여유롭게</span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 5. Fulfillment -->
+            <fieldset class="option-group">
+              <legend class="option-legend">수령 방식</legend>
+              <div class="choice-grid">
+                <div class="choice-option">
+                  <input class="choice-input" type="radio" name="delivery" id="opt-delivery-parcel" value="parcel" checked>
+                  <label class="choice-label" for="opt-delivery-parcel">
+                    <span class="choice-main">
+                      <span>택배 배송</span>
+                      <span class="choice-accent">배송비 무료</span>
+                    </span>
+                    <span class="choice-sub">수요일 오전 출고, 보통 목요일 도착</span>
+                  </label>
+                </div>
+
+                <div class="choice-option">
+                  <input class="choice-input" type="radio" name="delivery" id="opt-delivery-pickup" value="pickup">
+                  <label class="choice-label" for="opt-delivery-pickup">
+                    <span class="choice-main">
+                      <span>성산동 매장 픽업</span>
+                      <span class="choice-accent">2,000원 추가 할인</span>
+                    </span>
+                    <span class="choice-sub">수령 시 오늘의 필터커피 1잔을 함께 드립니다</span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Sticky Live Order Slip -->
+          <aside class="order-slip" aria-labelledby="slip-heading">
+            <div class="slip-header">
+              <h3 id="slip-heading" class="slip-title">정기구독 주문서</h3>
+              <span class="slip-date" id="slip-roast-date">다음 주 화요일 배전</span>
+            </div>
+
+            <dl class="slip-rows">
+              <div class="slip-row">
+                <dt>선택 원두</dt>
+                <dd id="summary-lot">로스터 추천 순환</dd>
+              </div>
+              <div class="slip-row">
+                <dt>용량과 분쇄도</dt>
+                <dd id="summary-spec">200g, 홀빈 (통원두)</dd>
+              </div>
+              <div class="slip-row">
+                <dt>배송 주기</dt>
+                <dd id="summary-cadence">격주 수요일</dd>
+              </div>
+              <div class="slip-row">
+                <dt>수령 방식</dt>
+                <dd id="summary-delivery">택배 배송 (무료)</dd>
+              </div>
+              <div class="slip-row">
+                <dt>첫 수령 예정</dt>
+                <dd id="summary-arrival">다음 주 목요일 도착 예정</dd>
+              </div>
+            </dl>
+
+            <div class="slip-pricing" aria-live="polite">
+              <div class="price-line">
+                <span>원두 기본 금액</span>
+                <span id="price-base">17,000원</span>
+              </div>
+              <div class="price-line price-line--discount">
+                <span id="price-discount-label">격주 구독 할인 (7%)</span>
+                <span id="price-discount-val">-1,190원</span>
+              </div>
+              <div class="price-line price-line--discount" id="pickup-discount-row" hidden>
+                <span>성산동 매장 픽업 할인</span>
+                <span>-2,000원</span>
+              </div>
+              <div class="price-total">
+                <span class="price-total-label">회차당 결제 금액</span>
+                <span class="price-total-amount" id="price-final">15,810원</span>
+              </div>
+            </div>
+
+            <form id="subscription-form" class="order-form" novalidate>
+              <div class="field">
+                <label class="field-label" for="subscriber-name">받는 분 성함</label>
+                <input class="field-input" type="text" id="subscriber-name" name="name" autocomplete="name" placeholder="김민수" required>
+                <p class="field-error" id="error-name" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="subscriber-phone">휴대전화 번호</label>
+                <input class="field-input" type="tel" id="subscriber-phone" name="phone" autocomplete="tel" placeholder="010-1234-5678" required>
+                <p class="field-error" id="error-phone" role="alert"></p>
+              </div>
+
+              <div class="field" id="address-field">
+                <label class="field-label" for="subscriber-address">배송지 주소</label>
+                <input class="field-input" type="text" id="subscriber-address" name="address" autocomplete="street-address" placeholder="서울 마포구 성산로 00길 00, 302호" required>
+                <p class="field-error" id="error-address" role="alert"></p>
+              </div>
+
+              <div class="field" id="pickup-field" hidden>
+                <label class="field-label" for="pickup-window">매장 방문 예정 요일</label>
+                <select class="field-input" id="pickup-window" name="pickupWindow">
+                  <option value="수요일 오전 11시 이후">수요일 오전 11시 이후</option>
+                  <option value="목요일 오전 11시 이후">목요일 오전 11시 이후</option>
+                  <option value="주말 (토요일 또는 일요일)">주말 (토요일 또는 일요일)</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn-primary form-submit" id="submit-btn">정기배송 신청하기</button>
+            </form>
+
+            <div id="confirmation-box" class="confirmation-box" hidden tabindex="-1" aria-live="polite">
+              <h4 class="confirmation-title" id="confirmation-heading">정기배송 신청이 접수되었습니다</h4>
+              <p class="confirmation-detail" id="confirmation-detail"></p>
+              <p class="confirmation-code" id="confirmation-code"></p>
+              <button type="button" class="btn-secondary" id="edit-order-btn">신청 내용 수정하기</button>
+            </div>
+
+            <p class="slip-policy">
+              결제 안내 문자는 첫 배전 전날인 월요일 오전에 발송됩니다.
+              구독 해지와 건너뛰기는 문자 답장 한 번으로 바로 처리됩니다.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Neighborhood Roastery & FAQ -->
+    <section id="roastery" class="local-band" aria-labelledby="roastery-heading">
+      <div class="container local-grid">
+        <div>
+          <h2 id="roastery-heading" class="section-heading">성산동 작업실에서 직접 시음해 보세요</h2>
+          <p class="section-desc">
+            구독을 시작하기 전에 원두 맛이 궁금하다면 수요일부터 일요일 사이 작업실 카운터에 들러주세요.
+            이번 주 배전한 세 가지 원두를 핸드드립으로 내려드립니다.
+          </p>
+
+          <div class="roastery-map-box">
+            <svg viewBox="0 0 440 216" fill="none" role="img" aria-label="서울 마포구 성산로 4길 28 화요배전소 약도, 마포구청역 3번 출구에서 불광천 방향 도보 6분">
+              <rect width="440" height="216" fill="#F4F7FB"/>
+              <!-- Bulgwangcheon stream -->
+              <path d="M0 44 C115 36, 225 60, 440 26 L440 50 C225 84, 115 60, 0 68 Z" fill="#D4E3F6"/>
+              <text x="20" y="59" fill="#163E8C" font-family="'IBM Plex Sans KR', sans-serif" font-size="11" font-weight="600">불광천 산책로</text>
+              <!-- Roads -->
+              <path d="M98 64 L98 216" stroke="#FFFFFF" stroke-width="14"/>
+              <path d="M0 144 L440 144" stroke="#FFFFFF" stroke-width="16"/>
+              <path d="M262 56 L262 216" stroke="#FFFFFF" stroke-width="10"/>
+              <path d="M98 106 L342 106" stroke="#FFFFFF" stroke-width="9"/>
+              <!-- Road outlines -->
+              <line x1="91" y1="64" x2="91" y2="216" stroke="#CBD6E6" stroke-width="1"/>
+              <line x1="105" y1="64" x2="105" y2="216" stroke="#CBD6E6" stroke-width="1"/>
+              <line x1="0" y1="136" x2="440" y2="136" stroke="#CBD6E6" stroke-width="1"/>
+              <line x1="0" y1="152" x2="440" y2="152" stroke="#CBD6E6" stroke-width="1"/>
+              <!-- Walking route from station -->
+              <path d="M98 182 L98 106 L256 106" stroke="#1F6B4E" stroke-width="2.5" stroke-dasharray="5 5"/>
+              <!-- Station marker -->
+              <rect x="34" y="168" width="128" height="28" rx="4" fill="#0E1C36"/>
+              <text x="98" y="186" text-anchor="middle" fill="#FFFFFF" font-family="'IBM Plex Sans KR', sans-serif" font-size="11" font-weight="600">6호선 마포구청역 3번 출구</text>
+              <!-- Roastery pin -->
+              <rect x="234" y="82" width="126" height="44" rx="4" fill="#163E8C"/>
+              <text x="297" y="101" text-anchor="middle" fill="#FFFFFF" font-family="'Hahmlet', serif" font-size="12.5" font-weight="700">화요배전소</text>
+              <text x="297" y="117" text-anchor="middle" fill="#DCE6F7" font-family="'IBM Plex Sans KR', sans-serif" font-size="10">성산로 4길 28, 1층</text>
+              <!-- Walk time note -->
+              <text x="178" y="99" text-anchor="middle" fill="#1F6B4E" font-family="'IBM Plex Sans KR', sans-serif" font-size="10.5" font-weight="600">도보 6분</text>
+            </svg>
+          </div>
+
+          <dl class="roastery-address-list">
+            <div class="roastery-address-item">
+              <dt>주소</dt>
+              <dd>서울특별시 마포구 성산로 4길 28, 1층</dd>
+            </div>
+            <div class="roastery-address-item">
+              <dt>매장 영업</dt>
+              <dd>수요일부터 일요일, 오전 11시부터 오후 7시</dd>
+            </div>
+            <div class="roastery-address-item">
+              <dt>배전 작업</dt>
+              <dd>월요일과 화요일은 로스팅 전용일로 매장 휴무</dd>
+            </div>
+            <div class="roastery-address-item">
+              <dt>문의</dt>
+              <dd>02-324-0719 (수요일부터 일요일 응대)</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div>
+          <h2 class="section-heading">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary class="faq-summary">
+                <span>여행이나 출장이 있을 때 이번 주 배송만 건너뛸 수 있나요?</span>
+                <svg class="faq-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </summary>
+              <p class="faq-answer">
+                월요일 밤 11시 전까지 안내 문자에 "이번 주 건너뛰기"라고 답장하시면 해당 회차 결제와 배전을 즉시 보류합니다. 별도 위약금이나 횟수 제한은 없습니다.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span>원두를 받자마자 바로 내려 마셔도 괜찮나요?</span>
+                <svg class="faq-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </summary>
+              <p class="faq-answer">
+                화요일에 배전한 원두는 목요일에 도착했을 때 배전 후 48시간이 지난 상태입니다. 바로 드셔도 신선한 향을 즐길 수 있으며, 약배전 원두는 배전 후 4일에서 7일 사이 단맛과 향미가 가장 안정적으로 열립니다.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span>매장 픽업으로 신청했는데 수요일에 못 가면 어떻게 되나요?</span>
+                <svg class="faq-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </summary>
+              <p class="faq-answer">
+                해당 주 일요일 오후 7시까지 작업실 원두 선반에 성함으로 보관해 둡니다. 방문이 어려워지면 문자로 말씀해 주세요. 다음 주 수요일 택배 발송으로 전환해 드립니다.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span>구독 중간에 원두 종류나 분쇄도를 바꿀 수 있나요?</span>
+                <svg class="faq-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </summary>
+              <p class="faq-answer">
+                매주 일요일 저녁에 다음 주 배전 안내 문자를 보내드립니다. 그때 원두 변경이나 분쇄도 조정을 답장하시면 바로 다음 화요일 배치부터 반영합니다.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">화요배전소</p>
+        <p class="footer-meta">
+          서울특별시 마포구 성산로 4길 28, 1층<br>
+          대표 서정훈, 사업자등록번호 412-28-01947, 통신판매업신고 제2024-서울마포-1824호
+        </p>
+      </div>
+      <div class="footer-right">
+        <p class="footer-meta">
+          매주 화요일 배전, 수요일 출고<br>
+          화요배전소 성산동 작업실
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const LOTS = {
+        chelbesa: {
+          id: 'chelbesa',
+          shortName: '예가체프 첼베사',
+          fullName: '에티오피아 예가체프 첼베사',
+          countryLine: '에티오피아 게데브',
+          originDetail: '에티오피아 게데브 지역, 해발 2,150m',
+          roastLabel: '약배전',
+          roastLevel: 2,
+          price200: 18000,
+          summary: '차가 식을수록 흰 꽃 향과 복숭아의 깨끗한 단맛이 살아납니다. 산미가 날카롭지 않고 홍차처럼 부드럽게 이어져 아침 핸드드립으로 마시기 좋습니다.',
+          flavors: ['흰 자스민', '백도', '얼그레이 홍차'],
+          notesInline: '흰 자스민, 백도, 얼그레이 홍차',
+          sensory: { 산미: 4, 단맛: 4, 바디감: 2, 여운: 5 },
+          varietal: '에티오피아 토착종',
+          process: '워시드 (수세식)',
+          rest: '배전 후 4일부터 28일',
+          brew: '원두 18g, 물 290ml (92도), 2분 30초 핸드드립 추출',
+          artMarkup:
+            '<path d="M126 218C144 198 168 188 228 176" stroke="#1F6B4E" stroke-width="2" stroke-linecap="round"/>' +
+            '<ellipse cx="156" cy="186" rx="14" ry="7" transform="rotate(-24 156 186)" fill="#1F6B4E"/>' +
+            '<ellipse cx="196" cy="197" rx="14" ry="7" transform="rotate(18 196 197)" fill="#1F6B4E"/>' +
+            '<circle cx="174" cy="196" r="6" fill="#163E8C"/>' +
+            '<circle cx="187" cy="184" r="5.5" fill="#163E8C"/>' +
+            '<circle cx="145" cy="208" r="5.5" fill="#163E8C"/>' +
+            '<circle cx="212" cy="179" r="5" fill="#163E8C"/>'
+        },
+        huila: {
+          id: 'huila',
+          shortName: '우일라 핑크버번',
+          fullName: '콜롬비아 우일라 핑크버번',
+          countryLine: '콜롬비아 팔레스티나',
+          originDetail: '콜롬비아 우일라주 팔레스티나, 해발 1,850m',
+          roastLabel: '중약배전',
+          roastLevel: 3,
+          price200: 19000,
+          summary: '붉은 자몽의 상큼한 첫인상 뒤에 사탕수수의 맑은 단맛이 받쳐줍니다. 뜨거운 커피와 아이스 브루잉 모두 향이 또렷해 사계절 균형 있게 마시기 좋습니다.',
+          flavors: ['붉은 자몽', '사탕수수', '청사과'],
+          notesInline: '붉은 자몽, 사탕수수, 청사과',
+          sensory: { 산미: 4, 단맛: 5, 바디감: 3, 여운: 4 },
+          varietal: '핑크버번',
+          process: '워시드 (수세식)',
+          rest: '배전 후 3일부터 28일',
+          brew: '원두 18g, 물 280ml (91도), 2분 20초 핸드드립 추출',
+          artMarkup:
+            '<path d="M108 220 L152 178 L184 202 L214 170 L252 220 Z" fill="#E8EEF8" stroke="#163E8C" stroke-width="1.6"/>' +
+            '<path d="M132 220 L166 190 L200 220" stroke="#1F6B4E" stroke-width="1.8" fill="none"/>' +
+            '<circle cx="222" cy="174" r="8" fill="#1F6B4E"/>' +
+            '<line x1="108" y1="220" x2="252" y2="220" stroke="#163E8C" stroke-width="1.6"/>'
+        },
+        antigua: {
+          id: 'antigua',
+          shortName: '안티구아 라폴리',
+          fullName: '과테말라 안티구아 라폴리',
+          countryLine: '과테말라 안티구아',
+          originDetail: '과테말라 안티구아 밸리, 해발 1,600m',
+          roastLabel: '중배전',
+          roastLevel: 4,
+          price200: 17500,
+          summary: '화산 토양에서 자란 고소한 견과류 향과 다크초콜릿의 묵직한 질감이 특징입니다. 신맛을 부담스러워하는 분이나 우유를 섞어 라떼로 드시는 분께 권합니다.',
+          flavors: ['구운 아몬드', '다크초콜릿', '흑설탕 카라멜'],
+          notesInline: '구운 아몬드, 다크초콜릿, 카라멜',
+          sensory: { 산미: 2, 단맛: 4, 바디감: 5, 여운: 4 },
+          varietal: '버번, 카투라',
+          process: '워시드 (수세식)',
+          rest: '배전 후 2일부터 30일',
+          brew: '원두 20g, 물 280ml (89도), 2분 40초 추출 또는 에스프레소',
+          artMarkup:
+            '<rect x="114" y="170" width="132" height="50" rx="25" fill="#E8EEF8" stroke="#163E8C" stroke-width="1.6"/>' +
+            '<circle cx="152" cy="195" r="14" fill="#163E8C"/>' +
+            '<path d="M152 181 C148 189 156 201 152 209" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>' +
+            '<circle cx="206" cy="195" r="14" fill="#1F6B4E"/>' +
+            '<path d="M206 181 C202 189 210 201 206 209" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>'
+        },
+        rotation: {
+          id: 'rotation',
+          shortName: '로스터 추천 순환',
+          fullName: '로스터 추천 순환 구독',
+          countryLine: '화요배전소 시즌 셀렉션',
+          originDetail: '매주 커핑 점수 최상위 제철 싱글오리진 순환',
+          roastLabel: '약배전에서 중배전',
+          roastLevel: 3,
+          price200: 17000,
+          summary: '계절마다 햇생두가 들어오는 시점에 맞춰 가장 맛있는 산지를 로스터가 직접 골라 보내드립니다. 매 봉투마다 산지 정보와 추천 추출법을 적은 커핑 카드를 함께 넣습니다.',
+          flavors: ['제철 싱글오리진', '산지 순환 발송', '커핑 카드 동봉'],
+          notesInline: '제철 싱글오리진, 커핑 카드 동봉',
+          sensory: { 산미: 3, 단맛: 4, 바디감: 3, 여운: 4 },
+          varietal: '시즌별 단일 품종',
+          process: '워시드 및 내추럴 순환',
+          rest: '배전 후 3일부터 28일',
+          brew: '매주 동봉되는 종이 커핑 카드의 맞춤 레시피 참고',
+          artMarkup:
+            '<circle cx="180" cy="195" r="24" stroke="#163E8C" stroke-width="2" fill="#FFFFFF"/>' +
+            '<circle cx="180" cy="195" r="14" stroke="#1F6B4E" stroke-width="1.6" stroke-dasharray="4 3"/>' +
+            '<circle cx="180" cy="195" r="4" fill="#163E8C"/>' +
+            '<line x1="180" y1="195" x2="196" y2="181" stroke="#163E8C" stroke-width="2" stroke-linecap="round"/>'
+        }
+      };
+
+      const GRIND_META = {
+        whole: {
+          label: '홀빈 (통원두)',
+          shortLabel: '홀빈',
+          tip: '분쇄 팁: 통원두 상태로 보관하면 배전 후 3주까지 향미 손실이 가장 적습니다.'
+        },
+        drip: {
+          label: '핸드드립용',
+          shortLabel: '핸드드립',
+          tip: '분쇄 팁: 출고 직전 말코닉 EK43 그라인더로 종이 필터 드리퍼에 맞춰 분쇄합니다.'
+        },
+        espresso: {
+          label: '에스프레소용',
+          shortLabel: '에스프레소',
+          tip: '분쇄 팁: 가정용 반자동 머신 기준 25초에서 30초 추출에 맞춘 고운 입도입니다.'
+        },
+        coldbrew: {
+          label: '콜드브루용',
+          shortLabel: '콜드브루',
+          tip: '분쇄 팁: 원두 100g에 찬물 800ml를 넣고 냉장고에서 12시간 우리면 깔끔합니다.'
+        }
+      };
+
+      const CADENCE_META = {
+        weekly: { label: '매주 수요일', discountRate: 0.10, discountText: '매주 구독 할인 (10%)' },
+        biweekly: { label: '격주 수요일', discountRate: 0.07, discountText: '격주 구독 할인 (7%)' },
+        monthly: { label: '4주마다 수요일', discountRate: 0.05, discountText: '4주 구독 할인 (5%)' }
+      };
+
+      const state = {
+        bagLot: 'chelbesa',
+        lot: 'rotation',
+        weight: 200,
+        grind: 'whole',
+        cadence: 'biweekly',
+        delivery: 'parcel'
+      };
+
+      // Compute upcoming Tuesday roast date & Wednesday dispatch date
+      function computeScheduleDates() {
+        const now = new Date();
+        const day = now.getDay(); // 0 Sun, 1 Mon, 2 Tue...
+        let daysUntilTuesday = (2 - day + 7) % 7;
+        // If today is Tuesday or Monday after 23:00, move to next week's Tuesday
+        if (daysUntilTuesday === 0 || (day === 1 && now.getHours() >= 23)) {
+          daysUntilTuesday += 7;
+        }
+        const roastDate = new Date(now);
+        roastDate.setDate(now.getDate() + daysUntilTuesday);
+
+        const shipDate = new Date(roastDate);
+        shipDate.setDate(roastDate.getDate() + 1);
+
+        const arrivalDate = new Date(roastDate);
+        arrivalDate.setDate(roastDate.getDate() + 2);
+
+        const startOfYear = new Date(roastDate.getFullYear(), 0, 1);
+        const weekNum = Math.ceil(((roastDate - startOfYear) / 86400000 + startOfYear.getDay() + 1) / 7);
+
+        return {
+          batchCode: '배치 ' + weekNum + '호',
+          roastShort: (roastDate.getMonth() + 1) + '월 ' + roastDate.getDate() + '일 화요일',
+          shipShort: (shipDate.getMonth() + 1) + '월 ' + shipDate.getDate() + '일 수요일',
+          arrivalShort: (arrivalDate.getMonth() + 1) + '월 ' + arrivalDate.getDate() + '일 목요일'
+        };
+      }
+
+      const scheduleDates = computeScheduleDates();
+
+      // Populate dynamic dates
+      const heroRoastEl = document.getElementById('hero-roast-date');
+      const heroShipEl = document.getElementById('hero-ship-date');
+      const batchCodeEl = document.getElementById('bag-batch-code');
+      const slipRoastDateEl = document.getElementById('slip-roast-date');
+      if (heroRoastEl) heroRoastEl.textContent = scheduleDates.roastShort + ' 오전 7시';
+      if (heroShipEl) heroShipEl.textContent = scheduleDates.shipShort + ' 오전 10시';
+      if (batchCodeEl) batchCodeEl.textContent = scheduleDates.batchCode;
+      if (slipRoastDateEl) slipRoastDateEl.textContent = scheduleDates.roastShort + ' 배전';
+
+      // Format KRW
+      function formatWon(num) {
+        return Math.round(num).toLocaleString('ko-KR') + '원';
+      }
+
+      // Render Hero Bag SVG
+      const bagLabelGroup = document.getElementById('bag-label-group');
+      function updateBagSvg(lotKey, animate) {
+        const lot = LOTS[lotKey] || LOTS.chelbesa;
+        document.getElementById('svg-bag-roast-type').textContent = lot.roastLabel;
+        document.getElementById('svg-bag-country').textContent = lot.countryLine;
+        document.getElementById('svg-bag-name').textContent = lot.shortName;
+        document.getElementById('svg-bag-notes').textContent = lot.notesInline;
+        document.getElementById('svg-bag-spec').textContent = state.weight + 'g, ' + GRIND_META[state.grind].shortLabel;
+        document.getElementById('svg-bag-date').textContent = scheduleDates.roastShort.replace(' 화요일', '') + ' 배전';
+        document.getElementById('svg-origin-art').innerHTML = lot.artMarkup;
+
+        const dotsContainer = document.getElementById('svg-roast-dots');
+        const rects = dotsContainer.querySelectorAll('rect');
+        rects.forEach(function (rect, idx) {
+          rect.setAttribute('fill', idx < lot.roastLevel ? '#163E8C' : '#D3DCE8');
+        });
+
+        if (animate && bagLabelGroup) {
+          bagLabelGroup.classList.remove('is-stamping');
+          void bagLabelGroup.getBoundingClientRect();
+          bagLabelGroup.classList.add('is-stamping');
+        }
+      }
+
+      // Hero Bag Switcher buttons
+      const bagSwitchButtons = document.querySelectorAll('[data-bag-lot]');
+      bagSwitchButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const lotKey = btn.getAttribute('data-bag-lot');
+          state.bagLot = lotKey;
+          bagSwitchButtons.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          updateBagSvg(lotKey, true);
+        });
+      });
+
+      // Cupping Sheet Tabs
+      const lotTabs = document.querySelectorAll('[data-lot]');
+      const sheetPanel = document.getElementById('cupping-panel');
+      let activeCuppingLot = 'chelbesa';
+
+      function renderCuppingSheet(lotKey) {
+        const lot = LOTS[lotKey];
+        if (!lot) return;
+        activeCuppingLot = lotKey;
+
+        document.getElementById('sheet-name').textContent = lot.fullName;
+        document.getElementById('sheet-origin').textContent = lot.originDetail;
+        document.getElementById('sheet-roast').textContent = lot.roastLabel;
+        document.getElementById('sheet-summary').textContent = lot.summary;
+        document.getElementById('sheet-varietal').textContent = lot.varietal;
+        document.getElementById('sheet-process').textContent = lot.process;
+        document.getElementById('sheet-rest').textContent = lot.rest;
+
+        const brewEl = document.getElementById('sheet-brew');
+        brewEl.innerHTML = '<strong>권장 레시피</strong>' + lot.brew;
+
+        const flavorsEl = document.getElementById('sheet-flavors');
+        flavorsEl.innerHTML = lot.flavors
+          .map(function (f) { return '<li class="flavor-tag">' + f + '</li>'; })
+          .join('');
+
+        const sensoryEl = document.getElementById('sheet-sensory');
+        sensoryEl.innerHTML = Object.keys(lot.sensory)
+          .map(function (key) {
+            const score = lot.sensory[key];
+            let segments = '';
+            for (let i = 1; i <= 5; i += 1) {
+              segments += '<span class="sensory-segment' + (i <= score ? ' is-filled' : '') + '"></span>';
+            }
+            return (
+              '<div class="sensory-item">' +
+                '<div class="sensory-head">' +
+                  '<span class="sensory-name">' + key + '</span>' +
+                  '<span class="sensory-score">' + score + ' / 5</span>' +
+                '</div>' +
+                '<div class="sensory-bars" aria-hidden="true">' + segments + '</div>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        sheetPanel.setAttribute('aria-labelledby', 'tab-' + lotKey);
+      }
+
+      lotTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const lotKey = tab.getAttribute('data-lot');
+          lotTabs.forEach(function (t) {
+            t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+          });
+          renderCuppingSheet(lotKey);
+        });
+      });
+
+      // "이 원두로 구독 구성하기" button connects Cupping Sheet to Configurator
+      document.getElementById('sheet-select-btn').addEventListener('click', function () {
+        const targetRadio = document.getElementById('opt-lot-' + activeCuppingLot);
+        if (targetRadio) {
+          targetRadio.checked = true;
+          state.lot = activeCuppingLot;
+          updateOrderSlip();
+          updateBagSvg(activeCuppingLot, false);
+        }
+        document.getElementById('subscribe').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Subscription Configurator Logic
+      function updateOrderSlip() {
+        const lot = LOTS[state.lot];
+        const cadence = CADENCE_META[state.cadence];
+        const grind = GRIND_META[state.grind];
+
+        // 500g is 2.5x of 200g with 12% bulk discount rounded to nearest 100 won
+        const basePrice = state.weight === 500
+          ? Math.round((lot.price200 * 2.5 * 0.88) / 100) * 100
+          : lot.price200;
+
+        const cadenceDiscount = Math.round((basePrice * cadence.discountRate) / 10) * 10;
+        const pickupDiscount = state.delivery === 'pickup' ? 2000 : 0;
+        const finalPrice = basePrice - cadenceDiscount - pickupDiscount;
+
+        document.getElementById('summary-lot').textContent = lot.shortName;
+        document.getElementById('summary-spec').textContent = state.weight + 'g, ' + grind.label;
+        document.getElementById('summary-cadence').textContent = cadence.label;
+        document.getElementById('summary-delivery').textContent =
+          state.delivery === 'pickup' ? '성산동 매장 픽업 (필터커피 1잔 제공)' : '택배 배송 (무료)';
+        document.getElementById('summary-arrival').textContent =
+          state.delivery === 'pickup'
+            ? scheduleDates.shipShort + ' 오전 11시부터 수령'
+            : scheduleDates.arrivalShort + ' 도착 예정';
+
+        document.getElementById('grind-tip').textContent = grind.tip;
+
+        document.getElementById('price-base').textContent = formatWon(basePrice);
+        document.getElementById('price-discount-label').textContent = cadence.discountText;
+        document.getElementById('price-discount-val').textContent = '-' + formatWon(cadenceDiscount);
+
+        const pickupRow = document.getElementById('pickup-discount-row');
+        pickupRow.hidden = state.delivery !== 'pickup';
+
+        document.getElementById('price-final').textContent = formatWon(finalPrice);
+
+        // Adapt form fields and CTA label to match delivery vs pickup vocabulary
+        const addressField = document.getElementById('address-field');
+        const pickupField = document.getElementById('pickup-field');
+        const submitBtn = document.getElementById('submit-btn');
+
+        if (state.delivery === 'pickup') {
+          addressField.hidden = true;
+          pickupField.hidden = false;
+          submitBtn.textContent = '매장 픽업 구독 신청하기';
+        } else {
+          addressField.hidden = false;
+          pickupField.hidden = true;
+          submitBtn.textContent = '정기배송 신청하기';
+        }
+
+        // Sync weight and grind on hero bag preview
+        updateBagSvg(state.bagLot, false);
+      }
+
+      document.querySelectorAll('input[name="lot"]').forEach(function (input) {
+        input.addEventListener('change', function () {
+          state.lot = input.value;
+          if (input.value !== 'rotation') {
+            state.bagLot = input.value;
+            bagSwitchButtons.forEach(function (b) {
+              b.setAttribute('aria-pressed', b.getAttribute('data-bag-lot') === input.value ? 'true' : 'false');
+            });
+          }
+          updateOrderSlip();
+        });
+      });
+
+      document.querySelectorAll('input[name="weight"]').forEach(function (input) {
+        input.addEventListener('change', function () {
+          state.weight = Number(input.value);
+          updateOrderSlip();
+        });
+      });
+
+      document.querySelectorAll('input[name="grind"]').forEach(function (input) {
+        input.addEventListener('change', function () {
+          state.grind = input.value;
+          updateOrderSlip();
+        });
+      });
+
+      document.querySelectorAll('input[name="cadence"]').forEach(function (input) {
+        input.addEventListener('change', function () {
+          state.cadence = input.value;
+          updateOrderSlip();
+        });
+      });
+
+      document.querySelectorAll('input[name="delivery"]').forEach(function (input) {
+        input.addEventListener('change', function () {
+          state.delivery = input.value;
+          updateOrderSlip();
+        });
+      });
+
+      // Form validation & confirmation (plain, non-apologetic error guidance)
+      const form = document.getElementById('subscription-form');
+      const confirmationBox = document.getElementById('confirmation-box');
+      const nameInput = document.getElementById('subscriber-name');
+      const phoneInput = document.getElementById('subscriber-phone');
+      const addressInput = document.getElementById('subscriber-address');
+      const pickupSelect = document.getElementById('pickup-window');
+
+      function setFieldError(input, errorId, message) {
+        const errEl = document.getElementById(errorId);
+        if (message) {
+          input.setAttribute('aria-invalid', 'true');
+          errEl.textContent = message;
+        } else {
+          input.removeAttribute('aria-invalid');
+          errEl.textContent = '';
+        }
+      }
+
+      [
+        { el: nameInput, err: 'error-name' },
+        { el: phoneInput, err: 'error-phone' },
+        { el: addressInput, err: 'error-address' }
+      ].forEach(function (item) {
+        item.el.addEventListener('input', function () {
+          setFieldError(item.el, item.err, '');
+        });
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const nameVal = nameInput.value.trim();
+        const phoneVal = phoneInput.value.trim();
+        const addressVal = addressInput.value.trim();
+        let firstInvalid = null;
+
+        if (nameVal.length < 2) {
+          setFieldError(nameInput, 'error-name', '받는 분 성함을 두 글자 이상 입력해 주세요.');
+          firstInvalid = firstInvalid || nameInput;
+        } else {
+          setFieldError(nameInput, 'error-name', '');
+        }
+
+        const digits = phoneVal.replace(/\D/g, '');
+        if (digits.length < 10 || digits.length > 11) {
+          setFieldError(phoneInput, 'error-phone', '연락 가능한 휴대전화 번호 10자리에서 11자리를 입력해 주세요.');
+          firstInvalid = firstInvalid || phoneInput;
+        } else {
+          setFieldError(phoneInput, 'error-phone', '');
+        }
+
+        if (state.delivery === 'parcel' && addressVal.length < 6) {
+          setFieldError(addressInput, 'error-address', '원두를 받을 도로명 주소와 동호수를 입력해 주세요.');
+          firstInvalid = firstInvalid || addressInput;
+        } else {
+          setFieldError(addressInput, 'error-address', '');
+        }
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        const lot = LOTS[state.lot];
+        const cadence = CADENCE_META[state.cadence];
+        const grind = GRIND_META[state.grind];
+        const refNum = 'HY-' + String(Math.floor(1000 + Math.random() * 9000));
+
+        const headingEl = document.getElementById('confirmation-heading');
+        const detailEl = document.getElementById('confirmation-detail');
+        const codeEl = document.getElementById('confirmation-code');
+
+        if (state.delivery === 'pickup') {
+          headingEl.textContent = '매장 픽업 구독 신청이 접수되었습니다';
+          detailEl.textContent =
+            nameVal + '님의 ' + lot.shortName + ' ' + state.weight + 'g (' + grind.label + ', ' + cadence.label + ') 구독이 예약되었습니다. ' +
+            scheduleDates.roastShort + '에 배전한 뒤, 선택하신 ' + pickupSelect.value + '에 성산동 작업실에 준비해 두겠습니다.';
+        } else {
+          headingEl.textContent = '정기배송 신청이 접수되었습니다';
+          detailEl.textContent =
+            nameVal + '님의 ' + lot.shortName + ' ' + state.weight + 'g (' + grind.label + ', ' + cadence.label + ') 구독이 예약되었습니다. ' +
+            scheduleDates.roastShort + '에 배전해 ' + scheduleDates.shipShort + '에 ' + addressVal + ' 주소로 발송합니다.';
+        }
+
+        codeEl.textContent = '접수 번호 ' + refNum + ', 결제 안내 문자 발송처 ' + phoneVal;
+
+        form.hidden = true;
+        confirmationBox.hidden = false;
+        confirmationBox.focus();
+      });
+
+      document.getElementById('edit-order-btn').addEventListener('click', function () {
+        confirmationBox.hidden = true;
+        form.hidden = false;
+        nameInput.focus();
+      });
+
+      // Initialize UI
+      updateOrderSlip();
+      updateBagSvg('chelbesa', false);
+    })();
+  </script>
+</body>
+</html>

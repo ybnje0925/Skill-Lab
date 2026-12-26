@@ -1,0 +1,3776 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="망원동 동네 스페셜티 로스터리 온도 로스터리의 매주 갓 볶은 원두 정기구독. 취향별 싱글 오리진과 하우스 블렌드를 로스팅 48시간 이내 문 앞 또는 매장 픽업으로 받아보세요.">
+  <title>온도 로스터리 ONDO ROASTERY — 동네 스페셜티 원두 정기구독</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&family=Playfair+Display+SC:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — ui-ux-pro-max (Bakery/Cafe Palette + Nature Distilled)
+       ========================================================================== */
+    :root {
+      /* Semantic Color Tokens (verified >= 4.5:1 WCAG AA) */
+      --color-primary: #92400E;
+      --color-primary-hover: #78350F;
+      --color-on-primary: #FFFFFF;
+      --color-secondary: #B45309;
+      --color-on-secondary: #FFFFFF;
+      --color-accent: #92400E;
+      --color-on-accent: #FFFFFF;
+
+      --color-background: #F5F0E1;       /* Nature Distilled: Soft Cream */
+      --color-background-warm: #FEF3C7;  /* Bakery/Cafe: Warm Cream */
+      --color-surface: #FFFFFF;          /* Card Surface */
+      --color-surface-subtle: #FAF6EC;   /* Elevated Warm Paper */
+      --color-espresso: #451A03;         /* Deep Espresso (13.15:1 on bg) */
+      --color-foreground: #78350F;       /* Bakery/Cafe: Foreground (7.96:1 on bg) */
+      --color-muted: #EDE6D6;            /* Sand Tint */
+      --color-muted-foreground: #475569; /* Slate Muted (6.65:1 on bg, 7.58:1 on card) */
+
+      --color-border: #D4C4A8;           /* Nature Distilled: Sand Beige */
+      --color-border-warm: #FDE68A;      /* Bakery/Cafe: Warm Gold Border */
+      --color-terracotta: #C67B5C;       /* Decorative accent only */
+      --color-olive: #6B7B3C;            /* Decorative / badge border */
+      --color-olive-text: #3F4B21;       /* Accessible olive text (8.25:1 on tint) */
+      --color-olive-tint: #EEF2E6;       /* Accessible olive badge bg */
+
+      --color-destructive: #DC2626;
+      --color-destructive-bg: #FEF2F2;
+      --color-on-destructive: #FFFFFF;
+      --color-ring: #92400E;
+
+      /* Typography Tokens (Restaurant Menu Pairing + KR Editorial Match) */
+      --font-heading: 'Playfair Display SC', 'Noto Serif KR', Georgia, serif;
+      --font-body: 'Karla', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Spacious Density Scale (Density 3/10 from ui-ux-pro-max) */
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-2xl: 48px;
+      --space-3xl: 64px;
+      --space-4xl: 96px;
+
+      /* Radii & Soft Natural Shadows (Nature Distilled) */
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+
+      --shadow-soft: 0 6px 24px rgba(69, 26, 3, 0.06);
+      --shadow-card: 0 10px 30px rgba(69, 26, 3, 0.08);
+      --shadow-elevated: 0 18px 44px rgba(69, 26, 3, 0.13);
+
+      /* Motion Tokens (Context-aware, exit faster than enter) */
+      --dur-press: 100ms;
+      --dur-enter: 240ms;
+      --dur-exit: 160ms;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+      /* Layout & Z-Index Scale */
+      --header-height: 74px;
+      --container-max: 1180px;
+      --z-base: 1;
+      --z-sticky: 40;
+      --z-drawer: 80;
+      --z-modal: 100;
+      --z-toast: 120;
+    }
+
+    /* ==========================================================================
+       2. BASE & ACCESSIBILITY FOUNDATIONS
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-height) + 20px);
+      font-size: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--color-espresso);
+      background-color: var(--color-background);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+
+    /* Subtle tactile paper grain overlay (Nature Distilled) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    main, header, footer {
+      position: relative;
+      z-index: var(--z-base);
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-heading);
+      color: var(--color-espresso);
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    a {
+      color: var(--color-primary);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 1rem;
+      color: inherit;
+    }
+
+    button, a, [role="button"], label.choice-card {
+      touch-action: manipulation;
+    }
+
+    /* Accessible Focus Appearance (WCAG 2.2 visible ring >= 2px, >= 3:1 contrast) */
+    :focus-visible {
+      outline: 3px solid var(--color-ring);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Skip Link (Priority 1 Accessibility) */
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 200;
+      min-height: 44px;
+      padding: 10px 18px;
+      background: var(--color-espresso);
+      color: var(--color-on-primary);
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      transition: top var(--dur-exit) var(--ease-out);
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: 32px;
+      }
+    }
+
+    .section {
+      padding-block: var(--space-3xl);
+    }
+
+    @media (min-width: 1024px) {
+      .section {
+        padding-block: var(--space-4xl);
+      }
+    }
+
+    .section--warm {
+      background-color: var(--color-surface-subtle);
+      border-top: 1px solid rgba(212, 196, 168, 0.55);
+      border-bottom: 1px solid rgba(212, 196, 168, 0.55);
+    }
+
+    .section-header {
+      margin-bottom: var(--space-2xl);
+      max-width: 680px;
+    }
+
+    .section-header--center {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .section-header--center p {
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow--pill {
+      padding: 6px 14px;
+      background-color: var(--color-background-warm);
+      border: 1px solid var(--color-border-warm);
+      border-radius: var(--radius-pill);
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      font-size: 1.0625rem;
+      color: var(--color-muted-foreground);
+    }
+
+    /* Unified SVG Icon Sizing */
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .icon--sm { width: 16px; height: 16px; }
+    .icon--lg { width: 24px; height: 24px; }
+
+    /* ==========================================================================
+       3. BUTTONS (44px+ Touch Target, Cursor Pointer, Smooth Transitions)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      min-width: 44px;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid transparent;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition:
+        background-color var(--dur-enter) var(--ease-out),
+        border-color var(--dur-enter) var(--ease-out),
+        color var(--dur-enter) var(--ease-out),
+        box-shadow var(--dur-enter) var(--ease-out),
+        transform var(--dur-press) var(--ease-out);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn--primary {
+      background-color: var(--color-primary);
+      color: var(--color-on-primary);
+      box-shadow: 0 4px 14px rgba(146, 64, 14, 0.24);
+    }
+
+    .btn--primary:hover:not(:disabled) {
+      background-color: var(--color-primary-hover);
+      box-shadow: 0 6px 20px rgba(120, 53, 15, 0.3);
+    }
+
+    .btn--secondary {
+      background-color: var(--color-surface);
+      color: var(--color-espresso);
+      border-color: var(--color-border);
+    }
+
+    .btn--secondary:hover:not(:disabled) {
+      border-color: var(--color-primary);
+      background-color: var(--color-background-warm);
+      color: var(--color-espresso);
+    }
+
+    .btn--ghost {
+      background-color: transparent;
+      color: var(--color-foreground);
+      padding-inline: 16px;
+    }
+
+    .btn--ghost:hover:not(:disabled) {
+      background-color: rgba(146, 64, 14, 0.09);
+    }
+
+    .btn--sm {
+      min-height: 44px;
+      padding: 10px 18px;
+      font-size: 0.9375rem;
+    }
+
+    .btn--full {
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       4. STICKY HEADER & MOBILE DRAWER
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: var(--z-sticky);
+      height: var(--header-height);
+      background-color: rgba(245, 240, 225, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(212, 196, 168, 0.75);
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      text-decoration: none;
+      color: var(--color-espresso);
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: var(--color-primary);
+      color: var(--color-on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-en {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--color-espresso);
+    }
+
+    .brand-ko {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--color-foreground);
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      color: var(--color-espresso);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: background-color var(--dur-enter) var(--ease-out), color var(--dur-enter) var(--ease-out);
+    }
+
+    .nav-link:hover {
+      background-color: rgba(146, 64, 14, 0.08);
+      color: var(--color-primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-cta {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--color-border);
+      background-color: var(--color-surface);
+      color: var(--color-espresso);
+      cursor: pointer;
+    }
+
+    .menu-toggle:hover {
+      border-color: var(--color-primary);
+      background-color: var(--color-background-warm);
+    }
+
+    @media (min-width: 960px) {
+      .nav-desktop {
+        display: flex;
+      }
+      .header-cta {
+        display: inline-flex;
+      }
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-drawer);
+      background-color: rgba(69, 26, 3, 0.45);
+      backdrop-filter: blur(3px);
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .mobile-drawer-backdrop[data-open="true"] {
+      display: flex;
+    }
+
+    .mobile-drawer {
+      width: min(320px, 86vw);
+      height: 100%;
+      background-color: var(--color-background);
+      border-left: 1px solid var(--color-border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .mobile-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .mobile-drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mobile-drawer-nav .nav-link {
+      padding: 12px 14px;
+      font-size: 1.0625rem;
+      background-color: var(--color-surface);
+      border: 1px solid rgba(212, 196, 168, 0.7);
+    }
+
+    /* ==========================================================================
+       5. HERO SECTION (Editorial Split + Tactile SVG Bean Bag Artwork)
+       ========================================================================== */
+    .hero {
+      padding-top: var(--space-2xl);
+      padding-bottom: var(--space-3xl);
+    }
+
+    @media (min-width: 1024px) {
+      .hero {
+        padding-top: var(--space-3xl);
+        padding-bottom: var(--space-4xl);
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-2xl);
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: var(--space-3xl);
+      }
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4.6vw, 3.35rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.22;
+      margin-bottom: 20px;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--color-primary);
+      text-decoration: underline;
+      text-decoration-color: var(--color-terracotta);
+      text-decoration-thickness: 3px;
+      text-underline-offset: 6px;
+    }
+
+    .hero-lead {
+      font-size: 1.125rem;
+      color: var(--color-muted-foreground);
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--color-border);
+      list-style: none;
+      margin: 0;
+      padding-left: 0;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9375rem;
+    }
+
+    .trust-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: var(--color-background-warm);
+      color: var(--color-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .trust-item strong {
+      display: block;
+      color: var(--color-espresso);
+      font-size: 0.9375rem;
+    }
+
+    .trust-item span {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--color-muted-foreground);
+    }
+
+    /* Tactile Hero Visual Card */
+    .hero-visual {
+      background: linear-gradient(155deg, #FFFFFF 0%, #FAF3E3 100%);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .roast-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-olive-tint);
+      color: var(--color-olive-text);
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+
+    .batch-code {
+      font-family: var(--font-heading);
+      font-size: 0.875rem;
+      color: var(--color-foreground);
+      letter-spacing: 0.06em;
+    }
+
+    .pouch-stage {
+      background: radial-gradient(circle at 50% 35%, #FEF3C7 0%, #EFE5CF 78%);
+      border: 1px solid rgba(212, 196, 168, 0.8);
+      border-radius: var(--radius-md);
+      padding: 20px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 18px;
+      aspect-ratio: 4 / 3;
+    }
+
+    .pouch-svg {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 12px 20px rgba(69, 26, 3, 0.14));
+      animation: gentle-float 5.5s ease-in-out infinite;
+    }
+
+    @keyframes gentle-float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .hero-tasting-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tasting-stat {
+      background-color: var(--color-surface);
+      border: 1px solid rgba(212, 196, 168, 0.75);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .tasting-stat-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--color-muted-foreground);
+      margin-bottom: 2px;
+    }
+
+    .tasting-stat-value {
+      display: block;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--color-espresso);
+    }
+
+    .hero-visual-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px dashed var(--color-border);
+      font-size: 0.875rem;
+      color: var(--color-foreground);
+    }
+
+    /* ==========================================================================
+       6. 3-STEP FUNNEL SECTION (How It Works)
+       ========================================================================== */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    @media (min-width: 768px) {
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+    }
+
+    .step-card {
+      background-color: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .step-num {
+      font-family: var(--font-heading);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      background-color: var(--color-background-warm);
+      border: 1px solid var(--color-border-warm);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .step-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--color-background);
+      color: var(--color-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .step-card p {
+      color: var(--color-muted-foreground);
+      font-size: 0.95rem;
+    }
+
+    .step-meta {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(212, 196, 168, 0.5);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-foreground);
+    }
+
+    /* ==========================================================================
+       7. THIS MONTH'S ROASTS & INTERACTIVE TASTE FILTER
+       ========================================================================== */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip-btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--color-border);
+      background-color: var(--color-surface);
+      color: var(--color-espresso);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition:
+        background-color var(--dur-enter) var(--ease-out),
+        border-color var(--dur-enter) var(--ease-out),
+        color var(--dur-enter) var(--ease-out);
+    }
+
+    .chip-btn:hover {
+      border-color: var(--color-primary);
+      background-color: var(--color-background-warm);
+    }
+
+    .chip-btn[aria-pressed="true"] {
+      background-color: var(--color-primary);
+      border-color: var(--color-primary);
+      color: var(--color-on-primary);
+    }
+
+    .filter-status {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--color-foreground);
+    }
+
+    .beans-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    @media (min-width: 768px) {
+      .beans-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .bean-card {
+      background-color: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: border-color var(--dur-enter) var(--ease-out), box-shadow var(--dur-enter) var(--ease-out);
+    }
+
+    .bean-card:hover {
+      border-color: var(--color-secondary);
+      box-shadow: var(--shadow-card);
+    }
+
+    .bean-card[hidden] {
+      display: none;
+    }
+
+    .bean-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bean-origin-en {
+      font-family: var(--font-heading);
+      font-size: 0.8125rem;
+      letter-spacing: 0.06em;
+      color: var(--color-secondary);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .bean-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .roast-badge {
+      flex-shrink: 0;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      border: 1px solid var(--color-border);
+      background-color: var(--color-background);
+      color: var(--color-espresso);
+    }
+
+    .roast-badge--light {
+      background-color: var(--color-olive-tint);
+      border-color: var(--color-olive);
+      color: var(--color-olive-text);
+    }
+
+    .roast-badge--medium {
+      background-color: var(--color-background-warm);
+      border-color: var(--color-border-warm);
+      color: var(--color-foreground);
+    }
+
+    .bean-notes-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .note-tag {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: var(--color-surface-subtle);
+      border: 1px solid rgba(212, 196, 168, 0.8);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-espresso);
+    }
+
+    .bean-desc {
+      font-size: 0.95rem;
+      color: var(--color-muted-foreground);
+    }
+
+    /* Accessible Profile Bars (Bar + Text Score — Never Color Alone) */
+    .profile-bars {
+      display: grid;
+      gap: 8px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-surface-subtle);
+      border: 1px solid rgba(212, 196, 168, 0.55);
+    }
+
+    .profile-row {
+      display: grid;
+      grid-template-columns: 56px 1fr 42px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.875rem;
+    }
+
+    .profile-label {
+      font-weight: 600;
+      color: var(--color-espresso);
+    }
+
+    .profile-track {
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-muted);
+      overflow: hidden;
+    }
+
+    .profile-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-primary);
+    }
+
+    .profile-score {
+      text-align: right;
+      font-weight: 700;
+      color: var(--color-foreground);
+    }
+
+    .bean-actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 8px;
+    }
+
+    /* ==========================================================================
+       8. PRICING PLANS & INTERACTIVE SUBSCRIPTION BUILDER
+       ========================================================================== */
+    .cadence-switch-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: var(--space-xl);
+    }
+
+    .cadence-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px;
+      background-color: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cadence-btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--color-espresso);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color var(--dur-enter) var(--ease-out), color var(--dur-enter) var(--ease-out);
+    }
+
+    .cadence-btn:hover {
+      background-color: var(--color-background);
+    }
+
+    .cadence-btn[aria-pressed="true"] {
+      background-color: var(--color-primary);
+      color: var(--color-on-primary);
+    }
+
+    .save-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-olive-tint);
+      color: var(--color-olive-text);
+    }
+
+    .cadence-btn[aria-pressed="true"] .save-pill {
+      background-color: var(--color-background-warm);
+      color: var(--color-espresso);
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      margin-bottom: var(--space-2xl);
+    }
+
+    @media (min-width: 900px) {
+      .plans-grid {
+        grid-template-columns: repeat(3, 1fr);
+        align-items: stretch;
+      }
+    }
+
+    .plan-card {
+      background-color: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      transition: border-color var(--dur-enter) var(--ease-out), box-shadow var(--dur-enter) var(--ease-out);
+    }
+
+    .plan-card--popular {
+      border: 2px solid var(--color-primary);
+      box-shadow: var(--shadow-card);
+      background: linear-gradient(180deg, #FFFDF8 0%, #FFFFFF 100%);
+    }
+
+    .plan-card--selected {
+      box-shadow: 0 0 0 3px rgba(146, 64, 14, 0.22), var(--shadow-card);
+    }
+
+    .popular-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-primary);
+      color: var(--color-on-primary);
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+
+    .plan-weight {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--color-secondary);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .plan-name {
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .plan-sub {
+      font-size: 0.9375rem;
+      color: var(--color-muted-foreground);
+      margin-top: 4px;
+    }
+
+    .plan-price-block {
+      padding-block: 14px;
+      border-top: 1px solid rgba(212, 196, 168, 0.6);
+      border-bottom: 1px solid rgba(212, 196, 168, 0.6);
+    }
+
+    .plan-price-main {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .plan-price-num {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-espresso);
+    }
+
+    .plan-price-unit {
+      font-size: 0.9375rem;
+      color: var(--color-muted-foreground);
+      font-weight: 600;
+    }
+
+    .plan-price-note {
+      font-size: 0.875rem;
+      color: var(--color-foreground);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .plan-features {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .plan-features .icon {
+      color: var(--color-primary);
+      margin-top: 3px;
+    }
+
+    .plan-card .btn {
+      margin-top: auto;
+    }
+
+    /* ==========================================================================
+       9. SUBSCRIPTION APPLICATION FORM (Priority 8 Form & Feedback Compliance)
+       ========================================================================== */
+    .checkout-panel {
+      background-color: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (min-width: 768px) {
+      .checkout-panel {
+        padding: 36px;
+      }
+    }
+
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    @media (min-width: 960px) {
+      .checkout-layout {
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+        align-items: start;
+      }
+    }
+
+    .form-fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0 0 28px 0;
+    }
+
+    .form-legend {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-espresso);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-option {
+      position: relative;
+    }
+
+    .choice-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .choice-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 56px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--color-border);
+      background-color: var(--color-surface-subtle);
+      cursor: pointer;
+      transition: border-color var(--dur-enter) var(--ease-out), background-color var(--dur-enter) var(--ease-out);
+    }
+
+    .choice-card strong {
+      font-size: 0.9375rem;
+      color: var(--color-espresso);
+    }
+
+    .choice-card span {
+      font-size: 0.8125rem;
+      color: var(--color-muted-foreground);
+    }
+
+    .choice-option input[type="radio"]:checked + .choice-card {
+      border-color: var(--color-primary);
+      background-color: var(--color-background-warm);
+      box-shadow: inset 0 0 0 1px var(--color-primary);
+    }
+
+    .choice-option input[type="radio"]:focus-visible + .choice-card {
+      outline: 3px solid var(--color-ring);
+      outline-offset: 2px;
+    }
+
+    .fields-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .fields-grid--two {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--color-espresso);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .req-mark {
+      color: var(--color-destructive);
+      font-weight: 700;
+    }
+
+    .field-input,
+    .field-select {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--color-border);
+      background-color: var(--color-surface);
+      color: var(--color-espresso);
+      font-size: 1rem;
+      transition: border-color var(--dur-enter) var(--ease-out), box-shadow var(--dur-enter) var(--ease-out);
+    }
+
+    .field-input:hover,
+    .field-select:hover {
+      border-color: var(--color-secondary);
+    }
+
+    .field-input[aria-invalid="true"],
+    .field-select[aria-invalid="true"] {
+      border-color: var(--color-destructive);
+      background-color: var(--color-destructive-bg);
+    }
+
+    .field-hint {
+      font-size: 0.875rem;
+      color: var(--color-muted-foreground);
+    }
+
+    .field-error {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-destructive);
+    }
+
+    .field-error[data-visible="true"] {
+      display: flex;
+    }
+
+    /* Focusable Error Summary (WCAG / ui-ux-pro-max) */
+    .error-summary {
+      display: none;
+      margin-bottom: 24px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--color-destructive);
+      background-color: var(--color-destructive-bg);
+      color: var(--color-espresso);
+    }
+
+    .error-summary[data-visible="true"] {
+      display: block;
+    }
+
+    .error-summary-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-destructive);
+      margin-bottom: 10px;
+    }
+
+    .error-summary-list {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .error-summary-list a {
+      color: var(--color-destructive);
+      font-weight: 600;
+      display: inline-block;
+      padding-block: 2px;
+    }
+
+    /* Live Order Summary Card */
+    .summary-box {
+      background-color: var(--color-surface-subtle);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .summary-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .summary-dl {
+      margin: 0;
+      display: grid;
+      gap: 10px;
+      font-size: 0.9375rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .summary-row dt {
+      color: var(--color-muted-foreground);
+    }
+
+    .summary-row dd {
+      margin: 0;
+      font-weight: 700;
+      color: var(--color-espresso);
+      text-align: right;
+    }
+
+    .summary-total {
+      padding-top: 14px;
+      border-top: 1.5px dashed var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .summary-total-label {
+      font-weight: 700;
+      color: var(--color-espresso);
+    }
+
+    .summary-total-price {
+      font-family: var(--font-heading);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .summary-guarantee {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-olive-tint);
+      color: var(--color-olive-text);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    /* Confirmation Panel */
+    .success-panel {
+      display: none;
+      padding: 28px;
+      border-radius: var(--radius-md);
+      background-color: var(--color-olive-tint);
+      border: 1.5px solid var(--color-olive);
+      color: var(--color-espresso);
+    }
+
+    .success-panel[data-visible="true"] {
+      display: block;
+    }
+
+    .success-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--color-olive-text);
+      margin-bottom: 10px;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ==========================================================================
+       10. TESTIMONIALS (Accessible Carousel + Controls + Reduced-Motion Safe)
+       ========================================================================== */
+    .reviews-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .carousel-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--color-border);
+      background-color: var(--color-surface);
+      color: var(--color-espresso);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color var(--dur-enter) var(--ease-out), border-color var(--dur-enter) var(--ease-out);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--color-primary);
+      background-color: var(--color-background-warm);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .reviews-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .review-card {
+      background-color: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color var(--dur-enter) var(--ease-out), box-shadow var(--dur-enter) var(--ease-out);
+    }
+
+    .review-card--active {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 2px rgba(146, 64, 14, 0.14), var(--shadow-card);
+    }
+
+    .review-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      color: var(--color-secondary);
+    }
+
+    .review-quote {
+      font-size: 0.98rem;
+      color: var(--color-espresso);
+      line-height: 1.7;
+    }
+
+    .review-author {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid rgba(212, 196, 168, 0.55);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: var(--color-background-warm);
+      border: 1.5px solid var(--color-border-warm);
+      color: var(--color-primary);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .author-meta strong {
+      display: block;
+      font-size: 0.9375rem;
+      color: var(--color-espresso);
+    }
+
+    .author-meta span {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--color-muted-foreground);
+    }
+
+    /* ==========================================================================
+       11. FAQ ACCORDION
+       ========================================================================== */
+    .faq-list {
+      max-width: 820px;
+      margin-inline: auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background-color: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      min-height: 58px;
+      padding: 16px 20px;
+      background: transparent;
+      border: 0;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--color-espresso);
+      cursor: pointer;
+    }
+
+    .faq-trigger:hover {
+      background-color: var(--color-surface-subtle);
+    }
+
+    .faq-chevron {
+      transition: transform var(--dur-enter) var(--ease-out);
+      color: var(--color-primary);
+    }
+
+    .faq-trigger[aria-expanded="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-panel {
+      padding: 0 20px 18px;
+      color: var(--color-muted-foreground);
+      font-size: 0.95rem;
+      border-top: 1px solid rgba(212, 196, 168, 0.45);
+      padding-top: 14px;
+    }
+
+    .faq-panel[hidden] {
+      display: none;
+    }
+
+    /* ==========================================================================
+       12. ROASTERY INFO & HOURS (Anti-Pattern Guard: Never Hide Hours) + FOOTER
+       ========================================================================== */
+    .roastery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 900px) {
+      .roastery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .info-card {
+      background-color: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .info-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .schedule-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .schedule-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(212, 196, 168, 0.55);
+      font-size: 0.95rem;
+    }
+
+    .schedule-list li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .schedule-day {
+      font-weight: 700;
+      color: var(--color-espresso);
+    }
+
+    .schedule-time {
+      color: var(--color-muted-foreground);
+      text-align: right;
+    }
+
+    .site-footer {
+      background-color: var(--color-espresso);
+      color: var(--color-background-warm);
+      padding-block: 48px 36px;
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        grid-template-columns: 1.4fr 1fr 1fr;
+      }
+    }
+
+    .footer-brand {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .footer-note {
+      font-size: 0.9rem;
+      color: #FDE68A;
+      opacity: 0.92;
+    }
+
+    .footer-heading {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--color-background-warm);
+      text-decoration: none;
+      font-size: 0.9375rem;
+    }
+
+    .footer-links a:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(254, 243, 199, 0.22);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.875rem;
+      color: #FDE68A;
+    }
+
+    /* ==========================================================================
+       13. ACCESSIBLE NATIVE <dialog> MODAL (Brewing Guide) & POLITE TOAST
+       ========================================================================== */
+    dialog.brew-dialog {
+      width: min(560px, calc(100vw - 32px));
+      padding: 0;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      background-color: var(--color-surface);
+      color: var(--color-espresso);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    dialog.brew-dialog::backdrop {
+      background-color: rgba(69, 26, 3, 0.56);
+      backdrop-filter: blur(4px);
+    }
+
+    .dialog-inner {
+      padding: 28px;
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .dialog-recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-block: 16px 20px;
+    }
+
+    .recipe-cell {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-surface-subtle);
+      border: 1px solid rgba(212, 196, 168, 0.7);
+    }
+
+    .recipe-cell span {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--color-muted-foreground);
+    }
+
+    .recipe-cell strong {
+      font-size: 1rem;
+      color: var(--color-espresso);
+    }
+
+    /* Non-intrusive Polite Toast */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: var(--z-toast);
+      max-width: min(360px, calc(100vw - 40px));
+      pointer-events: none;
+    }
+
+    .toast-card {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background-color: var(--color-espresso);
+      color: #FFFFFF;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-elevated);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-enter) var(--ease-out), transform var(--dur-enter) var(--ease-out);
+    }
+
+    .toast-card[data-visible="true"] {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       14. REDUCED MOTION SUPPORT (Priority 1 & 7)
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .pouch-svg {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+  <!-- ======================================================================
+       HEADER & NAVIGATION
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="온도 로스터리 홈으로 이동">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon icon--lg" viewBox="0 0 24 24">
+            <ellipse cx="12" cy="12" rx="7" ry="9" transform="rotate(-24 12 12)"></ellipse>
+            <path d="M9.5 4.5c2.8 4.5-.8 9.5 2.5 14.8"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-en">ONDO ROASTERY</span>
+          <span class="brand-ko">망원동 온도 로스터리</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="주요 메뉴">
+        <a class="nav-link" href="#how-it-works">구독 여정</a>
+        <a class="nav-link" href="#monthly-beans">이달의 원두</a>
+        <a class="nav-link" href="#plans">구독 플랜</a>
+        <a class="nav-link" href="#reviews">단골 후기</a>
+        <a class="nav-link" href="#faq">자주 묻는 질문</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#subscribe-form" class="btn btn--primary btn--sm header-cta">구독 시작하기</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle-btn"
+          aria-label="메뉴 열기"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" data-open="false" hidden>
+    <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="mobile-drawer-header">
+        <strong id="drawer-title">온도 로스터리 메뉴</strong>
+        <button type="button" class="icon-btn" id="menu-close-btn" aria-label="메뉴 닫기">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-drawer-nav" aria-label="모바일 메뉴">
+        <a class="nav-link" href="#how-it-works">구독 여정</a>
+        <a class="nav-link" href="#monthly-beans">이달의 원두</a>
+        <a class="nav-link" href="#plans">구독 플랜</a>
+        <a class="nav-link" href="#reviews">단골 후기</a>
+        <a class="nav-link" href="#faq">자주 묻는 질문</a>
+        <a class="nav-link" href="#roastery-hours">매장 &amp; 영업시간</a>
+      </nav>
+      <a href="#subscribe-form" class="btn btn--primary btn--full" style="margin-top: auto;">정기구독 신청하기</a>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MAIN CONTENT
+       ====================================================================== -->
+  <main id="main-content" tabindex="-1">
+    <!-- HERO SECTION -->
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow eyebrow--pill">
+            <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2c.5 4.2 4 6.1 4 10a4 4 0 1 1-8 0c0-2.5 1.7-4.5 2.6-6.2C11.2 4.6 11.7 3.4 12 2z"></path>
+            </svg>
+            매주 화요일 소량 로스팅 · 48시간 이내 출고
+          </p>
+          <h1 id="hero-heading" class="hero-title">
+            동네 로스터리의 <em>온도</em>를,<br>매주 아침 당신의 컵으로.
+          </h1>
+          <p class="hero-lead">
+            망원동 골목에서 직접 생두를 고르고 5kg 드럼 로스터로 소량 배전합니다.
+            가장 향이 맑게 피어오르는 시점에 맞춰, 당신의 추출 도구에 딱 맞게 갈아 문 앞이나 매장으로 전해드려요.
+          </p>
+          <div class="hero-actions">
+            <a href="#plans" class="btn btn--primary">
+              내 취향 구독 플랜 고르기
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="13 6 19 12 13 18"></polyline>
+              </svg>
+            </a>
+            <a href="#monthly-beans" class="btn btn--secondary">이달의 로스팅 원두 보기</a>
+          </div>
+
+          <ul class="trust-strip" aria-label="온도 로스터리 정기구독 핵심 약속">
+            <li class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg class="icon icon--sm" viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+              </span>
+              <div>
+                <strong>화요일 로스팅 · 수요일 출발</strong>
+                <span>로스팅 날짜를 봉투에 직접 도장</span>
+              </div>
+            </li>
+            <li class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg class="icon icon--sm" viewBox="0 0 24 24">
+                  <path d="M21 12a9 9 0 1 1-3-6.7"></path>
+                  <polyline points="21 3 21 9 15 9"></polyline>
+                </svg>
+              </span>
+              <div>
+                <strong>건너뛰기 · 해지 위약금 0원</strong>
+                <span>여행 갈 땐 클릭 한 번으로 쉬어가기</span>
+              </div>
+            </li>
+            <li class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg class="icon icon--sm" viewBox="0 0 24 24">
+                  <path d="M18 8h1a3 3 0 0 1 0 6h-1"></path>
+                  <path d="M3 8h15v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8z"></path>
+                  <line x1="6" y1="3" x2="6" y2="5"></line>
+                  <line x1="10" y1="3" x2="10" y2="5"></line>
+                  <line x1="14" y1="3" x2="14" y2="5"></line>
+                </svg>
+              </span>
+              <div>
+                <strong>매장 픽업 시 10% 추가 할인</strong>
+                <span>픽업 날 바리스타 브루잉 1잔 제공</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Hero Artwork: Bespoke Tactile Coffee Pouch SVG + Weekly Batch Card -->
+        <aside class="hero-visual" aria-label="이번 주 대표 로스팅 배치">
+          <div class="hero-visual-top">
+            <span class="roast-stamp">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              이번 주 로스팅 확정
+            </span>
+            <span class="batch-code tabular">BATCH #2026-W51</span>
+          </div>
+
+          <div class="pouch-stage">
+            <svg class="pouch-svg" viewBox="0 0 320 240" role="img" aria-label="온도 로스터리 크래프트 원두 봉투와 에티오피아 예가체프 아리차 내추럴 라벨 일러스트">
+              <defs>
+                <linearGradient id="pouchBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#D7BE9B"/>
+                  <stop offset="55%" stop-color="#C7A981"/>
+                  <stop offset="100%" stop-color="#AE8B60"/>
+                </linearGradient>
+                <linearGradient id="pouchFold" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#DFCAAB"/>
+                  <stop offset="100%" stop-color="#B9966B"/>
+                </linearGradient>
+              </defs>
+              <!-- Soft ground shadow -->
+              <ellipse cx="160" cy="222" rx="92" ry="11" fill="#451A03" opacity="0.14"/>
+              <!-- Botanical coffee branch behind pouch -->
+              <path d="M52 192 C40 150, 56 105, 84 74" stroke="#6B7B3C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <ellipse cx="52" cy="148" rx="14" ry="7" transform="rotate(-35 52 148)" fill="#6B7B3C" opacity="0.78"/>
+              <ellipse cx="64" cy="112" rx="13" ry="6.5" transform="rotate(-20 64 112)" fill="#6B7B3C" opacity="0.65"/>
+              <circle cx="72" cy="134" r="5" fill="#C67B5C"/>
+              <circle cx="66" cy="143" r="4.5" fill="#92400E"/>
+
+              <!-- Coffee Bag Pouch -->
+              <path d="M98 34 L222 34 L234 206 C234 214 226 218 214 218 L106 218 C94 218 86 214 86 206 Z" fill="url(#pouchBody)" stroke="#78350F" stroke-width="2"/>
+              <!-- Top seal fold -->
+              <rect x="96" y="24" width="128" height="22" rx="4" fill="url(#pouchFold)" stroke="#78350F" stroke-width="2"/>
+              <line x1="104" y1="35" x2="216" y2="35" stroke="#78350F" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.65"/>
+              <!-- Degassing valve -->
+              <circle cx="160" cy="61" r="7" fill="#FAF6EC" stroke="#78350F" stroke-width="1.5"/>
+              <circle cx="160" cy="61" r="2.2" fill="#78350F"/>
+
+              <!-- Cream Artisan Label -->
+              <rect x="106" y="78" width="108" height="122" rx="8" fill="#FFFDF8" stroke="#92400E" stroke-width="1.6"/>
+              <rect x="112" y="84" width="96" height="18" rx="4" fill="#92400E"/>
+              <text x="160" y="96.5" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="#FFFFFF">ONDO ROASTERY</text>
+
+              <text x="160" y="121" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#451A03">에티오피아 아리차</text>
+              <text x="160" y="135" text-anchor="middle" font-family="Georgia, serif" font-size="8.5" letter-spacing="0.8" fill="#B45309">YIRGACHEFFE NATURAL</text>
+              <line x1="122" y1="144" x2="198" y2="144" stroke="#D4C4A8" stroke-width="1.2"/>
+
+              <text x="160" y="160" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="600" fill="#78350F">백도 · 베르가못 · 홍차</text>
+              <rect x="122" y="170" width="76" height="19" rx="9.5" fill="#FEF3C7" stroke="#FDE68A" stroke-width="1"/>
+              <text x="160" y="182.5" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="700" fill="#92400E">ROAST 12.22 · 200g</text>
+
+              <!-- Roasted beans accent on right -->
+              <g transform="translate(254, 186) rotate(22)">
+                <ellipse cx="0" cy="0" rx="11" ry="15" fill="#78350F"/>
+                <path d="M-2 -12 C3 -4, -3 4, 2 12" stroke="#FEF3C7" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(274, 202) rotate(-30)">
+                <ellipse cx="0" cy="0" rx="10" ry="13.5" fill="#92400E"/>
+                <path d="M-1.5 -10 C2.5 -3, -2.5 3, 1.5 10" stroke="#FEF3C7" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="hero-tasting-grid">
+            <div class="tasting-stat">
+              <span class="tasting-stat-label">배전도</span>
+              <span class="tasting-stat-value">약중배전</span>
+            </div>
+            <div class="tasting-stat">
+              <span class="tasting-stat-label">권장 레스팅</span>
+              <span class="tasting-stat-value tabular">4~7일</span>
+            </div>
+            <div class="tasting-stat">
+              <span class="tasting-stat-label">다음 출고일</span>
+              <span class="tasting-stat-value tabular">12월 23일 (수)</span>
+            </div>
+          </div>
+
+          <div class="hero-visual-foot">
+            <span><strong>마감 안내:</strong> 매주 화요일 오전 10시 주문까지 당일 로스팅</span>
+            <button type="button" class="btn btn--ghost btn--sm" id="open-hero-recipe">
+              추출 레시피 보기
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 1: 3-STEP FUNNEL (How Subscription Works)
+         ==================================================================== -->
+    <section class="section section--warm" id="how-it-works" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">HOW IT WORKS</p>
+          <h2 id="how-heading" class="section-title">구독은 단 3단계로 충분합니다</h2>
+          <p class="section-desc">
+            복잡한 커피 용어를 몰라도 괜찮아요. 평소 즐기는 산미와 추출 방식만 알려주시면, 로스터가 그 주 가장 컨디션 좋은 생두로 볶아 보냅니다.
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-num tabular">STEP 01</span>
+              <span class="step-icon-wrap" aria-hidden="true">
+                <svg class="icon icon--lg" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 7v5l3 2"></path>
+                </svg>
+              </span>
+            </div>
+            <h3>취향과 배송 주기 선택</h3>
+            <p>
+              화사한 산미, 고소한 밸런스, 묵직한 다크, 디카페인 중 취향을 고르고 2주·4주 주기 또는 망원동 매장 픽업을 선택하세요.
+            </p>
+            <div class="step-meta">홀빈 · 핸드드립 · 에스프레소 맞춤 분쇄</div>
+          </li>
+
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-num tabular">STEP 02</span>
+              <span class="step-icon-wrap" aria-hidden="true">
+                <svg class="icon icon--lg" viewBox="0 0 24 24">
+                  <path d="M12 2c.6 4.4 4.2 6.4 4.2 10.2a4.2 4.2 0 1 1-8.4 0c0-2.6 1.7-4.5 2.7-6.3.6-1.1 1.1-2.3 1.5-3.9z"></path>
+                  <path d="M6 21h12"></path>
+                </svg>
+              </span>
+            </div>
+            <h3>화요일 소량 로스팅 &amp; 커핑</h3>
+            <p>
+              미리 볶아 재고를 쌓아두지 않습니다. 매주 화요일 주문량만큼만 5kg 로스터로 볶고, 당일 오후 직접 커핑해 통과한 배치만 포장합니다.
+            </p>
+            <div class="step-meta">아로마 밸브 크래프트 백 · 배전일 스탬프</div>
+          </li>
+
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-num tabular">STEP 03</span>
+              <span class="step-icon-wrap" aria-hidden="true">
+                <svg class="icon icon--lg" viewBox="0 0 24 24">
+                  <path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10z"></path>
+                </svg>
+              </span>
+            </div>
+            <h3>수요일 출고 &amp; 자유로운 변경</h3>
+            <p>
+              로스팅 다음 날 바로 발송되어 목요일 아침이면 향긋하게 받아볼 수 있어요. 원두가 남았다면 카카오톡이나 링크로 10초 만에 건너뛰세요.
+            </p>
+            <div class="step-meta">구독자 전용 추출 가이드 엽서 동봉</div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2: THIS MONTH'S ROASTS (Interactive Filter + Live Status)
+         ==================================================================== -->
+    <section class="section" id="monthly-beans" aria-labelledby="beans-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">DECEMBER ROASTING LINEUP</p>
+          <h2 id="beans-heading" class="section-title">이달의 로스팅 원두</h2>
+          <p class="section-desc">
+            취향 태그를 눌러 원하는 스타일의 원두만 골라보세요. 각 카드에서 추출 레시피를 확인하거나 바로 구독 신청서에 담을 수 있습니다.
+          </p>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="filter-chips" role="group" aria-label="원두 취향 필터">
+            <button type="button" class="chip-btn" data-filter="all" aria-pressed="true">전체 원두</button>
+            <button type="button" class="chip-btn" data-filter="fruity" aria-pressed="false">화사한 산미</button>
+            <button type="button" class="chip-btn" data-filter="balanced" aria-pressed="false">밸런스 · 고소함</button>
+            <button type="button" class="chip-btn" data-filter="bold" aria-pressed="false">묵직한 바디</button>
+            <button type="button" class="chip-btn" data-filter="decaf" aria-pressed="false">디카페인</button>
+          </div>
+          <p class="filter-status tabular" id="bean-filter-status" aria-live="polite" aria-atomic="true">
+            총 4종의 원두가 표시되고 있습니다.
+          </p>
+        </div>
+
+        <div class="beans-grid" id="beans-grid">
+          <!-- Bean 1 -->
+          <article class="bean-card" data-category="fruity" data-bean-id="ethiopia-aricha">
+            <div class="bean-header">
+              <div>
+                <span class="bean-origin-en">ETHIOPIA · YIRGACHEFFE NATURAL</span>
+                <h3 class="bean-name">에티오피아 예가체프 아리차</h3>
+              </div>
+              <span class="roast-badge roast-badge--light">약중배전</span>
+            </div>
+            <ul class="bean-notes-list" aria-label="커핑 노트">
+              <li class="note-tag">잘 익은 백도</li>
+              <li class="note-tag">베르가못</li>
+              <li class="note-tag">실론 홍차</li>
+            </ul>
+            <p class="bean-desc">
+              해발 2,050m 아리차 워싱스테이션의 선별 내추럴 롯. 식을수록 복숭아의 단맛과 얼그레이 향이 맑게 이어져 핸드드립으로 즐기기 좋습니다.
+            </p>
+            <div class="profile-bars" aria-label="맛 프로파일">
+              <div class="profile-row">
+                <span class="profile-label">산미</span>
+                <div class="profile-track" aria-hidden="true"><div class="profile-fill" style="width: 85%;"></div></div>
+                <span class="profile-score tabular">4.3/5</span>
+              </div>
+              <div class="profile-row">
+                <span class="profile-label">단맛</span>
+                <div class="profile-track" aria-hidden="true"><div class="profile-fill" style="width: 88%;"></div></div>
+                <span class="profile-score tabular">4.4/5</span>
+              </div>
+              <div class="profile-row">
+                <span class="profile-label">바디감</span>
+                <div class="profile-track" aria-hidden="true"><div class="profile-fill" style="width: 55%;"></div></div>
+                <span class="profile-score tabular">2.8/5</span>
+              </div>
+            </div>
+            <div class="bean-actions">
+              <button type="button" class="btn btn--primary btn--sm select-bean-btn" data-taste="fruity" data-bean-name="에티오피아 예가체프 아리차">
+                이 원두로 구독 담기
+              </button>
+              <button type="button" class="btn btn--secondary btn--sm open-recipe-btn" data-recipe="ethiopia-aricha">
+                추출 레시피
+              </button>
+            </div>
+          </article>
+
+          <!-- Bean 2 -->
+          <article class="bean-card" data-category="balanced" data-bean-id="ondo-house">
+            <div class="bean-header">
+              <div>
+                <span class="bean-origin-en">SIGNATURE BLEND · COLOMBIA &amp; BRAZIL</span>
+                <h3 class="bean-name">망원동 온도 하우스 블렌드</h3>
+              </div>
+              <span class="roast-badge roast-badge--medium">중배전</span>
+            </div>
+            <ul class="bean-notes-list" aria-label="커핑 노트">
+              <li class="note-tag">구운 아몬드</li>
+              <li class="note-tag">밀크 초콜릿</li>
+              <li class="note-tag">카라멜 여운</li>
+            </ul>
+            <p class="bean-desc">
+              온도 로스터리 매장에서 가장 사랑받는 시그니처 블렌드. 매일 아침 부담 없이 마실 수 있는 고소함과 깔끔한 단맛이 조화롭습니다.
+            </p>
+            <div class="profile-bars" aria-label="맛 프로파일">
+              <div class="profile-row">
+                <span class="profile-label">산미</span>
+                <div class="profile-track" aria-hidden="true"><div class="profile-fill" style="width: 48%;"></div></div>
+                <span class="profile-score tabular">2.4/5</span>
+              </div>
+              <div class="profile-row">
+                <span class="profile-label">단맛</span>
+                <div class="profile-track" aria-hidden="true"><div class="profile-fill" style="width: 84%;"></div></div>
+                <span class="profile-score tabular">4.2/5</span>
+              </div>
+              <div class="profile-row">
+                <span class="profile-label">바디감</span>
+                <div class="profile-track" aria-hidden="true"><div class="profile-fill" style="width: 78%;"></div></div>
+                <span class="profile-score tabular">3.9/5</span>
+              </div>
+            </div>
+            <div class="bean-actions">
+              <button type="button" class="btn btn--primary btn--sm select-bean-btn" data-taste="balanced" data-bean-name="망원동 온도 하우스 블렌드">
+                이 원두로 구독 담기
+              </button>
+              <button type="button" class="btn btn--secondary btn--sm open-recipe-btn" data-recipe="ondo-house">
+                추출 레시피
+              </button>
+            </div>
+          </article>
+
+          <!-- Bean 3 -->
+          <article class="bean-card" data-category="bold" data-bean-id="guatemala-antigua">
+            <div class="bean-header">
+              <div>
+                <span class="bean-origin-en">GUATEMALA · ANTIGUA WASHED</span>
+                <h3 class="bean-name">과테말라 안티구아 벨라비스타</h3>
+              </div>
+              <span class="roast-badge">중강배전</span>
+            </div>
+            <ul class="bean-notes-list" aria-label="커핑 노트">
+              <li class="note-tag">다크 카카오</li>
+              <li class="note-tag">군밤</li>
+              <li class="note-tag">흑설탕</li>
+            </ul>
+            <p class="bean-desc">
+              화산 토양에서 자란 안티구아 워시드 원두를 탄 맛 없이 깊게 배전했습니다. 우유와 만나면 묵직하고 달콤한 라떼로 완성됩니다.
+            </p>
+            <div class="profile-bars" aria-label="맛 프로파일">
+              <div class="profile-row">
+                <span class="profile-label">산미</span>
+                <div class="profile-track" aria-hidden="true"><div class="profile-fill" style="width: 30%;"></div></div>
+                <span class="profile-score tabular">1.5/5</span>
+              </div>
+              <div class="profile-row">
+                <span class="profile-label">단맛</span>
+                <div class="profile-track" aria-hidden="true"><div class="profile-fill" style="width: 74%;"></div></div>
+                <span class="profile-score tabular">3.7/5</span>
+              </div>
+              <div class="profile-row">
+                <span class="profile-label">바디감</span>
+                <div class="profile-track" aria-hidden="true"><div class="profile-fill" style="width: 92%;"></div></div>
+                <span class="profile-score tabular">4.6/5</span>
+              </div>
+            </div>
+            <div class="bean-actions">
+              <button type="button" class="btn btn--primary btn--sm select-bean-btn" data-taste="bold" data-bean-name="과테말라 안티구아 벨라비스타">
+                이 원두로 구독 담기
+              </button>
+              <button type="button" class="btn btn--secondary btn--sm open-recipe-btn" data-recipe="guatemala-antigua">
+                추출 레시피
+              </button>
+            </div>
+          </article>
+
+          <!-- Bean 4 -->
+          <article class="bean-card" data-category="decaf" data-bean-id="colombia-sugarcane">
+            <div class="bean-header">
+              <div>
+                <span class="bean-origin-en">COLOMBIA · HUILA SUGARCANE DECAF</span>
+                <h3 class="bean-name">콜롬비아 슈가케인 디카페인</h3>
+              </div>
+              <span class="roast-badge roast-badge--medium">중배전 · 디카페인</span>
+            </div>
+            <ul class="bean-notes-list" aria-label="커핑 노트">
+              <li class="note-tag">사탕수수 단맛</li>
+              <li class="note-tag">오렌지 필</li>
+              <li class="note-tag">헤이즐넛</li>
+            </ul>
+            <p class="bean-desc">
+              천연 사탕수수 발효 공법으로 카페인만 부드럽게 제거해 디카페인 특유의 밍밍함이 없습니다. 늦은 오후나 저녁에도 편안하게 즐겨보세요.
+            </p>
+            <div class="profile-bars" aria-label="맛 프로파일">
+              <div class="profile-row">
+                <span class="profile-label">산미</span>
+                <div class="profile-track" aria-hidden="true"><div class="profile-fill" style="width: 52%;"></div></div>
+                <span class="profile-score tabular">2.6/5</span>
+              </div>
+              <div class="profile-row">
+                <span class="profile-label">단맛</span>
+                <div class="profile-track" aria-hidden="true"><div class="profile-fill" style="width: 86%;"></div></div>
+                <span class="profile-score tabular">4.3/5</span>
+              </div>
+              <div class="profile-row">
+                <span class="profile-label">바디감</span>
+                <div class="profile-track" aria-hidden="true"><div class="profile-fill" style="width: 70%;"></div></div>
+                <span class="profile-score tabular">3.5/5</span>
+              </div>
+            </div>
+            <div class="bean-actions">
+              <button type="button" class="btn btn--primary btn--sm select-bean-btn" data-taste="decaf" data-bean-name="콜롬비아 슈가케인 디카페인">
+                이 원두로 구독 담기
+              </button>
+              <button type="button" class="btn btn--secondary btn--sm open-recipe-btn" data-recipe="colombia-sugarcane">
+                추출 레시피
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3: PRICING PLANS & SUBSCRIPTION APPLICATION FORM
+         ==================================================================== -->
+    <section class="section section--warm" id="plans" aria-labelledby="plans-heading">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <p class="eyebrow">SUBSCRIPTION PLANS</p>
+          <h2 id="plans-heading" class="section-title">투명한 정기구독 플랜</h2>
+          <p class="section-desc">
+            배송비와 할인 금액을 숨기지 않고 그대로 보여드립니다. 수령 방식에 따라 회당 결제 금액과 월 예상 비용이 즉시 계산됩니다.
+          </p>
+        </div>
+
+        <!-- Delivery / Pickup Cadence Toggle -->
+        <div class="cadence-switch-wrap">
+          <div class="cadence-group" role="group" aria-label="수령 주기 및 방식 선택">
+            <button type="button" class="cadence-btn" data-cadence="biweekly" aria-pressed="true">
+              2주마다 배송
+            </button>
+            <button type="button" class="cadence-btn" data-cadence="monthly" aria-pressed="false">
+              4주마다 배송
+            </button>
+            <button type="button" class="cadence-btn" data-cadence="pickup" aria-pressed="false">
+              망원 매장 픽업
+              <span class="save-pill">10% 추가 할인</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Pricing Tiers -->
+        <div class="plans-grid" id="plans-grid">
+          <article class="plan-card" data-plan-card="single">
+            <div>
+              <span class="plan-weight tabular">200g · 약 12~14잔 분량</span>
+              <h3 class="plan-name">싱글 모닝</h3>
+              <p class="plan-sub">하루 1잔, 혼자서 신선하게 비우기 좋은 양</p>
+            </div>
+            <div class="plan-price-block">
+              <div class="plan-price-main">
+                <span class="plan-price-num tabular" data-price-for="single">16,500원</span>
+                <span class="plan-price-unit" data-unit-for="single">/ 2주</span>
+              </div>
+              <p class="plan-price-note tabular" data-note-for="single">배송비 무료 · 정가 대비 12% 할인 (월 33,000원)</p>
+            </div>
+            <ul class="plan-features">
+              <li>
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>원하는 취향 원두 1종 (200g)</span>
+              </li>
+              <li>
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>추출 도구별 무료 맞춤 분쇄</span>
+              </li>
+              <li>
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>언제든 건너뛰기 · 원두 교체 가능</span>
+              </li>
+            </ul>
+            <button type="button" class="btn btn--secondary btn--full choose-plan-btn" data-plan="single">
+              싱글 모닝 선택하기
+            </button>
+          </article>
+
+          <article class="plan-card plan-card--popular plan-card--selected" data-plan-card="daily">
+            <span class="popular-tag">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              단골 최다 선택
+            </span>
+            <div>
+              <span class="plan-weight tabular">400g (200g × 2봉) · 약 25~28잔 분량</span>
+              <h3 class="plan-name">데일리 로스터리</h3>
+              <p class="plan-sub">매일 2잔 또는 두 사람이 함께 즐기는 베스트 플랜</p>
+            </div>
+            <div class="plan-price-block">
+              <div class="plan-price-main">
+                <span class="plan-price-num tabular" data-price-for="daily">29,800원</span>
+                <span class="plan-price-unit" data-unit-for="daily">/ 2주</span>
+              </div>
+              <p class="plan-price-note tabular" data-note-for="daily">배송비 무료 · 정가 대비 18% 할인 (월 59,600원)</p>
+            </div>
+            <ul class="plan-features">
+              <li>
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>싱글 오리진 + 블렌드 2종 교차 구성 가능</span>
+              </li>
+              <li>
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>200g 소포장으로 끝까지 신선한 향 유지</span>
+              </li>
+              <li>
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>첫 배송 시 게이샤 마이크로롯 40g 시음팩 증정</span>
+              </li>
+            </ul>
+            <button type="button" class="btn btn--primary btn--full choose-plan-btn" data-plan="daily">
+              데일리 로스터리 선택됨
+            </button>
+          </article>
+
+          <article class="plan-card" data-plan-card="office">
+            <div>
+              <span class="plan-weight tabular">800g (400g × 2봉) · 약 50~55잔 분량</span>
+              <h3 class="plan-name">홈카페 &amp; 스튜디오</h3>
+              <p class="plan-sub">에스프레소 머신 유저와 소규모 팀을 위한 대용량</p>
+            </div>
+            <div class="plan-price-block">
+              <div class="plan-price-main">
+                <span class="plan-price-num tabular" data-price-for="office">54,000원</span>
+                <span class="plan-price-unit" data-unit-for="office">/ 2주</span>
+              </div>
+              <p class="plan-price-note tabular" data-note-for="office">배송비 무료 · 정가 대비 24% 할인 (월 108,000원)</p>
+            </div>
+            <ul class="plan-features">
+              <li>
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>에스프레소 · 필터 용도별 2종 분할 발송</span>
+              </li>
+              <li>
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>로스터 1:1 추출 세팅 문자 상담 지원</span>
+              </li>
+              <li>
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>사업자 지출증빙 현금영수증 · 세금계산서 발급</span>
+              </li>
+            </ul>
+            <button type="button" class="btn btn--secondary btn--full choose-plan-btn" data-plan="office">
+              홈카페 &amp; 스튜디오 선택하기
+            </button>
+          </article>
+        </div>
+
+        <!-- SUBSCRIPTION CUSTOMIZER & APPLICATION FORM -->
+        <div class="checkout-panel" id="subscribe-form" aria-labelledby="form-heading">
+          <div style="margin-bottom: 24px;">
+            <p class="eyebrow">START YOUR SUBSCRIPTION</p>
+            <h3 id="form-heading" style="font-size: clamp(1.4rem, 2.5vw, 1.85rem); margin-bottom: 6px;">
+              맞춤 정기구독 신청서
+            </h3>
+            <p class="section-desc" style="font-size: 0.98rem;">
+              선택하신 플랜과 분쇄도를 확인하고 연락처를 남겨주시면, 이번 주 화요일 로스팅 배치로 예약됩니다.
+            </p>
+          </div>
+
+          <!-- Focusable Error Summary (WCAG / ui-ux-pro-max) -->
+          <div
+            class="error-summary"
+            id="error-summary"
+            role="alert"
+            tabindex="-1"
+            aria-labelledby="error-summary-title"
+            data-visible="false"
+          >
+            <h4 class="error-summary-title" id="error-summary-title">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              입력 내용을 확인해 주세요
+            </h4>
+            <ul class="error-summary-list" id="error-summary-list"></ul>
+          </div>
+
+          <div class="checkout-layout" id="checkout-layout">
+            <form id="subscription-form" novalidate>
+              <!-- Step A: Taste Profile -->
+              <fieldset class="form-fieldset">
+                <legend class="form-legend">1. 선호하는 원두 스타일</legend>
+                <div class="choice-grid">
+                  <div class="choice-option">
+                    <input type="radio" name="taste" id="taste-fruity" value="fruity">
+                    <label class="choice-card" for="taste-fruity">
+                      <strong>화사한 산미</strong>
+                      <span>에티오피아 아리차 등</span>
+                    </label>
+                  </div>
+                  <div class="choice-option">
+                    <input type="radio" name="taste" id="taste-balanced" value="balanced" checked>
+                    <label class="choice-card" for="taste-balanced">
+                      <strong>밸런스 · 고소함</strong>
+                      <span>온도 하우스 블렌드 등</span>
+                    </label>
+                  </div>
+                  <div class="choice-option">
+                    <input type="radio" name="taste" id="taste-bold" value="bold">
+                    <label class="choice-card" for="taste-bold">
+                      <strong>묵직한 바디</strong>
+                      <span>과테말라 안티구아 등</span>
+                    </label>
+                  </div>
+                  <div class="choice-option">
+                    <input type="radio" name="taste" id="taste-decaf" value="decaf">
+                    <label class="choice-card" for="taste-decaf">
+                      <strong>디카페인</strong>
+                      <span>콜롬비아 슈가케인</span>
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Step B: Grind Size -->
+              <fieldset class="form-fieldset">
+                <legend class="form-legend">2. 분쇄도 선택</legend>
+                <div class="choice-grid">
+                  <div class="choice-option">
+                    <input type="radio" name="grind" id="grind-whole" value="whole" checked>
+                    <label class="choice-card" for="grind-whole">
+                      <strong>홀빈 (원두 그대로)</strong>
+                      <span>가장 오래 향이 유지됨</span>
+                    </label>
+                  </div>
+                  <div class="choice-option">
+                    <input type="radio" name="grind" id="grind-drip" value="drip">
+                    <label class="choice-card" for="grind-drip">
+                      <strong>핸드드립 · 커피메이커</strong>
+                      <span>중간 굵기 분쇄</span>
+                    </label>
+                  </div>
+                  <div class="choice-option">
+                    <input type="radio" name="grind" id="grind-espresso" value="espresso">
+                    <label class="choice-card" for="grind-espresso">
+                      <strong>에스프레소 · 모카포트</strong>
+                      <span>곱게 분쇄</span>
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Step C: Subscriber Details -->
+              <fieldset class="form-fieldset" style="margin-bottom: 24px;">
+                <legend class="form-legend">3. 수령인 정보</legend>
+                <div class="fields-grid fields-grid--two">
+                  <div class="field">
+                    <label class="field-label" for="sub-name">
+                      받는 분 성함 <span class="req-mark" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="sub-name"
+                      name="name"
+                      class="field-input"
+                      autocomplete="name"
+                      aria-required="true"
+                      aria-describedby="sub-name-hint sub-name-error"
+                      placeholder="예: 김온도"
+                    >
+                    <span class="field-hint" id="sub-name-hint">로스팅 엽서에 적어드릴 성함 또는 닉네임</span>
+                    <span class="field-error" id="sub-name-error" role="alert" data-visible="false"></span>
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="sub-phone">
+                      휴대폰 번호 <span class="req-mark" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      id="sub-phone"
+                      name="phone"
+                      class="field-input tabular"
+                      autocomplete="tel"
+                      inputmode="tel"
+                      aria-required="true"
+                      aria-describedby="sub-phone-hint sub-phone-error"
+                      placeholder="010-1234-5678"
+                    >
+                    <span class="field-hint" id="sub-phone-hint">하이픈(-) 없이 입력해도 자동으로 인식합니다</span>
+                    <span class="field-error" id="sub-phone-error" role="alert" data-visible="false"></span>
+                  </div>
+                </div>
+
+                <div class="fields-grid" style="margin-top: 18px;">
+                  <div class="field">
+                    <label class="field-label" for="sub-email">
+                      이메일 주소 <span class="req-mark" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      id="sub-email"
+                      name="email"
+                      class="field-input"
+                      autocomplete="email"
+                      aria-required="true"
+                      aria-describedby="sub-email-hint sub-email-error"
+                      placeholder="coffee@example.com"
+                    >
+                    <span class="field-hint" id="sub-email-hint">로스팅 노트와 배송/건너뛰기 관리 링크를 보내드립니다</span>
+                    <span class="field-error" id="sub-email-error" role="alert" data-visible="false"></span>
+                  </div>
+
+                  <div class="field" id="address-field-wrap">
+                    <label class="field-label" for="sub-address">
+                      배송 주소 <span class="req-mark" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="sub-address"
+                      name="address"
+                      class="field-input"
+                      autocomplete="street-address"
+                      aria-required="true"
+                      aria-describedby="sub-address-hint sub-address-error"
+                      placeholder="예: 서울 마포구 망원로 12길 24, 302호"
+                    >
+                    <span class="field-hint" id="sub-address-hint">매장 픽업 선택 시 배송 주소 없이 신청 가능합니다</span>
+                    <span class="field-error" id="sub-address-error" role="alert" data-visible="false"></span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <button type="submit" class="btn btn--primary btn--full" id="submit-sub-btn">
+                <span id="submit-btn-label">정기구독 예약 완료하기</span>
+              </button>
+            </form>
+
+            <!-- Live Subscription Summary -->
+            <aside class="summary-box" aria-label="선택한 정기구독 요약">
+              <h4 class="summary-title">내 구독 요약</h4>
+              <dl class="summary-dl">
+                <div class="summary-row">
+                  <dt>선택 플랜</dt>
+                  <dd id="sum-plan">데일리 로스터리 (400g)</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>수령 방식</dt>
+                  <dd id="sum-cadence">2주마다 무료배송</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>원두 스타일</dt>
+                  <dd id="sum-taste">밸런스 · 고소함</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>분쇄도</dt>
+                  <dd id="sum-grind">홀빈 (원두 그대로)</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>첫 로스팅 예정일</dt>
+                  <dd class="tabular">12월 22일 (화)</dd>
+                </div>
+              </dl>
+
+              <div class="summary-total">
+                <span class="summary-total-label">회당 결제 예정액</span>
+                <span class="summary-total-price tabular" id="sum-price">29,800원</span>
+              </div>
+              <p style="font-size: 0.875rem; color: var(--color-muted-foreground);" class="tabular" id="sum-monthly-note">
+                월 예상 비용 59,600원 · 배송비 0원 포함
+              </p>
+
+              <div class="summary-guarantee">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" style="margin-top: 2px;">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span>첫 배송을 드셔보시고 입맛에 맞지 않으면 다음 회차 원두를 무료로 다시 볶아드립니다.</span>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Accessible Confirmation State -->
+          <div class="success-panel" id="success-panel" role="status" aria-live="polite" tabindex="-1" data-visible="false">
+            <div class="success-badge">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              정기구독 예약이 접수되었습니다
+            </div>
+            <h4 style="font-size: 1.35rem; margin-bottom: 10px;" id="success-headline">환영합니다! 이번 주 화요일 로스팅 배치에 배정되었습니다.</h4>
+            <p id="success-details" style="margin-bottom: 18px; color: var(--color-espresso);"></p>
+            <button type="button" class="btn btn--secondary btn--sm" id="edit-order-btn">구독 옵션 다시 수정하기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4: SOCIAL PROOF / NEIGHBORHOOD REVIEWS (Accessible Carousel)
+         ==================================================================== -->
+    <section class="section" id="reviews" aria-labelledby="reviews-heading">
+      <div class="container">
+        <div class="reviews-controls">
+          <div class="section-header" style="margin-bottom: 0;">
+            <p class="eyebrow">NEIGHBORHOOD VOICES</p>
+            <h2 id="reviews-heading" class="section-title">망원동 단골들의 아침 기록</h2>
+          </div>
+          <div class="carousel-nav" aria-label="후기 탐색 컨트롤">
+            <span class="filter-status tabular" id="review-pos" aria-live="polite">강조 후기 1 / 3</span>
+            <button type="button" class="icon-btn" id="review-prev" aria-label="이전 후기 보기">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button type="button" class="icon-btn" id="review-next" aria-label="다음 후기 보기">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            <button type="button" class="icon-btn" id="review-pause" aria-label="후기 자동 전환 일시정지" aria-pressed="false">
+              <svg class="icon" id="pause-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16"></rect>
+                <rect x="14" y="4" width="4" height="16"></rect>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="reviews-grid" id="reviews-grid">
+          <article class="review-card review-card--active" data-review-index="0">
+            <div class="review-stars" role="img" aria-label="별점 5점 만점에 5점">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" style="fill: currentColor;" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg class="icon icon--sm" viewBox="0 0 24 24" style="fill: currentColor;" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg class="icon icon--sm" viewBox="0 0 24 24" style="fill: currentColor;" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg class="icon icon--sm" viewBox="0 0 24 24" style="fill: currentColor;" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg class="icon icon--sm" viewBox="0 0 24 24" style="fill: currentColor;" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </div>
+            <p class="review-quote">
+              “목요일 아침에 현관문을 열면 박스 밖으로 은은하게 원두 향이 올라와요. 봉투마다 적힌 물 온도와 레스팅 날짜대로 내려 마시니 집에서도 매장 맛이 그대로 납니다.”
+            </p>
+            <div class="review-author">
+              <span class="author-avatar" aria-hidden="true">서</span>
+              <div class="author-meta">
+                <strong>서지현 님</strong>
+                <span>데일리 로스터리 9개월째 구독 · 마포구 합정동</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card" data-review-index="1">
+            <div class="review-stars" role="img" aria-label="별점 5점 만점에 5점">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" style="fill: currentColor;" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg class="icon icon--sm" viewBox="0 0 24 24" style="fill: currentColor;" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg class="icon icon--sm" viewBox="0 0 24 24" style="fill: currentColor;" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg class="icon icon--sm" viewBox="0 0 24 24" style="fill: currentColor;" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg class="icon icon--sm" viewBox="0 0 24 24" style="fill: currentColor;" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </div>
+            <p class="review-quote">
+              “매장 픽업 플랜으로 2주마다 들르는데 10% 할인에 브루잉 1잔까지 챙겨주셔서 산책 겸 방문하는 재미가 큽니다. 디카페인 원두도 고소해서 밤에 자주 내려 마셔요.”
+            </p>
+            <div class="review-author">
+              <span class="author-avatar" aria-hidden="true">민</span>
+              <div class="author-meta">
+                <strong>박민수 님</strong>
+                <span>싱글 모닝 매장 픽업 6개월째 · 마포구 망원동</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card" data-review-index="2">
+            <div class="review-stars" role="img" aria-label="별점 5점 만점에 5점">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" style="fill: currentColor;" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg class="icon icon--sm" viewBox="0 0 24 24" style="fill: currentColor;" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg class="icon icon--sm" viewBox="0 0 24 24" style="fill: currentColor;" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg class="icon icon--sm" viewBox="0 0 24 24" style="fill: currentColor;" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg class="icon icon--sm" viewBox="0 0 24 24" style="fill: currentColor;" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </div>
+            <p class="review-quote">
+              “5명 남짓한 디자인 스튜디오에서 홈카페 플랜으로 에스프레소와 드립용을 반반씩 받아요. 출장 주간엔 알림톡에서 바로 건너뛰기 할 수 있어 낭비가 없습니다.”
+            </p>
+            <div class="review-author">
+              <span class="author-avatar" aria-hidden="true">정</span>
+              <div class="author-meta">
+                <strong>정우진 님</strong>
+                <span>홈카페 &amp; 스튜디오 1년째 구독 · 서대문구 연희동</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5: FAQ ACCORDION
+         ==================================================================== -->
+    <section class="section section--warm" id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <p class="eyebrow">FREQUENTLY ASKED QUESTIONS</p>
+          <h2 id="faq-heading" class="section-title">자주 묻는 질문</h2>
+          <p class="section-desc">구독 전 궁금한 점을 미리 정리했습니다. 더 자세한 문의는 매장 전화나 카카오 채널로 편하게 남겨주세요.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-panel-1" id="faq-btn-1">
+                <span>원두가 남았을 때 배송을 한 번 건너뛰거나 해지할 수 있나요?</span>
+                <svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+              네, 약정 기간이나 위약금이 전혀 없습니다. 매주 월요일 오후 발송되는 구독 알림 링크에서 클릭 한 번으로 이번 회차 건너뛰기, 주기 변경, 또는 즉시 해지가 가능합니다.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+                <span>로스팅 후 바로 마셔도 되나요, 레스팅이 필요한가요?</span>
+                <svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" hidden>
+              화요일에 볶아 수요일 발송되므로 목~금요일 수령 시점이 가장 기분 좋게 향이 열리기 시작하는 때입니다. 핸드드립은 수령 직후부터, 에스프레소는 배전일로부터 7일 이후부터 가장 안정적인 크레마와 단맛을 느낄 수 있습니다.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+                <span>분쇄도를 중간에 바꾸거나 다른 원두로 교체할 수 있나요?</span>
+                <svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" hidden>
+              물론입니다. 그라인더를 새로 들이셨거나 계절에 따라 다른 원두를 마시고 싶을 때 화요일 오전 10시 마감 전까지 옵션을 변경하시면 그 주 배치부터 바로 반영됩니다.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4" id="faq-btn-4">
+                <span>망원동 매장 픽업은 언제 방문하면 되나요?</span>
+                <svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" hidden>
+              매주 수요일 오전 10시부터 일요일 마감(20:00) 사이에 편하신 시간에 방문해 성함을 말씀해 주시면 됩니다. 픽업 시 10% 추가 할인과 함께 그날의 추천 브루잉 커피 1잔을 무료로 내려드립니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 6: TRANSPARENT ROASTERY HOURS & LOCATION
+         ==================================================================== -->
+    <section class="section" id="roastery-hours" aria-labelledby="hours-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">VISIT OUR ROASTERY</p>
+          <h2 id="hours-heading" class="section-title">망원동 로스터리 &amp; 주간 로스팅 일정</h2>
+          <p class="section-desc">
+            정기구독 원두가 볶이는 공간을 언제든 들러 시음해 보실 수 있습니다. 운영 시간과 출고 마감 일정을 투명하게 안내합니다.
+          </p>
+        </div>
+
+        <div class="roastery-grid">
+          <div class="info-card">
+            <h3>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--color-primary);">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15 14"></polyline>
+              </svg>
+              매장 운영 시간
+            </h3>
+            <ul class="schedule-list tabular">
+              <li>
+                <span class="schedule-day">화요일 – 금요일</span>
+                <span class="schedule-time">09:00 – 20:00 (라스트오더 19:30)</span>
+              </li>
+              <li>
+                <span class="schedule-day">토요일 – 일요일</span>
+                <span class="schedule-time">10:00 – 20:30 (라스트오더 20:00)</span>
+              </li>
+              <li>
+                <span class="schedule-day">매주 월요일</span>
+                <span class="schedule-time">정기 휴무 (생두 선별 및 장비 점검)</span>
+              </li>
+            </ul>
+            <p style="margin-top: 16px; font-size: 0.9375rem; color: var(--color-foreground);">
+              <strong>위치:</strong> 서울 마포구 망원로 12길 24, 1층 온도 로스터리 (망원역 2번 출구 도보 6분)
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--color-primary);">
+                <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              주간 로스팅 &amp; 배송 스케줄
+            </h3>
+            <ul class="schedule-list tabular">
+              <li>
+                <span class="schedule-day">화요일 10:00</span>
+                <span class="schedule-time">금주 정기구독 주문 · 옵션 변경 마감</span>
+              </li>
+              <li>
+                <span class="schedule-day">화요일 11:00 – 17:00</span>
+                <span class="schedule-time">5kg 소량 배치 로스팅 및 품질 커핑</span>
+              </li>
+              <li>
+                <span class="schedule-day">수요일 14:00</span>
+                <span class="schedule-time">우체국 택배 일괄 출고 · 매장 픽업 개시</span>
+              </li>
+            </ul>
+            <div style="margin-top: 18px;">
+              <a href="#subscribe-form" class="btn btn--primary btn--sm">이번 주 배치로 구독 예약하기</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <p class="footer-brand">ONDO ROASTERY · 온도 로스터리</p>
+          <p class="footer-note">
+            동네의 속도로 정직하게 볶는 스페셜티 로스터리.<br>
+            서울 마포구 망원로 12길 24, 1층 · 대표 로스터 이온도
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">빠른 이동</h2>
+          <ul class="footer-links">
+            <li><a href="#how-it-works">구독 여정</a></li>
+            <li><a href="#monthly-beans">이달의 원두</a></li>
+            <li><a href="#plans">구독 플랜 및 요금</a></li>
+            <li><a href="#faq">자주 묻는 질문</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">구독 문의</h2>
+          <ul class="footer-links tabular">
+            <li><a href="tel:02-332-0914">전화: 02-332-0914 (화–일 09:00–20:00)</a></li>
+            <li><a href="mailto:roast@ondoroastery.kr">이메일: roast@ondoroastery.kr</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 ONDO ROASTERY. All rights reserved.</span>
+        <span>사업자등록번호 412-28-01948 · 통신판매업신고 제2024-서울마포-1820호</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       ACCESSIBLE NATIVE <dialog> MODAL: BREWING RECIPE GUIDE
+       ====================================================================== -->
+  <dialog class="brew-dialog" id="recipe-dialog" aria-labelledby="dialog-bean-title" aria-describedby="dialog-bean-desc">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 4px;">ROASTER'S BREW GUIDE</span>
+          <h2 id="dialog-bean-title" style="font-size: 1.4rem;">에티오피아 예가체프 아리차</h2>
+        </div>
+        <button type="button" class="icon-btn" id="dialog-close-btn" aria-label="추출 레시피 창 닫기">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <p id="dialog-bean-desc" style="color: var(--color-muted-foreground); font-size: 0.95rem;"></p>
+
+      <div class="dialog-recipe-grid tabular">
+        <div class="recipe-cell">
+          <span>권장 도징 / 물 양</span>
+          <strong id="recipe-ratio">원두 18g · 물 280ml</strong>
+        </div>
+        <div class="recipe-cell">
+          <span>물 온도</span>
+          <strong id="recipe-temp">92°C</strong>
+        </div>
+        <div class="recipe-cell">
+          <span>총 추출 시간</span>
+          <strong id="recipe-time">2분 25초</strong>
+        </div>
+        <div class="recipe-cell">
+          <span>추천 추출 도구</span>
+          <strong id="recipe-tool">V60 핸드드립</strong>
+        </div>
+      </div>
+
+      <p id="recipe-tip" style="font-size: 0.9375rem; padding: 14px; border-radius: var(--radius-sm); background-color: var(--color-background-warm); color: var(--color-espresso); margin-bottom: 20px;"></p>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end;">
+        <button type="button" class="btn btn--secondary btn--sm" id="dialog-cancel-btn">닫기</button>
+        <button type="button" class="btn btn--primary btn--sm" id="dialog-select-btn">이 원두로 구독 담기</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- POLITE TOAST REGION (aria-live="polite", never steals focus) -->
+  <div class="toast-region" aria-live="polite" aria-atomic="true">
+    <div class="toast-card" id="toast-card" role="status" data-visible="false">
+      <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+      <span id="toast-message"></span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ====================================================================
+         DATA: PLANS, CADENCE PRICING, RECIPES
+         ==================================================================== */
+      const PLANS = {
+        single: {
+          name: '싱글 모닝 (200g)',
+          shortName: '싱글 모닝',
+          prices: {
+            biweekly: { price: 16500, unit: '/ 2주', note: '배송비 무료 · 정가 대비 12% 할인 (월 33,000원)', monthly: '월 예상 비용 33,000원 · 배송비 0원 포함' },
+            monthly:  { price: 17500, unit: '/ 4주', note: '배송비 무료 · 정가 대비 7% 할인 (월 17,500원)', monthly: '월 예상 비용 17,500원 · 배송비 0원 포함' },
+            pickup:   { price: 14850, unit: '/ 회',  note: '매장 픽업 10% 추가 할인 · 브루잉 1잔 무료', monthly: '매장 방문 픽업 · 픽업 당일 브루잉 1잔 증정' }
+          }
+        },
+        daily: {
+          name: '데일리 로스터리 (400g)',
+          shortName: '데일리 로스터리',
+          prices: {
+            biweekly: { price: 29800, unit: '/ 2주', note: '배송비 무료 · 정가 대비 18% 할인 (월 59,600원)', monthly: '월 예상 비용 59,600원 · 배송비 0원 포함' },
+            monthly:  { price: 31500, unit: '/ 4주', note: '배송비 무료 · 정가 대비 14% 할인 (월 31,500원)', monthly: '월 예상 비용 31,500원 · 배송비 0원 포함' },
+            pickup:   { price: 26820, unit: '/ 회',  note: '매장 픽업 10% 추가 할인 · 브루잉 1잔 무료', monthly: '매장 방문 픽업 · 픽업 당일 브루잉 1잔 증정' }
+          }
+        },
+        office: {
+          name: '홈카페 & 스튜디오 (800g)',
+          shortName: '홈카페 & 스튜디오',
+          prices: {
+            biweekly: { price: 54000, unit: '/ 2주', note: '배송비 무료 · 정가 대비 24% 할인 (월 108,000원)', monthly: '월 예상 비용 108,000원 · 배송비 0원 포함' },
+            monthly:  { price: 57000, unit: '/ 4주', note: '배송비 무료 · 정가 대비 20% 할인 (월 57,000원)', monthly: '월 예상 비용 57,000원 · 배송비 0원 포함' },
+            pickup:   { price: 48600, unit: '/ 회',  note: '매장 픽업 10% 추가 할인 · 브루잉 1잔 무료', monthly: '매장 방문 픽업 · 픽업 당일 브루잉 1잔 증정' }
+          }
+        }
+      };
+
+      const CADENCE_LABELS = {
+        biweekly: '2주마다 무료배송',
+        monthly: '4주마다 무료배송',
+        pickup: '망원동 매장 픽업 (10% 할인)'
+      };
+
+      const TASTE_LABELS = {
+        fruity: '화사한 산미 (에티오피아 아리차)',
+        balanced: '밸런스 · 고소함 (온도 하우스)',
+        bold: '묵직한 바디 (과테말라 안티구아)',
+        decaf: '디카페인 (콜롬비아 슈가케인)'
+      };
+
+      const GRIND_LABELS = {
+        whole: '홀빈 (원두 그대로)',
+        drip: '핸드드립 · 커피메이커',
+        espresso: '에스프레소 · 모카포트'
+      };
+
+      const RECIPES = {
+        'ethiopia-aricha': {
+          title: '에티오피아 예가체프 아리차',
+          taste: 'fruity',
+          desc: '복숭아의 달콤함과 베르가못의 맑은 향미를 살리기 위해 뜸들이기 후 3번에 나누어 천천히 푸어링하세요.',
+          ratio: '원두 18g · 물 280ml',
+          temp: '92°C',
+          time: '2분 25초',
+          tool: 'V60 / 칼리타 핸드드립',
+          tip: '로스터 팁: 뜸들이기 40g(35초) 후 1차 120g, 2차 220g, 3차 280g 순서로 부으면 홍차처럼 깨끗한 여운이 살아납니다.'
+        },
+        'ondo-house': {
+          title: '망원동 온도 하우스 블렌드',
+          taste: 'balanced',
+          desc: '아몬드의 고소함과 밀크 초콜릿 단맛을 끌어내는 데일리 밸런스 레시피입니다. 드립과 에스프레소 모두 안정적입니다.',
+          ratio: '원두 20g · 물 300ml',
+          temp: '90°C',
+          time: '2분 30초',
+          tool: '핸드드립 · 에스프레소 겸용',
+          tip: '로스터 팁: 아이스로 드실 땐 얼음 120g 위에 뜨거운 물 180ml로 진하게 내리면 카라멜 단맛이 또렷해집니다.'
+        },
+        'guatemala-antigua': {
+          title: '과테말라 안티구아 벨라비스타',
+          taste: 'bold',
+          desc: '다크 카카오의 묵직한 질감과 흑설탕 단맛을 위해 물 온도를 살짝 낮춰 과추출을 방지하는 것이 핵심입니다.',
+          ratio: '원두 19g · 추출 38g (1:2)',
+          temp: '89°C (드립 시 88°C)',
+          time: '27~30초 (에스프레소)',
+          tool: '에스프레소 · 모카포트 · 라떼',
+          tip: '로스터 팁: 스팀 우유 180ml와 섞으면 별도 시럽 없이도 군밤과 초콜릿 풍미의 묵직한 라떼가 됩니다.'
+        },
+        'colombia-sugarcane': {
+          title: '콜롬비아 슈가케인 디카페인',
+          taste: 'decaf',
+          desc: '사탕수수 발효 공법 원두는 추출 속도가 다소 빠른 편이라 평소보다 한 단계 곱게 갈면 단맛이 더욱 풍성합니다.',
+          ratio: '원두 18g · 물 270ml',
+          temp: '90°C',
+          time: '2분 15초',
+          tool: '핸드드립 · 에어로프레스',
+          tip: '로스터 팁: 따뜻하게 마시다 60°C 정도로 살짝 식었을 때 오렌지 필과 사탕수수 단맛이 가장 잘 느껴집니다.'
+        }
+      };
+
+      let state = {
+        plan: 'daily',
+        cadence: 'biweekly',
+        taste: 'balanced',
+        grind: 'whole'
+      };
+
+      const formatKRW = (n) => n.toLocaleString('ko-KR') + '원';
+
+      /* ====================================================================
+         TOAST NOTIFICATION (Non-intrusive, cancels prior timer safely)
+         ==================================================================== */
+      const toastCard = document.getElementById('toast-card');
+      const toastMsg = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (toastTimer) clearTimeout(toastTimer);
+        toastMsg.textContent = message;
+        toastCard.setAttribute('data-visible', 'true');
+        toastTimer = setTimeout(() => {
+          toastCard.setAttribute('data-visible', 'false');
+        }, 3800);
+      }
+
+      /* ====================================================================
+         MOBILE DRAWER (Accessible focus move, Escape close, focus restore)
+         ==================================================================== */
+      const menuToggleBtn = document.getElementById('menu-toggle-btn');
+      const menuCloseBtn = document.getElementById('menu-close-btn');
+      const drawerBackdrop = document.getElementById('mobile-drawer-backdrop');
+      const drawerLinks = drawerBackdrop.querySelectorAll('a');
+
+      function openDrawer() {
+        drawerBackdrop.hidden = false;
+        drawerBackdrop.setAttribute('data-open', 'true');
+        menuToggleBtn.setAttribute('aria-expanded', 'true');
+        menuCloseBtn.focus();
+      }
+
+      function closeDrawer(restoreFocus = true) {
+        drawerBackdrop.setAttribute('data-open', 'false');
+        drawerBackdrop.hidden = true;
+        menuToggleBtn.setAttribute('aria-expanded', 'false');
+        if (restoreFocus) menuToggleBtn.focus();
+      }
+
+      menuToggleBtn.addEventListener('click', openDrawer);
+      menuCloseBtn.addEventListener('click', () => closeDrawer(true));
+      drawerBackdrop.addEventListener('click', (e) => {
+        if (e.target === drawerBackdrop) closeDrawer(true);
+      });
+      drawerLinks.forEach((link) => {
+        link.addEventListener('click', () => closeDrawer(false));
+      });
+      document.addEventListener('keydown', (e) => {
+        if (drawerBackdrop.getAttribute('data-open') !== 'true') return;
+        if (e.key === 'Escape') {
+          closeDrawer(true);
+          return;
+        }
+        if (e.key === 'Tab') {
+          const focusables = drawerBackdrop.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])');
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      /* ====================================================================
+         BEAN FILTER CHIPS + LIVE STATUS ANNOUNCEMENT
+         ==================================================================== */
+      const filterBtns = document.querySelectorAll('.chip-btn[data-filter]');
+      const beanCards = document.querySelectorAll('.bean-card');
+      const filterStatus = document.getElementById('bean-filter-status');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.dataset.filter;
+          filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+
+          let visibleCount = 0;
+          beanCards.forEach((card) => {
+            const match = selected === 'all' || card.dataset.category === selected;
+            card.hidden = !match;
+            if (match) visibleCount += 1;
+          });
+
+          const label = btn.textContent.trim();
+          filterStatus.textContent = selected === 'all'
+            ? `총 ${visibleCount}종의 원두가 표시되고 있습니다.`
+            : `'${label}' 취향 원두 ${visibleCount}종이 표시되고 있습니다.`;
+        });
+      });
+
+      /* ====================================================================
+         PLANS, CADENCE & LIVE SUMMARY SYNC
+         ==================================================================== */
+      const cadenceBtns = document.querySelectorAll('.cadence-btn[data-cadence]');
+      const choosePlanBtns = document.querySelectorAll('.choose-plan-btn[data-plan]');
+      const planCards = document.querySelectorAll('.plan-card[data-plan-card]');
+      const addressWrap = document.getElementById('address-field-wrap');
+      const addressInput = document.getElementById('sub-address');
+
+      function updatePricingAndSummary() {
+        // Update each plan card price for active cadence
+        Object.keys(PLANS).forEach((key) => {
+          const info = PLANS[key].prices[state.cadence];
+          const priceEl = document.querySelector(`[data-price-for="${key}"]`);
+          const unitEl = document.querySelector(`[data-unit-for="${key}"]`);
+          const noteEl = document.querySelector(`[data-note-for="${key}"]`);
+          if (priceEl) priceEl.textContent = formatKRW(info.price);
+          if (unitEl) unitEl.textContent = info.unit;
+          if (noteEl) noteEl.textContent = info.note;
+        });
+
+        // Update selected card visual + button text
+        planCards.forEach((card) => {
+          const isSelected = card.dataset.planCard === state.plan;
+          card.classList.toggle('plan-card--selected', isSelected);
+          const btn = card.querySelector('.choose-plan-btn');
+          if (btn) {
+            btn.textContent = isSelected
+              ? `${PLANS[card.dataset.planCard].shortName} 선택됨`
+              : `${PLANS[card.dataset.planCard].shortName} 선택하기`;
+            btn.classList.toggle('btn--primary', isSelected);
+            btn.classList.toggle('btn--secondary', !isSelected);
+          }
+        });
+
+        // Address field requirement adjusts cleanly for store pickup
+        const isPickup = state.cadence === 'pickup';
+        addressWrap.hidden = isPickup;
+        addressInput.setAttribute('aria-required', String(!isPickup));
+        if (isPickup) {
+          clearFieldError('sub-address');
+        }
+
+        // Update Summary Box
+        const activePlan = PLANS[state.plan];
+        const activePrice = activePlan.prices[state.cadence];
+        document.getElementById('sum-plan').textContent = activePlan.name;
+        document.getElementById('sum-cadence').textContent = CADENCE_LABELS[state.cadence];
+        document.getElementById('sum-taste').textContent = TASTE_LABELS[state.taste];
+        document.getElementById('sum-grind').textContent = GRIND_LABELS[state.grind];
+        document.getElementById('sum-price').textContent = formatKRW(activePrice.price);
+        document.getElementById('sum-monthly-note').textContent = activePrice.monthly;
+      }
+
+      cadenceBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.cadence = btn.dataset.cadence;
+          cadenceBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          updatePricingAndSummary();
+        });
+      });
+
+      choosePlanBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.plan = btn.dataset.plan;
+          updatePricingAndSummary();
+          showToast(`${PLANS[state.plan].shortName} 플랜이 신청서에 반영되었습니다.`);
+          document.getElementById('subscribe-form').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        });
+      });
+
+      // Taste & Grind radios
+      document.querySelectorAll('input[name="taste"]').forEach((radio) => {
+        radio.addEventListener('change', (e) => {
+          state.taste = e.target.value;
+          updatePricingAndSummary();
+        });
+      });
+
+      document.querySelectorAll('input[name="grind"]').forEach((radio) => {
+        radio.addEventListener('change', (e) => {
+          state.grind = e.target.value;
+          updatePricingAndSummary();
+        });
+      });
+
+      // "이 원두로 구독 담기" buttons
+      function pickBeanForSubscription(tasteKey, beanName) {
+        state.taste = tasteKey;
+        const targetRadio = document.getElementById(`taste-${tasteKey}`);
+        if (targetRadio) targetRadio.checked = true;
+        updatePricingAndSummary();
+        showToast(`'${beanName}' 취향을 신청서에 담았습니다.`);
+        document.getElementById('subscribe-form').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+
+      document.querySelectorAll('.select-bean-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pickBeanForSubscription(btn.dataset.taste, btn.dataset.beanName);
+        });
+      });
+
+      /* ====================================================================
+         BREWING RECIPE NATIVE <dialog> MODAL (Focus trap + Opener return)
+         ==================================================================== */
+      const recipeDialog = document.getElementById('recipe-dialog');
+      const dialogCloseBtn = document.getElementById('dialog-close-btn');
+      const dialogCancelBtn = document.getElementById('dialog-cancel-btn');
+      const dialogSelectBtn = document.getElementById('dialog-select-btn');
+      let lastDialogOpener = null;
+      let currentRecipeKey = 'ethiopia-aricha';
+
+      function openRecipeModal(recipeKey, openerEl) {
+        const data = RECIPES[recipeKey];
+        if (!data) return;
+        currentRecipeKey = recipeKey;
+        lastDialogOpener = openerEl;
+
+        document.getElementById('dialog-bean-title').textContent = data.title;
+        document.getElementById('dialog-bean-desc').textContent = data.desc;
+        document.getElementById('recipe-ratio').textContent = data.ratio;
+        document.getElementById('recipe-temp').textContent = data.temp;
+        document.getElementById('recipe-time').textContent = data.time;
+        document.getElementById('recipe-tool').textContent = data.tool;
+        document.getElementById('recipe-tip').textContent = data.tip;
+
+        if (typeof recipeDialog.showModal === 'function') {
+          recipeDialog.showModal();
+        } else {
+          recipeDialog.setAttribute('open', 'open');
+        }
+        dialogCloseBtn.focus();
+      }
+
+      function closeRecipeModal() {
+        if (typeof recipeDialog.close === 'function' && recipeDialog.open) {
+          recipeDialog.close();
+        } else {
+          recipeDialog.removeAttribute('open');
+        }
+      }
+
+      recipeDialog.addEventListener('close', () => {
+        if (lastDialogOpener && typeof lastDialogOpener.focus === 'function') {
+          lastDialogOpener.focus();
+        }
+      });
+
+      dialogCloseBtn.addEventListener('click', closeRecipeModal);
+      dialogCancelBtn.addEventListener('click', closeRecipeModal);
+      recipeDialog.addEventListener('click', (e) => {
+        const rect = recipeDialog.getBoundingClientRect();
+        const inside = rect.top <= e.clientY && e.clientY <= rect.bottom && rect.left <= e.clientX && e.clientX <= rect.right;
+        if (!inside) closeRecipeModal();
+      });
+
+      dialogSelectBtn.addEventListener('click', () => {
+        const data = RECIPES[currentRecipeKey];
+        closeRecipeModal();
+        if (data) pickBeanForSubscription(data.taste, data.title);
+      });
+
+      document.getElementById('open-hero-recipe').addEventListener('click', (e) => {
+        openRecipeModal('ethiopia-aricha', e.currentTarget);
+      });
+
+      document.querySelectorAll('.open-recipe-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          openRecipeModal(btn.dataset.recipe, e.currentTarget);
+        });
+      });
+
+      /* ====================================================================
+         FORM VALIDATION (ui-ux-pro-max Priority 8: No Premature Validation,
+         Error Summary with Links, Error Clears on Fix, Preserve Input)
+         ==================================================================== */
+      const form = document.getElementById('subscription-form');
+      const errorSummary = document.getElementById('error-summary');
+      const errorSummaryList = document.getElementById('error-summary-list');
+      const submitBtn = document.getElementById('submit-sub-btn');
+      const submitBtnLabel = document.getElementById('submit-btn-label');
+      const checkoutLayout = document.getElementById('checkout-layout');
+      const successPanel = document.getElementById('success-panel');
+      const editOrderBtn = document.getElementById('edit-order-btn');
+
+      const validators = {
+        'sub-name': (val) => {
+          const clean = val.trim();
+          if (!clean) return '받는 분 성함을 입력해 주세요.';
+          if (clean.length < 2) return '성함은 2자 이상 입력해 주세요.';
+          return '';
+        },
+        'sub-phone': (val) => {
+          const digits = val.replace(/[\s\-()]/g, '');
+          if (!digits) return '휴대폰 번호를 입력해 주세요.';
+          if (!/^01[016789]\d{7,8}$/.test(digits)) return '올바른 휴대폰 번호 형식(예: 010-1234-5678)으로 입력해 주세요.';
+          return '';
+        },
+        'sub-email': (val) => {
+          const clean = val.trim();
+          if (!clean) return '이메일 주소를 입력해 주세요.';
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) return '이메일 형식을 확인해 주세요 (예: coffee@example.com).';
+          return '';
+        },
+        'sub-address': (val) => {
+          if (state.cadence === 'pickup') return '';
+          const clean = val.trim();
+          if (!clean) return '원두를 받으실 배송 주소를 입력해 주세요.';
+          if (clean.length < 6) return '도로명 주소와 상세 주소를 조금 더 자세히 입력해 주세요.';
+          return '';
+        }
+      };
+
+      const fieldIds = Object.keys(validators);
+
+      function showFieldError(id, msg) {
+        const input = document.getElementById(id);
+        const errEl = document.getElementById(`${id}-error`);
+        input.setAttribute('aria-invalid', 'true');
+        errEl.textContent = msg;
+        errEl.setAttribute('data-visible', 'true');
+      }
+
+      function clearFieldError(id) {
+        const input = document.getElementById(id);
+        const errEl = document.getElementById(`${id}-error`);
+        input.removeAttribute('aria-invalid');
+        errEl.textContent = '';
+        errEl.setAttribute('data-visible', 'false');
+      }
+
+      // Blur validation ONLY when user entered something (no-premature-validation)
+      // Once invalid, re-check on input so error clears immediately on fix (error-clears-on-fix)
+      fieldIds.forEach((id) => {
+        const input = document.getElementById(id);
+        input.addEventListener('blur', () => {
+          if (input.value.trim() !== '') {
+            const msg = validators[id](input.value);
+            if (msg) showFieldError(id, msg);
+            else clearFieldError(id);
+          }
+        });
+
+        input.addEventListener('input', () => {
+          if (input.getAttribute('aria-invalid') === 'true') {
+            const msg = validators[id](input.value);
+            if (!msg) clearFieldError(id);
+          }
+        });
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const errors = [];
+
+        fieldIds.forEach((id) => {
+          const input = document.getElementById(id);
+          const msg = validators[id](input.value);
+          if (msg) {
+            showFieldError(id, msg);
+            errors.push({ id, msg });
+          } else {
+            clearFieldError(id);
+          }
+        });
+
+        if (errors.length > 0) {
+          errorSummaryList.innerHTML = '';
+          errors.forEach(({ id, msg }) => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = `#${id}`;
+            a.textContent = msg;
+            a.addEventListener('click', (ev) => {
+              ev.preventDefault();
+              document.getElementById(id).focus();
+            });
+            li.appendChild(a);
+            errorSummaryList.appendChild(li);
+          });
+          errorSummary.setAttribute('data-visible', 'true');
+          errorSummary.focus();
+          return;
+        }
+
+        // Valid: hide error summary, disable submit ONLY while in flight
+        errorSummary.setAttribute('data-visible', 'false');
+        submitBtn.disabled = true;
+        submitBtn.setAttribute('aria-busy', 'true');
+        submitBtnLabel.innerHTML = '<span class="spinner" aria-hidden="true"></span> 로스팅 배치 예약 중...';
+
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.removeAttribute('aria-busy');
+          submitBtnLabel.textContent = '정기구독 예약 완료하기';
+
+          const name = document.getElementById('sub-name').value.trim();
+          const email = document.getElementById('sub-email').value.trim();
+          const activePlan = PLANS[state.plan];
+          const activePrice = activePlan.prices[state.cadence];
+
+          document.getElementById('success-headline').textContent =
+            `${name} 님, 이번 주 화요일 로스팅 배치 예약이 완료되었습니다.`;
+          document.getElementById('success-details').textContent =
+            `${activePlan.name} · ${CADENCE_LABELS[state.cadence]} · ${TASTE_LABELS[state.taste]} · ${GRIND_LABELS[state.grind]} (회당 ${formatKRW(activePrice.price)}). 상세 로스팅 노트와 구독 관리 링크를 ${email}로 보내드렸습니다.`;
+
+          checkoutLayout.hidden = true;
+          successPanel.setAttribute('data-visible', 'true');
+          successPanel.focus();
+          showToast('정기구독 예약이 완료되었습니다.');
+        }, 550);
+      });
+
+      editOrderBtn.addEventListener('click', () => {
+        successPanel.setAttribute('data-visible', 'false');
+        checkoutLayout.hidden = false;
+        document.getElementById('sub-name').focus();
+      });
+
+      /* ====================================================================
+         ACCESSIBLE REVIEWS CAROUSEL (Prev/Next, Pause, Stop on Focus/Hover/ReducedMotion)
+         ==================================================================== */
+      const reviewCards = Array.from(document.querySelectorAll('.review-card[data-review-index]'));
+      const reviewPos = document.getElementById('review-pos');
+      const prevBtn = document.getElementById('review-prev');
+      const nextBtn = document.getElementById('review-next');
+      const pauseBtn = document.getElementById('review-pause');
+      const reviewsGrid = document.getElementById('reviews-grid');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let activeReview = 0;
+      let userPaused = prefersReducedMotion;
+      let hoverOrFocusPaused = false;
+      let reviewInterval = null;
+
+      function renderReviews() {
+        reviewCards.forEach((card, idx) => {
+          card.classList.toggle('review-card--active', idx === activeReview);
+        });
+        reviewPos.textContent = `강조 후기 ${activeReview + 1} / ${reviewCards.length}`;
+      }
+
+      function updatePauseUi() {
+        pauseBtn.setAttribute('aria-pressed', String(userPaused));
+        pauseBtn.setAttribute('aria-label', userPaused ? '후기 자동 전환 재생' : '후기 자동 전환 일시정지');
+        pauseBtn.innerHTML = userPaused
+          ? '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>'
+          : '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>';
+      }
+
+      function stepReview(delta) {
+        activeReview = (activeReview + delta + reviewCards.length) % reviewCards.length;
+        renderReviews();
+      }
+
+      function startReviewAutoplay() {
+        if (reviewInterval) clearInterval(reviewInterval);
+        if (userPaused || prefersReducedMotion) return;
+        reviewInterval = setInterval(() => {
+          if (!hoverOrFocusPaused && !document.hidden) {
+            stepReview(1);
+          }
+        }, 6500);
+      }
+
+      prevBtn.addEventListener('click', () => stepReview(-1));
+      nextBtn.addEventListener('click', () => stepReview(1));
+      pauseBtn.addEventListener('click', () => {
+        userPaused = !userPaused;
+        updatePauseUi();
+        if (userPaused && reviewInterval) clearInterval(reviewInterval);
+        else startReviewAutoplay();
+      });
+
+      reviewsGrid.addEventListener('mouseenter', () => { hoverOrFocusPaused = true; });
+      reviewsGrid.addEventListener('mouseleave', () => { hoverOrFocusPaused = false; });
+      reviewsGrid.addEventListener('focusin', () => { hoverOrFocusPaused = true; });
+      reviewsGrid.addEventListener('focusout', () => { hoverOrFocusPaused = false; });
+
+      updatePauseUi();
+      renderReviews();
+      startReviewAutoplay();
+
+      /* ====================================================================
+         FAQ ACCORDION
+         ==================================================================== */
+      document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const expanded = trigger.getAttribute('aria-expanded') === 'true';
+          const panel = document.getElementById(trigger.getAttribute('aria-controls'));
+          trigger.setAttribute('aria-expanded', String(!expanded));
+          if (panel) panel.hidden = expanded;
+        });
+      });
+
+      // Initialize pricing & summary
+      updatePricingAndSummary();
+    })();
+  </script>
+</body>
+</html>

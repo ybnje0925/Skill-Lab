@@ -1,0 +1,137 @@
+- generic
+  - banner
+    - button "Foood Foood 우리집 냉장고 · 소비기한 · 집밥" [ref=e2]
+      - image "Foood"
+      - StaticText "Foood"
+      - StaticText "우리집 냉장고 · 소비기한 · 집밥"
+    - StaticText "기기에 저장"
+    - button "설정" [ref=e3]
+      - StaticText "⚙️"
+  - main
+    - heading "✅ 빠른 일괄 검수 (3개 선택)" [level=3, ref=e92]
+    - button "다시 선택" [ref=e93]
+    - generic
+      - StaticText "풀)국산콩두부300G*2 수량 2 7,960 · 이름을 수정해 입고하면 다음부터 축약어가 자동 학습됩니다."
+      - LineBreak "\n"
+      - StaticText "선택에서 제외된 항목 1건"
+    - generic
+      - checkbox [checked=true, ref=e94]
+      - textbox [ref=e95]: 두부
+        - StaticText "두부"
+      - StaticText "✓ 규격(×2) × 수량(2) = 4모 검산됨"
+      - StaticText "원문: 풀)국산콩두부300G*2"
+      - button "냉장" [ref=e96]
+      - button "냉동" [ref=e97]
+      - button "실온" [ref=e98]
+      - button "−" [ref=e99]
+      - StaticText "4모"
+      - button "+" [ref=e100]
+      - Date: 2027-01-05
+        - generic
+          - spinbutton "연도" [ref=e142]: 2027
+            - StaticText "2027"
+          - StaticText "-"
+          - spinbutton "월" [ref=e143]: 1
+            - StaticText "01"
+          - StaticText "-"
+          - spinbutton "일" [ref=e144]: 5
+            - StaticText "05"
+        - button "날짜 선택도구 표시" [ref=e127] hint="id:picker"
+      - combobox [expanded=false, ref=e101]: 추정 권장일
+        - MenuListPopup
+          - option "추정 권장일" [selected, ref=e130]
+          - option "표시 소비기한" [ref=e131]
+          - option "기한 없음" [ref=e132]
+      - checkbox [checked=true, ref=e102]
+      - textbox [ref=e103]: 달걀
+        - StaticText "달걀"
+      - StaticText "원문: 곰곰 무항생제 대란 15구"
+      - button "냉장" [ref=e104]
+      - button "냉동" [ref=e105]
+      - button "실온" [ref=e106]
+      - button "−" [ref=e107]
+      - StaticText "15구"
+      - button "+" [ref=e108]
+      - Date: 2027-01-16
+        - generic
+          - spinbutton "연도" [ref=e145]: 2027
+            - StaticText "2027"
+          - StaticText "-"
+          - spinbutton "월" [ref=e146]: 1
+            - StaticText "01"
+          - StaticText "-"
+          - spinbutton "일" [ref=e147]: 16
+            - StaticText "16"
+        - button "날짜 선택도구 표시" [ref=e128] hint="id:picker"
+      - combobox [expanded=false, ref=e109]: 추정 권장일
+        - MenuListPopup
+          - option "추정 권장일" [selected, ref=e133]
+          - option "표시 소비기한" [ref=e134]
+          - option "기한 없음" [ref=e135]
+      - checkbox [checked=true, ref=e110]
+      - textbox [ref=e111]: 우유
+        - StaticText "우유"
+      - StaticText "✓ 1+1 행사 반영 (2팩, 중복 2배 방지)"
+      - StaticText "원문: 서울우유 1L 1+1"
+      - button "냉장" [ref=e112]
+      - button "냉동" [ref=e113]
+      - button "실온" [ref=e114]
+      - button "−" [ref=e115]
+      - StaticText "2팩"
+      - button "+" [ref=e116]
+      - Date: 2027-01-05
+        - generic
+          - spinbutton "연도" [ref=e148]: 2027
+            - StaticText "2027"
+          - StaticText "-"
+          - spinbutton "월" [ref=e149]: 1
+            - StaticText "01"
+          - StaticText "-"
+          - spinbutton "일" [ref=e150]: 5
+            - StaticText "05"
+        - button "날짜 선택도구 표시" [ref=e129] hint="id:picker"
+      - combobox [expanded=false, ref=e117]: 추정 권장일
+        - MenuListPopup
+          - option "추정 권장일" [selected, ref=e136]
+          - option "표시 소비기한" [ref=e137]
+          - option "기한 없음" [ref=e138]
+      - checkbox [checked=false, ref=e118]
+      - textbox [ref=e119]: 종량제봉투 20L
+        - StaticText "종량제봉투 20L"
+      - StaticText "비식품/제외 (종량제봉투)"
+      - button "냉장" [ref=e120]
+      - button "냉동" [ref=e121]
+      - button "실온" [ref=e122]
+      - button "−" [ref=e123]
+      - StaticText "1개"
+      - button "+" [ref=e124]
+      - Date [disabled]
+        - generic
+          - spinbutton "연도" [disabled, ref=e151]: 0
+            - StaticText "년"
+          - StaticText "-"
+          - spinbutton "월" [disabled, ref=e152]: 0
+          - StaticText "-"
+          - spinbutton "일" [disabled, ref=e153]: 0
+      - combobox [expanded=false, ref=e125]: 기한 없음
+        - MenuListPopup
+          - option "추정 권장일" [ref=e139]
+          - option "표시 소비기한" [ref=e140]
+          - option "기한 없음" [selected, ref=e141]
+    - button "🧊 선택 3개 한 번에 냉장고 입고" [ref=e126]
+  - navigation "하단 메뉴" [ref=e1]
+    - button "🏠 홈" [ref=e4]
+      - StaticText "🏠"
+      - StaticText "홈"
+    - button "🧊 냉장고" [ref=e5]
+      - StaticText "🧊"
+      - StaticText "냉장고"
+    - button "➕ 입고" [ref=e6]
+      - StaticText "➕"
+      - StaticText "입고"
+    - button "🍳 레시피" [ref=e7]
+      - StaticText "🍳"
+      - StaticText "레시피"
+    - button "🛒 장보기" [ref=e8]
+      - StaticText "🛒"
+      - StaticText "장보기"

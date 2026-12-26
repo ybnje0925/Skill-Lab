@@ -1,0 +1,50 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>퇴근을 1초 앞당겨 주세요 · Skill-Lab EP.06</title>
+<link rel="stylesheet" href="../series.css"><link rel="stylesheet" href="compare.css"><script src="compare.js" defer></script>
+</head><body>
+<header class="series-bar"><div class="series-inner"><a class="series-home" href="../../index.html" aria-label="Skill-Lab 전체 회차">Skill-Lab</a><nav class="series-menu" aria-label="회차 선택"><a href="../01-frontend-design-vs-ui-ux-pro-max/compare.html">1화 카페 페이지</a><a href="../02-frontend-slides/compare.html">2화 웹 발표자료</a><a href="../03-grill-me/compare.html">3화 냉장고 앱</a><a href="../04-humanizer/compare.html">4화 AI 글 윤문</a><a href="../05-agent-browser/compare.html">5화 Foood QA</a><a href="../06-hyperframes/compare.html" aria-current="page">6화 퇴근</a></nav><nav class="series-local" aria-label="이 페이지에서 이동"><a href="#watch">비교</a><a href="#audit">실측</a><a href="storyboard.html">콘티</a></nav></div></header>
+<main><section id="watch">
+<div class="intro"><small>EP.06　 /　한글 모션 포스터</small>
+<h1>퇴근을 1초 <br>앞당겨 주세요</h1>
+<p>‘퇴근’ 두 글자로 직장인의 하루를 담았습니다. 두 편을 함께 재생하고, 마감이 1초 빨라지면 어느 장면이 달라지는지 살펴보세요.</p>
+<div class="tabs" role="group" aria-label="비교 버전"><button aria-pressed="true">원본 · 12초에 퇴근</button><button aria-pressed="false">수정 · 11초에 퇴근</button></div>
+<div class="jump"><b>장면별 정지 화면</b><div id="markers"></div></div>
+<button id="reveal" aria-pressed="false">제작 방식 공개　＋</button>
+</div>
+<div class="stage">
+<div class="pair">
+<figure><div><video muted playsinline preload="auto" aria-label="왼쪽 포스터" src="media/a.mp4"></video><img alt="왼쪽 정지 프레임"></div><figcaption>01</figcaption></figure>
+<figure><div><video muted playsinline preload="auto" aria-label="오른쪽 포스터" src="media/b.mp4"></video><img alt="오른쪽 정지 프레임"></div><figcaption>02</figcaption></figure>
+</div>
+<div class="controls"><button id="toggle">▶ 재생</button><button id="back" aria-label="이전 프레임">−1</button><input type="range" aria-label="프레임" min="0" max="449" value="0"><button id="forward" aria-label="다음 프레임">+1</button><output>000</output></div>
+<div class="info"><span id="mode"></span><span>15초　30 fps　무음</span></div>
+<p id="error" role="alert"></p></div></section>
+<section id="audit"><small>01　 /　편집 실험</small>
+<h2>1초를 옮겼더니 어디까지 바뀌었을까?</h2>
+<blockquote>퇴근만 1초 앞당겨 줘. 8초까지는 그대로 두고, 서류가 쌓이는 구간을 1초 줄여 11초에 퇴근하게 해 줘. 남은 1초는 ‘퇴근’ 한 줄을 더 오래 보여 줘. 전체 길이와 마지막 0.8초는 그대로야.</blockquote>
+<p>아래는 같은 시각인 <b>11.5초</b>입니다. 원본에는 서류가 남아 있고 수정본에는 두 글자가 한 줄로 섭니다.</p>
+<div class="strip"></div>
+<div id="results">
+<table><thead><tr><th>압축 전 PNG 비교</th><th>A · Canvas</th><th>B · HyperFrames</th></tr></thead><tbody>
+<tr><th>퇴근 시작</th><td>360 → 330</td><td>360 → 330</td></tr>
+<tr><th>1초 앞당긴 장면 일치</th><td>66 / 66장</td><td>66 / 66장</td></tr>
+<tr><th>첫 8초의 변화</th><td>0 / 240장</td><td>3 / 240장</td></tr>
+<tr><th>끝 0.8초의 변화</th><td>0 / 24장</td><td>0 / 24장</td></tr>
+<tr><th>첫 장과 끝 장</th><td>두 버전 일치</td><td>두 버전 일치</td></tr>
+</tbody></table>
+<p>두 방식 모두 퇴근 장면을 정확히 30프레임 앞당겼습니다. B의 출근길에서만 77~79번 프레임에 각각 1,480픽셀씩 차이가 남았습니다. 전체 화면의 약 0.071%입니다.</p>
+<details><summary>출근길의 차이 확인하기</summary>
+<p>‘퇴’의 윗부분을 확대했습니다. 원본과 수정본을 번갈아 보세요. 작은 차이가 획 주변에 있어 재생 중에는 구별하기 어렵습니다.</p>
+<div id="diff"><img alt="HyperFrames 출근길 글자 확대"></div>
+<div class="links"><button id="flip">수정본 보기</button><select aria-label="차이가 난 프레임"><option value="77">77번</option><option value="78">78번</option><option value="79">79번</option></select><span id="which"></span></div></details>
+<p>기본 GPU 설정에선 첫 8초 중 77장, 소프트웨어 렌더에선 3장에 차이가 있었습니다. 최종 영상은 소프트웨어 렌더 결과입니다. 압축이나 동영상 재생 시점의 영향을 피하려고 이 표와 위쪽 장면 버튼에는 압축 전 PNG를 썼습니다.</p>
+</div>
+</section>
+<section><small>02　 /　영상 보관함</small><h2>세로 영상 네 편</h2>
+<div class="files"><a href="media/a.mp4">A · 직접 제작 원본 ↗</a><a href="media/a-early.mp4">A · 수정본 ↗</a><a href="media/b.mp4">B · HyperFrames 원본 ↗</a><a href="media/b-early.mp4">B · 수정본 ↗</a></div>
+<p>각 1080 × 1920, H.264, 450프레임. 한 세션에서 같은 기획을 두 방식으로 구현했습니다. 제작 전에 수정 과제를 알고 있었으며 독립 제작자 간 비교는 아닙니다.</p>
+<div class="links"><a href="storyboard.html">정지 시안</a><a href="brief.md">공통 요청서</a><a href="audit.md">검증 기록</a><a href="audit.json">측정값</a><a href="REVIEW.md">수정 내역</a></div>
+</section></main>
+<footer class="series-footer"><div><a href="publish/blog.md">블로그</a><a href="publish/x-thread.md">X</a><a href="publish/threads.md">Threads</a></div><div><a href="../05-agent-browser/compare.html">← 5화 Foood QA</a><a href="../../index.html">전체 회차</a></div></footer>
+</body></html>

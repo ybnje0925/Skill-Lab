@@ -1,0 +1,232 @@
+<html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Foood">
+  <meta name="theme-color" content="#0F766E">
+  <title>Foood — 우리집 냉장고 · 소비기한 · 레시피</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand" id="brandHomeBtn" role="button" tabindex="0">
+        <img src="/static/icon.svg" alt="Foood" class="brand-icon">
+        <div>
+          <div class="brand-title">Foood</div>
+          <div class="brand-sub">우리집 냉장고 · 소비기한 · 집밥</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="providerStatusPill" class="pill pill-muted">기기에 저장</span>
+        <button class="icon-btn" id="openSettingsBtn" aria-label="설정" title="설정">⚙️</button>
+      </div>
+    </header><button class="btn btn-soft" id="receiptStatus" hidden="">영수증 분석 목록 0건 보기 →</button>
+
+    <!-- Main Dynamic View -->
+    <main id="mainContent" class="main-content" aria-live="polite">
+    <div class="card" style="padding:12px;">
+      <div class="section-head" style="margin-bottom:4px;">
+        <h3 class="section-title">✅ 빠른 일괄 검수 (3개 선택)</h3>
+        <button class="btn btn-outline btn-xs" id="cancelReviewBtn">다시 선택</button>
+      </div>
+      <div class="muted">
+        풀)국산콩두부300G*2 수량 2 7,960 · 이름을 수정해 입고하면 다음부터 축약어가 자동 학습됩니다.
+        <br>선택에서 제외된 항목 1건
+      </div>
+    </div>
+
+    <div class="item-list" id="reviewList">
+      
+        <div class="review-card " data-idx="0">
+          <div class="review-top">
+            <input type="checkbox" class="review-check" data-field="selected" checked="">
+            <input type="text" class="input" style="padding:7px 10px; font-weight:700;" data-field="name" value="두부">
+          </div>
+          <div class="tag-wrap">
+            
+            
+            <span class="badge badge-ok">✓ 규격(×2) × 수량(2) = 4모 검산됨</span>
+            <span class="muted" style="font-size:11px;">원문: 풀)국산콩두부300G*2</span>
+          </div>
+          <div class="review-grid">
+            <div class="segment" data-storage-group="0">
+              <button type="button" class="active" data-st="fridge">냉장</button>
+              <button type="button" class="" data-st="freezer">냉동</button>
+              <button type="button" class="" data-st="pantry">실온</button>
+            </div>
+            <div class="qty-stepper">
+              <button type="button" data-qty="-1">−</button>
+              <span>4모</span>
+              <button type="button" data-qty="1">+</button>
+            </div>
+          </div>
+          <div class="review-expiry-row">
+            <input type="date" class="input" style="padding:7px 9px;" data-field="expiry_date" value="2027-01-05">
+            <select class="select" style="padding:7px 8px; width:auto;" data-field="expiry_type">
+              <option value="estimated" selected="">추정 권장일</option>
+              <option value="confirmed">표시 소비기한</option>
+              <option value="none">기한 없음</option>
+            </select>
+          </div>
+        </div>
+      
+        <div class="review-card " data-idx="1">
+          <div class="review-top">
+            <input type="checkbox" class="review-check" data-field="selected" checked="">
+            <input type="text" class="input" style="padding:7px 10px; font-weight:700;" data-field="name" value="달걀">
+          </div>
+          <div class="tag-wrap">
+            
+            
+            
+            <span class="muted" style="font-size:11px;">원문: 곰곰 무항생제 대란 15구</span>
+          </div>
+          <div class="review-grid">
+            <div class="segment" data-storage-group="1">
+              <button type="button" class="active" data-st="fridge">냉장</button>
+              <button type="button" class="" data-st="freezer">냉동</button>
+              <button type="button" class="" data-st="pantry">실온</button>
+            </div>
+            <div class="qty-stepper">
+              <button type="button" data-qty="-1">−</button>
+              <span>15구</span>
+              <button type="button" data-qty="1">+</button>
+            </div>
+          </div>
+          <div class="review-expiry-row">
+            <input type="date" class="input" style="padding:7px 9px;" data-field="expiry_date" value="2027-01-16">
+            <select class="select" style="padding:7px 8px; width:auto;" data-field="expiry_type">
+              <option value="estimated" selected="">추정 권장일</option>
+              <option value="confirmed">표시 소비기한</option>
+              <option value="none">기한 없음</option>
+            </select>
+          </div>
+        </div>
+      
+        <div class="review-card " data-idx="2">
+          <div class="review-top">
+            <input type="checkbox" class="review-check" data-field="selected" checked="">
+            <input type="text" class="input" style="padding:7px 10px; font-weight:700;" data-field="name" value="우유">
+          </div>
+          <div class="tag-wrap">
+            
+            
+            <span class="badge badge-ok">✓ 1+1 행사 반영 (2팩, 중복 2배 방지)</span>
+            <span class="muted" style="font-size:11px;">원문: 서울우유 1L 1+1</span>
+          </div>
+          <div class="review-grid">
+            <div class="segment" data-storage-group="2">
+              <button type="button" class="active" data-st="fridge">냉장</button>
+              <button type="button" class="" data-st="freezer">냉동</button>
+              <button type="button" class="" data-st="pantry">실온</button>
+            </div>
+            <div class="qty-stepper">
+              <button type="button" data-qty="-1">−</button>
+              <span>2팩</span>
+              <button type="button" data-qty="1">+</button>
+            </div>
+          </div>
+          <div class="review-expiry-row">
+            <input type="date" class="input" style="padding:7px 9px;" data-field="expiry_date" value="2027-01-05">
+            <select class="select" style="padding:7px 8px; width:auto;" data-field="expiry_type">
+              <option value="estimated" selected="">추정 권장일</option>
+              <option value="confirmed">표시 소비기한</option>
+              <option value="none">기한 없음</option>
+            </select>
+          </div>
+        </div>
+      
+        <div class="review-card excluded" data-idx="3">
+          <div class="review-top">
+            <input type="checkbox" class="review-check" data-field="selected">
+            <input type="text" class="input" style="padding:7px 10px; font-weight:700;" data-field="name" value="종량제봉투 20L">
+          </div>
+          <div class="tag-wrap">
+            <span class="badge badge-excluded">비식품/제외 (종량제봉투)</span>
+            
+            
+            
+          </div>
+          <div class="review-grid">
+            <div class="segment" data-storage-group="3">
+              <button type="button" class="" data-st="fridge">냉장</button>
+              <button type="button" class="" data-st="freezer">냉동</button>
+              <button type="button" class="active" data-st="pantry">실온</button>
+            </div>
+            <div class="qty-stepper">
+              <button type="button" data-qty="-1">−</button>
+              <span>1개</span>
+              <button type="button" data-qty="1">+</button>
+            </div>
+          </div>
+          <div class="review-expiry-row">
+            <input type="date" class="input" style="padding:7px 9px;" data-field="expiry_date" value="" disabled="">
+            <select class="select" style="padding:7px 8px; width:auto;" data-field="expiry_type">
+              <option value="estimated">추정 권장일</option>
+              <option value="confirmed">표시 소비기한</option>
+              <option value="none" selected="">기한 없음</option>
+            </select>
+          </div>
+        </div>
+      
+    </div>
+
+    <div class="sticky-confirm-bar">
+      <button class="btn btn-primary btn-block" id="confirmImportBtn">
+        🧊 선택 3개 한 번에 냉장고 입고
+      </button>
+    </div>
+  </main>
+
+    <!-- Bottom 5-Tab Navigation -->
+    <nav class="bottom-nav" aria-label="하단 메뉴">
+      <button class="nav-tab" data-tab="home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">홈</span>
+      </button>
+      <button class="nav-tab" data-tab="fridge">
+        <span class="nav-icon">🧊</span>
+        <span class="nav-label">냉장고</span>
+      </button>
+      <button class="nav-tab nav-tab-primary active" data-tab="import">
+        <span class="nav-icon">➕</span>
+        <span class="nav-label">입고</span>
+      </button>
+      <button class="nav-tab" data-tab="recipes">
+        <span class="nav-icon">🍳</span>
+        <span class="nav-label">레시피</span>
+      </button>
+      <button class="nav-tab" data-tab="shopping">
+        <span class="nav-icon">🛒</span>
+        <span class="nav-label">장보기</span>
+        <span id="shoppingBadge" class="nav-badge hidden">0</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Reusable Bottom Sheet / Modal -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modalSheet" class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h2 id="modalTitle" class="modal-title"></h2>
+        <button id="modalCloseBtn" class="icon-btn" aria-label="닫기">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <button hidden="" id="updateApp" style="position:fixed;z-index:45;bottom:calc(82px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#115E59;color:white;padding:12px 18px;border-radius:24px;border:0;white-space:nowrap">새 버전 열기 ↻</button>
+  <script src="/client.js"></script>
+  <script src="/static/app.js"></script>
+<script src="/receipt-queue.js"></script>
+
+</body></html>

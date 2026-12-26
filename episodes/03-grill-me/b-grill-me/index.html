@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>한칸 · 우리 집 냉장고</title>
+<style>
+*{box-sizing:border-box}body{--ink:#1c322a;--muted:#66756e;--green:#17694c;--line:#e2e8e2;margin:0;background:#f5f7f3;color:var(--ink);font:15px/1.5 "Pretendard","Malgun Gothic",sans-serif;letter-spacing:-.035em;word-break:keep-all}
+h1,h2,h3,p{margin:0}button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;border:0;background:none;padding:9px 13px;font-size:14px;font-weight:700;border-radius:11px;transition:background .15s,box-shadow .15s}button:hover{background:#eff3ef}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus,select:focus,textarea:focus{outline:3px solid #87c8a3;outline-offset:1px}
+svg{display:block;flex:none}.wrap{width:min(1180px,92%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}.row,.bar,.brand,.pill{display:flex;align-items:center;gap:10px}.bar{justify-content:space-between}header .bar{height:74px}.brand{font-size:24px;font-weight:900;letter-spacing:-.075em}.pill{font-size:13px;font-weight:bold;color:#45745e}.dot{width:8px;height:8px;border-radius:50%;background:#45ac74}.main{padding:36px 0 22px}.top{margin-bottom:27px}h1{font-size:32px;letter-spacing:-.065em;line-height:1.34}h2{font-size:20px;letter-spacing:-.06em}h3{font-size:17px}p,.muted,small{color:var(--muted)}small{font-size:13px}.top p{margin-top:6px;font-size:14px}.primary{background:var(--green);color:white;padding:13px 21px;font-size:16px;border-radius:14px}.primary:hover{background:#095339;box-shadow:0 4px 12px #15593218}.ghost{border:1px solid var(--line);background:white}.quiet{color:var(--muted);font-size:13px;padding:7px}.danger{color:#bb4335}
+.layout{display:grid;grid-template-columns:minmax(0,1.88fr) minmax(326px,1fr);gap:24px;align-items:start}.panel{background:white;border:1px solid var(--line);box-shadow:0 3px 8px #1c322a04;border-radius:23px;overflow:hidden}.panelHead{padding:23px 25px 17px}.search{border:1px solid var(--line);border-radius:11px;display:flex;gap:7px;align-items:center;color:var(--muted);padding:8px 11px}.search input{width:130px;background:transparent;padding:0;border:none;font-size:14px;outline:none}.search:focus-within{border-color:var(--green)}.tabs{display:flex;gap:6px;padding:0 24px 17px;flex-wrap:wrap}.tabs button{border-radius:25px;background:#f4f6f4;font-size:13px;color:#536159;padding:7px 14px}.tabs button:hover{background:#e5eee6}.tabs button.on{color:white;background:var(--ink)}.tabs b{font-size:14px}
+.stock{padding:0 24px}.item{border-top:1px solid #edf0ec;display:grid;grid-template-columns:1fr 75px 165px auto;gap:12px;align-items:center;min-height:83px;padding:10px 0}.name{display:flex;align-items:center;gap:13px;min-width:0;text-align:left;justify-content:start;font-weight:400;padding:0}.name:hover{background:none;color:var(--green)}.name strong{display:block;font-size:16px;overflow-wrap:anywhere;word-break:break-all}.name small{display:block;word-break:break-all}.tile{display:grid;place-items:center;flex:none;width:51px;height:51px;border-radius:15px;background:#f6f7ee}.count{font-weight:bold}.deadline{justify-self:start;flex-direction:column;align-items:start;padding:2px 4px;gap:3px}.deadline small{font-weight:400;font-size:12px}.tag{display:inline-block;font-size:12px;line-height:1.6;padding:2px 9px;font-weight:bold;border-radius:7px;color:#536159;background:#edf0ef}.ok{background:#e2f5e9;color:#166443}.soon{background:#ffedcf;color:#9b4e0b}.late{background:#ffe4df;color:#af322a}.use{display:flex;gap:3px;align-items:center}.use .ghost{color:var(--green);font-size:13px;padding:8px 12px}.stockBottom{border-top:1px solid var(--line);padding:11px 20px}.empty{text-align:center;padding:50px 14px}.empty h3{margin-bottom:7px}.empty p{font-size:14px;margin-bottom:16px}
+aside{min-width:0}.recipeHero{background:#e2edcc;border-radius:23px;overflow:hidden;padding:22px 24px 24px;position:relative}.recipeHero header{background:transparent;border:0}.recipeArt{display:block;width:100%;height:208px;margin:2px auto 6px;overflow:visible}.recipeHero h3{font-size:25px;letter-spacing:-.065em;margin-bottom:5px}.recipeHero p{color:#48614c;font-size:14px}.recipeHero .primary{width:100%;margin-top:19px;background:#214b37;font-size:15px;padding:12px}.more{margin-top:18px;padding:20px 22px 8px}.mini{display:flex;gap:14px;justify-content:start;text-align:left;width:100%;padding:14px 1px}.mini+.mini{border-top:1px solid var(--line);border-radius:0}.mini strong{font-size:15px}.mini small{display:block;margin-top:2px;font-weight:400}.mini>svg{margin-left:auto}.foot{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:20px 0 4px;color:var(--muted)}
+dialog{padding:0;border:0;border-radius:23px;width:min(512px,94vw);max-height:90dvh;color:inherit;box-shadow:0 26px 100px #10251c3d}dialog.wide{width:min(900px,95vw)}dialog::backdrop{background:#172f2766;backdrop-filter:blur(4px)}body:has(dialog[open]){overflow:hidden}.dialogInside{display:flex;max-height:90dvh;flex-direction:column}.dialogHead{padding:21px 24px 14px}.body{overflow:auto;padding:3px 24px 23px}.actions{padding:15px 24px;border-top:1px solid var(--line);display:flex;justify-content:end;gap:10px;align-items:center;flex-wrap:wrap}.actions .primary{font-size:15px;padding:11px 16px}.actions .left{margin-right:auto}.field{display:flex;flex-direction:column;gap:6px;flex:1 1 0;min-width:0;margin:12px 0 0;font-size:13px;font-weight:bold}input,select,textarea{border:1px solid #d3ddd5;border-radius:9px;padding:10px;min-width:0;background:white;font-size:15px;font-weight:400}input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);flex:none;cursor:pointer}textarea{width:100%;resize:vertical;min-height:136px}.info{font-size:13px;padding:12px 14px;border-radius:12px;background:#f0f6ea;color:#405a45;margin:8px 0 14px}.upload{border:1px dashed #9fb9a7;padding:19px;display:flex;align-items:center;gap:14px;width:100%;justify-content:start;text-align:left;margin:10px 0 20px;background:#f6faf3}.upload small{display:block;font-weight:400;margin-top:3px}.reviewCard{border:1px solid var(--line);padding:13px 15px;border-radius:14px;margin-top:12px}.reviewCard:has(input[type=checkbox]:not(:checked)){background:#f8faf8}.sourceLine{font-size:14px;font-weight:bold;word-break:break-all}.reason{font-size:13px;margin:4px 0 0 37px}.fields{display:grid;grid-template-columns:1.6fr 1fr .8fr .7fr 1.5fr;gap:9px}.fields input,.fields select{width:100%;font-size:14px;padding:8px 7px}.reviewCard .tag{flex:none}.err{color:#a62d28;font-size:13px}.err:empty{display:none}.steps{font-size:15px;line-height:1.8;padding-left:22px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 15px}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);max-width:90vw;width:max-content;box-shadow:0 5px 15px #1232;padding:13px 18px;border-radius:13px;background:#153d2e;color:white;font-size:14px}.toast:empty{display:none}
+@media(max-width:1060px){.layout{grid-template-columns:1.7fr 1fr;gap:14px}.item{grid-template-columns:1fr 56px 124px auto;gap:5px}.stock{padding:0 15px}.name{gap:8px}.panelHead,.tabs{padding-left:16px;padding-right:16px}.tile{width:45px;height:45px}.tabs button{padding:7px 10px}.recipeHero{padding:19px}.recipeArt{height:182px}}
+@media(max-width:870px){.layout{grid-template-columns:1fr}.fields{grid-template-columns:1fr 1fr 1fr}.fields .field:first-child{grid-column:span 2}.fields .field:last-child{grid-column:span 2}.recipeArt{height:205px}}
+@media(max-width:580px){header .bar{height:59px}.brand{font-size:21px}.main{padding:24px 0}.top{margin-bottom:18px;align-items:start;position:relative}.top h1{font-size:23px}.top p{font-size:12px;margin-top:14px}.top .primary{position:absolute;right:0;top:-3px;padding:10px 12px;font-size:13px}.tabs{padding:0 10px 13px;gap:4px}.tabs button,.tabs b{font-size:12px}.tabs button{padding:6px 8px;gap:5px}.panelHead{padding:16px 14px}.search input{width:86px}.stock{padding:0 12px}.item{grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;gap:0 6px;min-height:90px}.name{grid-row:span 2}.count{font-size:13px}.name strong{font-size:14px}.name small{font-size:12px}.use{grid-row:span 2;grid-column:3}.use .ghost{padding:6px 9px}.deadline{grid-column:2;grid-row:2;padding:0;gap:1px}.deadline small{font-size:11px}.tile{width:37px;height:41px}.tile svg{width:35px}.quiet{padding:5px}.stockBottom small{font-size:11px}h2{font-size:18px}.body,.actions,.dialogHead{padding-left:14px;padding-right:14px}.actions{gap:5px}.reviewCard{padding:10px}.actions .primary{padding:10px 12px}.fields{gap:6px}.field{font-size:12px}.fields .field:nth-child(3){grid-column:1}.fields .field:nth-child(4){grid-column:2/4}.fields .field:last-child{grid-column:span 3}.reason{margin-left:0}.sourceLine{gap:5px}.pill{font-size:12px}}
+</style>
+<header><div class="wrap bar"><div class="brand"><svg width="35" height="39" viewBox="0 0 36 40" aria-hidden="true"><rect x="3" y="3" width="30" height="34" rx="8" fill="#17694c"/><path stroke="#fff" stroke-width="2.3" stroke-linecap="round" d="M4 17h28M10 11v2m0 9v5"/><path fill="#c5e87f" d="M18 11Q17 1 29 2Q29 11 18 11"/></svg>한칸</div><div class="pill"><span class="dot"></span><span id="storage">이 기기에 저장됨</span></div></div></header>
+<main class="wrap main">
+<div class="top bar"><div><h1>우리 집 냉장고</h1><p id="summary"></p></div><button class="primary" id="add"></button></div>
+<div class="layout">
+<section class="panel"><div class="panelHead bar"><h2>보관 중인 식품</h2><label class="search"><span id="searchIcon"></span><input type="search" id="query" aria-label="식품 검색" placeholder="식품 검색"></label></div>
+<div id="tabs" class="tabs"></div><div class="stock" id="stock"></div>
+<div class="stockBottom bar"><small>기한 임박 순 · 날짜를 눌러 수정</small><button class="quiet" id="clear">전체 비우기</button></div></section>
+<aside id="recipes"></aside>
+</div><p class="foot" id="foot"></p>
+</main>
+<dialog id="modal" aria-labelledby="title"></dialog><div class="toast" role="status" id="notice"></div>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const paths={plus:'M12 4v16M4 12h16',search:'M17 10.5a6.5 6.5 0 1 1-13 0a6.5 6.5 0 1 1 13 0M15 15l6 6',close:'M6 6l12 12M6 18L18 6',arrow:'M4 12h16m-6-6 6 6-6 6',next:'M9 5l7 7-7 7',edit:'M15 5l4 4M4 20l5-1L21 7l-4-4L5 15Z',info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6M12 7v.5',camera:'M3 7h4l2-3h6l2 3h4v13H3Z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',chef:'M6 16C-1 14 2 6 7 7C8 1 16 1 17 7C23 6 25 14 18 16V21H6ZM6 17H18'}
+const icon=(name,size=18)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>'
+$('add').innerHTML=icon('plus',20)+'영수증 추가'
+$('searchIcon').innerHTML=icon('search',17)
+$('foot').innerHTML=icon('info',16)+'시연용 앱입니다. 예시 날짜와 레시피는 식품 안전 판단에 사용할 수 없습니다. 사진 인식은 모의 기능입니다.'
+
+const kinds=[
+['토마토',/토마토/,'#fff0e7','<path fill="#ed5435" d="M24 12C6 5 1 29 13 38Q23 46 34 38C48 29 41 6 24 12"/><path fill="#388a48" d="M24 12L18 6L18 12L10 14L21 16L24 21L26 15L35 15L27 11L28 5Z"/><path d="M12 25Q12 20 15 19" stroke="#ffb39d" stroke-width="4" stroke-linecap="round"/>'],
+['달걀',/달걀|계란|유정란|특란|대란|왕란/,'#fff3d7','<ellipse rx="12" ry="16" cx="30" cy="22" fill="#b97641" transform="rotate(23 30 22)"/><path d="M17 10C7 12 0 43 18 43S28 9 17 10" fill="#e6a56a"/><path d="M11 26Q11 22 14 19" stroke="#ffdbac" stroke-width="4" stroke-linecap="round"/>'],
+['우유',/우유|밀크/,'#edf6fc','<path fill="#75b7dc" d="M10 16L17 7V4H32V7L38 16V42H10Z"/><path fill="#f8feff" d="M11 17H28V37H11Z"/><path fill="#348aca" d="M28 16L32 7L38 16V42H28Z"/><path fill="#79b8e0" d="M20 20Q11 32 20 33Q29 32 20 20"/>'],
+['두부',/두부/,'#f9f3dd','<path fill="#dfb270" d="M5 17L29 9L43 17V33L18 41L5 33Z"/><path fill="#fffbee" d="M5 17L29 9L43 17L18 25Z"/><path fill="#f1d393" d="M18 25L43 17V33L18 41Z"/><circle cx="34" cy="26" r="1.5" fill="#cda86a"/>'],
+['시금치',/시금치/,'#eaf4de','<path fill="#358552" d="M21 40Q12 35 5 21C2 8 16 11 20 23C15 1 38-4 30 19C44 1 51 22 34 28L23 41"/><path fill="none" d="M17 43L25 13M20 36L10 21M20 37L36 19" stroke="#9dc962" stroke-width="3" stroke-linecap="round"/>'],
+['버섯',/버섯|양송이/,'#f5eee6','<path fill="#e2c195" d="M18 23Q18 29 13 39Q22 45 33 40L28 21Z"/><path fill="#985d37" d="M4 24Q3 8 22 6Q42 5 44 24Q28 30 4 24"/><path d="M13 16L17 13" stroke="#d7a380" stroke-linecap="round" stroke-width="4"/>'],
+['양파',/양파/,'#fff5de','<path fill="#e3a95c" d="M24 4C24 14 6 13 6 29C6 47 42 47 42 29C42 14 27 14 24 4"/><path d="M24 10Q11 31 23 41Q33 30 24 10" stroke="#f8d18c" stroke-width="3" fill="none"/>'],
+['당근',/당근/,'#fff0df','<path fill="#50954a" d="M28 19Q16 0 27 5L30 12Q40-4 36 12Q52 7 34 21Z"/><path fill="#f28a31" d="M6 43Q12 20 20 15Q28 9 35 22Q38 29 6 43"/><path stroke="#ffa955" stroke-width="3" d="M16 22L22 27M12 30L16 34"/>'],
+['치즈',/치즈/,'#fff3d7','<path fill="#ffb824" d="M4 25L29 9Q40 11 44 22V36L4 39Z"/><path fill="#ffdf69" d="M4 25L29 9Q40 11 44 22Z"/><circle fill="#da8f0c" cx="30" cy="30" r="4"/>'],
+['기타',/$^/,'#edf4e6','<path d="M8 15H40L36 41H12Z" fill="#84ae77"/><path d="M16 19V12A8 8 0 0 1 32 12V19" stroke="#4e8760" stroke-width="3" fill="none"/><path d="M24 25V35M19 30H29" stroke="white" stroke-width="3"/>']
+]
+const kind=s=>kinds.find(k=>k[1].test(s))||kinds.at(-1)
+function tile(s){const k=kind(s);return '<span class="tile" style="background:'+k[2]+'"><svg aria-hidden="true" width="42" height="42" viewBox="0 0 48 48">'+k[3]+'</svg></span>'}
+function art(r){
+ const veg=r.food[0],color=veg==='토마토'?'#f45a34':veg==='당근'?'#f99639':veg==='버섯'?'#aa6a45':veg==='두부'?'#fff8dc':'#5f9b4b'
+ let chunks=''
+ for(let i=0;i<36;i++){
+ const a=i*2.4,d=Math.sqrt(i)*13,x=Math.cos(a)*d,y=Math.sin(a)*d*.87
+ chunks+='<g transform="translate('+x+' '+y+') rotate('+(i*43)+')">'
+ if(i%3===0) chunks+='<path d="M-24 5Q-28-16-13-12C-10-24 6-21 9-14Q30-15 20 3Q24 18 7 17Q-7 22-10 10Q-25 16-24 5" fill="#e6a833"/><path d="M-24 1Q-28-19-13-15C-10-27 6-24 9-17Q30-18 20 0Q24 15 7 14Q-7 19-10 7Q-25 13-24 1" fill="#ffdc66"/><path d="M-15-6Q-10-13-3-11M6 6L11 4" stroke="#fff09a" fill="none" stroke-width="5" stroke-linecap="round"/>'
+ else if(i%3===1)chunks+='<path fill="'+color+'" d="M-26-8L23-12C29 18-20 29-26-8"/><path d="M-20-4Q2 24 18-7" stroke="#ffbc84" stroke-width="3" fill="none"/><path d="M-10-1l5 2M4 2l3-4" stroke="#ffe2b7" stroke-width="3" stroke-linecap="round"/>'
+ else chunks+='<path fill="#34834b" d="M-15 0Q-7-19 16 2Q0 12-15 0"/><path stroke="#a0c66c" d="M-15 0L12 2" stroke-width="1.5"/>'
+ chunks+='</g>'}
+ return '<svg class="recipeArt" aria-hidden="true" viewBox="-175 -110 350 220"><g transform="rotate(-9)"><rect x="-116" y="-64" width="206" height="147" fill="#c3dba5" rx="5"/><path stroke="#e5efcb" stroke-width="3" d="M-105-64V83M-99-64V83M-116 70H90M-116 64H90"/></g><ellipse cx="0" cy="9" rx="110" ry="96" fill="#79914b" opacity=".18"/><ellipse cy="4" rx="109" ry="97" fill="#e4dfcf"/><ellipse rx="109" ry="97" fill="#fffef6"/><ellipse rx="99" ry="88" fill="none" stroke="#8eae81" stroke-width="2"/><ellipse rx="87" ry="77" fill="#f5eddc"/>'+chunks+'<g transform="translate(132 -25) rotate(13)"><path d="M0 110V15" stroke="#a36a3d" stroke-width="8" stroke-linecap="round"/><ellipse cy="-10" rx="15" ry="29" fill="#bd8450"/><ellipse cy="-13" rx="11" ry="22" fill="#a97041"/></g><g fill="#6a9a46"><path d="M-152-31Q-158-66-119-64Q-117-43-152-31M-144-24Q-145-4-117-19Q-119-34-144-24"/></g></svg>'
+}
+const key='hankan.receipts.v1'
+const day=(n=0)=>{const d=new Date();return new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()+n)).toISOString().slice(0,10)}
+const diff=i=>i.date?Math.round((Date.parse(i.date)-Date.parse(day()))/86400000):Infinity
+const status=i=>!i.date?'unknown':diff(i)<0?'late':diff(i)<=3?'soon':'ok'
+const source=i=>i.date?(i.demo?'추정 · 예시':'포장 표시'):'미확인'
+const sample=()=>[['토마토',3,'개','500g',1],['달걀',1,'팩','10구',2],['우유',1,'개','900ml',3],['시금치',1,'봉','200g',5],['새송이버섯',2,'팩','300g',6],['당근',2,'개','',8],['두부',1,'개','300g',-1],['양파',3,'개','',null]].map(([name,qty,unit,size,d])=>({name,qty,unit,size,date:d===null?'':day(d),demo:true}))
+let items=sample(),filter='all',timer
+const warn=()=>$('storage').textContent='이 창에서만 유지'
+try{const saved=JSON.parse(localStorage.getItem(key));if(Array.isArray(saved))items=saved;else localStorage.setItem(key,JSON.stringify(items))}catch{warn()}
+function commit(message){
+ try{localStorage.setItem(key,JSON.stringify(items))}catch{warn()}
+ $('modal').close();filter='all';$('query').value='';render();$('notice').textContent=message
+ clearTimeout(timer);timer=setTimeout(()=>$('notice').textContent='',3000)
+}
+const units=['개','팩','봉','병','통','캔','단','묶음','장','모','봉지','세트','박스','포','입','구','알','컵','줄','판']
+const unitSelect=u=>'<select name="unit" aria-label="단위">'+units.map(v=>'<option '+(u===v?'selected':'')+'>'+v+'</option>').join('')+'</select>'
+function renderStock(){
+ const categories=[['all','전체'],['soon','기한 임박'],['late','기한 지남'],['unknown','미확인']]
+ $('tabs').innerHTML=categories.map(([k,t])=>'<button data-filter="'+k+'" class="'+(k===filter?'on':'')+'" aria-pressed="'+(k===filter)+'">'+t+' <b>'+items.filter(i=>k==='all'||status(i)===k).length+'</b></button>').join('')
+ const rank=i=>({soon:0,ok:1,late:2,unknown:3})[status(i)]
+ const rows=items.map((i,id)=>({...i,id})).filter(i=>(filter==='all'||status(i)===filter)&&i.name.includes($('query').value.trim())).sort((a,b)=>rank(a)-rank(b)||diff(a)-diff(b))
+ $('stock').innerHTML=rows.map(i=>{
+ const s=status(i),d=diff(i),label=s==='unknown'?'미확인':s==='late'?(-d)+'일 지남':d?'D-'+d:'오늘까지'
+ return '<div class="item"><button class="name" data-edit="'+i.id+'">'+tile(i.name)+'<span><strong>'+esc(i.name)+'</strong><small>'+esc(i.size||'')+'</small></span></button><span class="count">'+i.qty+esc(i.unit)+'</span><button class="deadline" data-edit="'+i.id+'"><span class="tag '+s+'">'+label+'</span><small>'+(i.date?esc(i.date.slice(5).replace('-','.'))+' · '+source(i):'표시일 입력')+'</small></button><div class="use"><button class="ghost" data-use="'+i.id+'" aria-label="'+esc(i.name)+' 사용">사용</button><button class="quiet" data-edit="'+i.id+'" aria-label="'+esc(i.name)+' 수정">'+icon('edit',16)+'</button></div></div>'
+ }).join('')||'<div class="empty">'+(items.length?'<h3>해당하는 식품이 없어요</h3><button data-filter="all">전체 보기</button>':'<h3>냉장고가 비어 있어요</h3><p>영수증을 추가해 첫 식품을 등록하세요.</p><button class="ghost" data-demo>예시 재고 불러오기</button>')+'</div>'
+ $('clear').disabled=!items.length
+}
+const recipes=[
+ ['토마토 달걀볶음',10,['토마토','달걀'],'토마토를 한입 크기로 썰고 달걀을 풀어요.','팬에 달걀을 부어 부드럽게 저은 뒤 토마토와 함께 볶아요.'],
+ ['시금치 프리타타',20,['시금치','달걀','우유'],'시금치를 잘게 썰고 달걀과 우유를 섞어요.','시금치를 볶은 팬에 달걀물을 붓고 뚜껑을 덮어 익혀요.'],
+ ['버섯 달걀덮밥',15,['버섯','달걀','양파','밥'],'버섯과 양파를 얇게 썰어 팬에 볶아요.','달걀물을 넣고 함께 익힌 뒤 밥 위에 올려요.'],
+ ['두부 토마토 샐러드',10,['두부','토마토'],'두부와 토마토를 비슷한 크기로 썰어요.','번갈아 접시에 담고 취향에 맞게 드레싱을 곁들여요.'],
+ ['당근 채소볶음',12,['당근','양파','버섯'],'당근과 양파를 채 썰고 버섯을 잘게 찢어요.','팬에서 당근부터 볶고 나머지 재료를 넣어 골고루 섞어요.'],
+ ['시금치 치즈 오믈렛',15,['시금치','치즈','달걀'],'팬에 시금치를 볶다가 달걀물을 부어요.','치즈를 올리고 반으로 접어 익혀요.']
+].map(([name,time,food,...steps],id)=>({name,time,food,steps,id}))
+function matches(){
+ const available=items.filter(i=>i.date&&diff(i)>=0)
+ return recipes.map(r=>{
+ const hits=r.food.map(f=>available.find(i=>kind(i.name)[0]===f||i.name===f))
+ const soon=r.food.filter(f=>available.some(i=>(kind(i.name)[0]===f||i.name===f)&&diff(i)<=3))
+ return {...r,hits,soon,missing:r.food.filter((f,j)=>!hits[j])}
+ }).filter(r=>r.hits.some(Boolean)).sort((a,b)=>b.soon.length-a.soon.length||a.missing.length-b.missing.length||a.time-b.time)
+}
+function render(){
+ const n=items.filter(i=>status(i)==='soon').length
+ $('summary').textContent=new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'long'})+' · '+(n?'3일 안에 기한이 다가오는 식품 '+n+'개':'3일 내 기한 임박 식품이 없어요')+(items.some(i=>i.demo)?' · 예시 포함':'')
+ renderStock()
+ const [r,...rest]=matches()
+ const head='<div class="bar"><h2 class="row">'+icon('chef',23)+'오늘의 추천</h2>'+(r?'<small class="row">'+icon('clock',15)+r.time+'분</small>':'')+'</div>'
+ const describe=x=>x.missing.length?'부족한 재료 · '+x.missing.join(', '):'주재료 모두 보유'
+ $('recipes').innerHTML='<div class="recipeHero">'+head+(r?art(r)+'<h3>'+r.name+'</h3><p>'+(r.soon.length?'기한 임박 '+r.soon.length+'종 활용 · ':'')+describe(r)+'</p><button class="primary" data-recipe="'+r.id+'">레시피 보기 '+icon('arrow')+'</button>':'<div class="empty"><h3>아직 맞는 레시피가 없어요</h3><p>토마토, 달걀 등 내장 레시피에 있는 식품과 표시일을 등록해 보세요.</p></div>')+'</div>'+(rest.length?'<section class="panel more"><h3>다른 추천 레시피</h3>'+rest.slice(0,3).map(x=>'<button class="mini" data-recipe="'+x.id+'">'+tile(x.food[0])+'<span><strong>'+x.name+'</strong><small>'+x.time+'분 · '+describe(x)+'</small></span>'+icon('next')+'</button>').join('')+'</section>':'')+'<p class="foot">'+icon('info',15)+'기한이 지났거나 미확인인 식품은 보유 재료에서 제외해요. 시연용 추정일은 추천에 포함해요.</p>'
+}
+
+const receipt='흰우유 900ml×2 3개 11,900원\n두부 300g 1+1 2,500원\n달걀 10구 3,980원\n방울토마토 500g 1팩 4,500원\n주방세제 1개 3,000원\n행사 할인 -500원\n합계 25,380원'
+function parse(raw){
+ let s=raw.normalize('NFKC').trim().replace(/\s+/g,' ').replace(/^\d{1,3}[.)]\s*|^\d{8,}\s+/,'')
+ const nonfood=/세제|세정|비누|수세미|화장지|휴지|티슈|치약|칫솔|샴푸|린스|종량제|비닐|봉투|장바구니|키친타[월올]|건전지|면도|랩필름|고무장갑|섬유유연제|락스|물티슈|위생장갑|주방용품|마스크|샤워|테이프|행주|핸드워시|바디워시|호일|지퍼백|세탁|청소/.test(s)
+ const meta=/합\s*계|소\s*계|총\s*액|과세|부가세|결제|승인|카드|포인트|거스름돈|현금|사업자|매출|영수증|영업시간|전화|쿠폰|할인액|상품명|단가|금액|^할인|^\d{4}[-./]|^[-=*]+$|^\d+:\d+/.test(s)
+ const food=kind(s)[0]!=='기타'||/사과|바나나|쌀|쥬스|주스|요거트|요구르트|두유|생수|식빵|돼지|삼겹살|소고기|한우|닭|고기|참치|김치|고등어|연어|새우|상추|샐러드|브로콜리|양배추|배추|오이|대파|마늘|파프리카|고구마|감자|딸기|포도|귤|오렌지|아보카도|라면|커피|음료|빵|김밥|참기름|간장|고추장|소금|설탕|샐러리|애호박|단호박|냉동|콩나물|만두|크림|버터|햄|소시지|어묵|과자|초콜릿|탄산수|콜라|맥주|막걸리|멸치|비빔밥|즉석밥/.test(s)
+ const excluded=nonfood||meta||(!food&&/할인|행사|증정|^1\s*\+\s*1|^2\s*\+\s*1/.test(s))
+ const egg=kind(s)[0]==='달걀'
+ const total=s.match(/총\s*(?:수량|수)?\s*[:=]?\s*(\d+)\s*(개|팩|봉|병|통|캔|단|알|입)?/)
+ if(total)s=s.replace(total[0],' ')
+ const promo=s.match(/(\d+)\s*\+\s*(\d+)/)
+ if(promo)s=s.replace(promo[0],' ')
+ const size=s.match(/\d+(?:\.\d+)?\s*(?:kg|ml|mg|g|l|구|알|매|리터|그램)/i)
+ if(size)s=s.replace(size[0],' ')
+ const pack=s.match(/[xX×*]\s*(\d+)\s*(?:개입|입|개|팩|병|캔|봉)?|(\d+)\s*(?:개입|입)/)
+ if(pack)s=s.replace(pack[0],' ')
+ const bundle=pack?+(pack[1]||pack[2]):1
+ s=s.replace(/(?:[₩￦]\s*)?-?\d{1,3}(?:,\d{3})+(?:\s*원)?|-?\d+\s*원|(?:^|\s)-?\d{3,}(?=\s|$)/g,' ')
+ const count=s.match(/(?:주문\s*)?(?:수량\s*[:=]?\s*)?(\d{1,4})\s*(봉지|박스|세트|개|팩|봉|병|통|캔|단|묶음|장|모|포|컵|줄|판)|(?:주문\s*)?수량\s*[:=]?\s*(\d+)|(?:^|\s)(\d{1,2})(?=\s|$)/)
+ if(count)s=s.replace(count[0],' ')
+ const order=count?+(count[1]||count[3]||count[4]):1
+ const unit=total?.[2]||count?.[2]||(egg?'팩':'개')
+ const qty=total?+total[1]:promo?+promo[1]+(+promo[2]):bundle*order
+ const name=s.replace(/[()[\]{}:]/g,' ').replace(/행사|증정|특가|할인|수량/g,'').trim().replace(/\s+/g,' ')||raw.trim()
+ const reason=total?'총수량 우선':promo?'행사 '+promo[1]+'+'+promo[2]+' · 수령 수량 확인':pack?'묶음 '+bundle+' × 주문 '+order:count?'주문 수량':egg?'포장 단위':'기본 수량'
+ const check=!!promo||!food||/\d/.test(s)||/행사|증정|할인/.test(raw)||qty<=0
+ return {name,qty,unit,size:size?.[0]||'',date:'',demo:false,excluded,check,reason:excluded?(nonfood?'비식품':'거래·할인 정보'):reason+' → '+qty+unit}
+}
+const modal=$('modal')
+function dialog(title,body,buttons='',wide=false){
+ modal.className=wide?'wide':''
+ modal.innerHTML='<div class="dialogInside"><div class="dialogHead bar"><h2 id="title">'+esc(title)+'</h2><button class="quiet" id="close" aria-label="닫기">'+icon('close',22)+'</button></div><div class="body">'+body+'</div>'+(buttons?'<div class="actions"><span id="error" class="err left" role="alert"></span>'+buttons+'</div>':'')+'</div>'
+ $('close').onclick=()=>modal.close()
+ if(!modal.open)modal.showModal()
+}
+modal.addEventListener('close',()=>{if(!modal.open)modal.replaceChildren()})
+function fail(s){$('error').textContent=s}
+function add(text=''){
+ dialog('영수증 추가','<p>사진 또는 텍스트로 구매 목록을 검토하세요.</p><input type="file" accept="image/*" id="file" hidden><button class="upload" id="upload">'+icon('camera',28)+'<span>사진 촬영 또는 선택 · 모의 인식<small>사진을 읽거나 전송하지 않고 예시 영수증을 표시합니다.</small></span></button><div class="bar"><b>영수증 텍스트</b><button class="quiet" id="example">예시 영수증 보기 '+icon('next',14)+'</button></div><textarea id="receipt" aria-label="영수증 텍스트" placeholder="한 줄에 한 상품씩 붙여넣으세요.&#10;우유 900ml×2 3개 11,900원&#10;두부 300g 1+1 2,500원">'+esc(text)+'</textarea><small>기기에서만 처리하며 영수증 본문은 저장하지 않아요.</small>','<button class="primary" id="review">검토하기 '+icon('arrow')+'</button>')
+ $('upload').onclick=()=>$('file').click()
+ $('file').onchange=e=>{if(e.target.files.length)review(receipt,'사진 모의 인식')}
+ $('example').onclick=()=>review(receipt,'예시 영수증')
+ $('review').onclick=()=>{const s=$('receipt').value.trim();s?review(s,''):fail('텍스트를 붙여넣어 주세요.')}
+}
+function fields(i){
+ return '<div class="fields"><label class="field">식품명<input name="name" value="'+esc(i.name)+'"></label><label class="field">규격<input name="size" placeholder="선택" value="'+esc(i.size)+'"></label><label class="field">최종 수량<input name="qty" type="number" step="0.01" min="0.01" value="'+i.qty+'"></label><label class="field">단위'+unitSelect(i.unit)+'</label><label class="field">'+(i.demo&&i.date?'추정일 · 예시':'포장 표시일')+'<input name="date" type="date" max="9999-12-31" value="'+esc(i.date)+'"></label></div>'
+}
+function readFields(box,original){
+ const val=k=>box.querySelector('[name="'+k+'"]').value.trim()
+ const name=val('name'),qty=+val('qty'),date=val('date')
+ if(!name||!(qty>0)||!box.querySelector('[name="qty"]').checkValidity()||!box.querySelector('[name="date"]').checkValidity())return null
+ return {name,size:val('size'),qty,unit:val('unit'),date,demo:!!original.demo&&original.date===date&&!box.querySelector('[name="verified"]')?.checked}
+}
+function review(text,mode){
+ const lines=text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean)
+ const rows=lines.map((line,n)=>{
+ const i=parse(line)
+ if(mode&&!i.excluded){i.demo=true;i.date=day([4,2,5,1][n]||3)}
+ return i})
+ dialog('영수증 검토','<div class="info">'+(mode?'<strong>'+mode+' · 날짜는 시연용 추정 예시입니다.</strong> ':'')+'체크한 항목만 저장돼요. 포장 표시일을 비워 두면 미확인으로 등록됩니다. 행사 수량과 제외된 줄을 확인하세요.</div><div class="bar"><b>전체 '+rows.length+'줄</b><button id="toggle" class="quiet">선택 해제</button></div>'+rows.map((i,n)=>'<div class="reviewCard"><label class="sourceLine row"><input type="checkbox" class="pick" '+(!i.excluded&&(kind(i.name)[0]!=='기타'||!i.check||/\d\s*\+\s*\d/.test(lines[n]))?'checked':'')+'><span class="tag '+(i.excluded?'':i.check?'soon':'ok')+'">'+(i.excluded?'기본 제외':i.check?'확인 필요':'식품')+'</span><span>'+esc(lines[n])+'</span></label><p class="reason">'+esc(i.reason)+'</p>'+fields(i)+'</div>').join(''),'<button id="back" class="ghost">이전</button><button class="primary" id="save"></button>',true)
+ const cards=[...modal.querySelectorAll('.reviewCard')]
+ const selected=c=>c.querySelector('.pick').checked
+ function update(){const count=cards.filter(selected).length;$('save').textContent=count+'개 냉장고에 추가';$('save').disabled=!count;$('toggle').textContent=count?'선택 해제':'전체 선택'}
+ modal.querySelector('.body').onchange=update
+ $('toggle').onclick=()=>{const b=!cards.some(selected);cards.forEach(c=>c.querySelector('.pick').checked=b);update()}
+ $('back').onclick=()=>add(mode?'':text)
+ $('save').onclick=()=>{
+ const next=[]
+ for(const [n,c] of cards.entries()){
+ if(!selected(c))continue
+ const item=readFields(c,rows[n])
+ if(!item){c.scrollIntoView({block:'center'});return fail((n+1)+'번째 줄의 이름·수량·날짜를 확인하세요.')}
+ next.push(item)
+ }
+ items.unshift(...next);commit(next.length+'개 항목을 추가했어요.')
+ }
+ update()
+}
+function edit(id){
+ const i=items[id]
+ dialog('식품 수정','<div class="info">기한 출처 · '+source(i)+'<br>포장에 표시된 날짜를 입력하세요. 날짜를 지우면 미확인으로 바뀝니다.</div>'+fields(i)+(i.demo&&i.date?'<label class="row"><input type="checkbox" name="verified">이 날짜를 포장 표시일로 확인했어요.</label>':''),'<button class="danger" id="remove">재고 삭제</button><button class="primary" id="save">변경 저장</button>',true)
+ $('save').onclick=()=>{const item=readFields(modal,i);if(!item)return fail('이름과 수량, 날짜를 확인하세요.');items[id]=item;commit('재고를 수정했어요.')}
+ $('remove').onclick=()=>confirmAction('재고 삭제',i.name+' 재고를 삭제할까요?',()=>{items.splice(id,1);commit('재고를 삭제했어요.')})
+}
+function use(id){
+ const i=items[id]
+ dialog(i.name+' 사용','<div class="info">현재 '+i.qty+esc(i.unit)+' · '+(i.date||'미확인')+'<br>전부 사용하면 이 재고는 목록에서 사라집니다.</div><div class="row"><label class="field" style="margin:0">사용 수량 ('+esc(i.unit)+')<input type="number" min="0.01" step="0.01" max="'+i.qty+'" id="amount" value="'+Math.min(i.qty,1)+'"></label><button class="ghost" id="all" style="align-self:end">전부</button></div><p id="remain" style="margin-top:12px"></p>','<button class="primary" id="save">사용 완료</button>')
+ const remaining=()=>Math.round((i.qty-Number($('amount').value))*100)/100
+ const valid=()=>$('amount').checkValidity()&&Number($('amount').value)>0
+ const show=()=>{$('remain').textContent=valid()?'남을 수량 '+remaining()+i.unit:'0.01부터 '+i.qty+'까지 입력하세요.';$('save').disabled=!valid()}
+ $('amount').oninput=show;$('all').onclick=()=>{$('amount').value=i.qty;show()};show()
+ $('save').onclick=()=>{if(!valid())return;const n=remaining();if(n)i.qty=n;else items.splice(id,1);commit(n?'남은 수량 '+n+i.unit:'모두 사용했어요.')}
+}
+function confirmAction(title,msg,fn){dialog(title,'<p>'+esc(msg)+'</p>','<button class="ghost" id="cancel">취소</button><button class="primary" id="confirm">'+title+'</button>');$('cancel').onclick=()=>modal.close();$('confirm').onclick=fn}
+function recipe(id){
+ const r=matches().find(x=>x.id===id)
+ if(!r)return render()
+ dialog(r.name,'<div class="info">'+r.time+'분 · 시연용 레시피 · 재료 보유 여부만 표시합니다.</div><h3>주재료</h3><div class="chips">'+r.food.map((f,n)=>'<span class="tag '+(r.hits[n]?'ok':'soon')+'">'+f+' · '+(r.hits[n]?'보유':'부족')+'</span>').join('')+'</div><h3>만드는 순서</h3><ol class="steps">'+r.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol><small>예시 조리 순서입니다. 재고는 직접 사용 처리해 주세요.</small>')
+}
+$('query').oninput=renderStock
+$('add').onclick=()=>add()
+$('clear').onclick=()=>confirmAction('전체 비우기','예시와 직접 추가한 재고를 모두 삭제할까요? 되돌릴 수 없습니다.',()=>{items=[];commit('냉장고를 비웠어요.')})
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return
+ const a=b.dataset
+ if('filter'in a){filter=a.filter;if(filter==='all')$('query').value='';renderStock()}
+ if('edit'in a)edit(+a.edit)
+ if('use'in a)use(+a.use)
+ if('recipe'in a)recipe(+a.recipe)
+ if('demo'in a){items=sample();commit('예시 재고를 불러왔어요.')}
+})
+let last=day()
+setInterval(()=>{if(last!==day()){last=day();render()}},30000)
+render()
+</script>
+</html>

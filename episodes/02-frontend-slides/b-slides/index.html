@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>바이브 코딩 첫걸음 · 웹 만들기 입문</title>
+<style>
+:root{
+ --paper:#f9f7ef;--ink:#111e39;--blue:#204eff;--ice:#dae7ff;--sun:#ffda4d;--white:#fffefa;
+ --muted:#48536b;--line:#b5bccc;--grid:#cadaed;
+ --mono:Consolas,"Courier New",monospace;
+ font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+ color:var(--ink);background:var(--paper);word-break:keep-all
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul,ol,blockquote{margin:0;padding:0}
+button,a{color:inherit;font:inherit;letter-spacing:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid #df4900;outline-offset:4px}
+button:active{transform:translate(2px,2px)}
+button:disabled{opacity:.35;cursor:default;transform:none}
+svg{display:block;overflow:visible}
+[hidden]{display:none!important}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.page{width:min(100%,177.7778dvh);margin:auto;container-type:inline-size}
+.deck{display:grid;grid-template-rows:6.25cqw 1fr 6.25cqw;padding:0 5.1cqw;min-height:100dvh;letter-spacing:-.055em;font-size:1.66cqw;line-height:1.55;
+ --rule:max(2px,.21cqw) solid var(--ink);--shadow:.53cqw .53cqw var(--ink)}
+header,footer,.brand,.steps,.pager,.cap,.nav{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{border-bottom:1px solid var(--line);font-size:1.24cqw;font-weight:700;letter-spacing:-.04em}
+.brand{gap:1cqw}
+.logo{display:grid;place-items:center;background:var(--blue);color:var(--white);font:900 1.42cqw var(--mono);width:3.8cqw;height:2.35cqw;letter-spacing:-.14em;padding-right:.16em}
+#topic{color:var(--muted)}
+footer{border-top:1px solid var(--line)}
+.steps{gap:2cqw}
+.pager{font:bold 1.24cqw var(--mono);gap:.7cqw;letter-spacing:0}
+.pager strong{font-size:1.8cqw;color:var(--blue)}
+.nav{gap:.6cqw}
+.nav a{display:grid;align-items:center;width:2.1cqw;height:3cqw}
+.nav a:after{content:"";height:.43cqw;background:#cad0dc}
+.nav a[aria-current]:after,.nav a:hover:after{background:var(--blue)}
+.arrow,.action{border:var(--rule);background:var(--white);font-weight:700;display:inline-grid;place-items:center}
+.arrow{height:3.36cqw;width:5.05cqw;font:bold 2cqw/1 var(--mono)}
+.arrow:last-child,.action{background:var(--blue);color:white}
+.arrow:hover:enabled,.action:hover,.undo:hover{color:var(--ink);background:var(--sun)}
+main{display:grid;align-items:center}
+section{padding:2.1cqw 0 2.5cqw}
+h1,h2,h3{letter-spacing:-.07em;line-height:1.17;font-weight:900}
+h1{font-size:7.5cqw;line-height:1.11;margin-bottom:2.25cqw;-webkit-text-stroke:.09cqw}
+h2{font-size:4.4cqw;margin-bottom:1.55cqw;-webkit-text-stroke:.04cqw}
+h3{font-size:2.1cqw;margin:1.35cqw 0 .85cqw}
+em{color:var(--blue);font-style:normal}
+h1:after{content:"";display:inline-block;width:.16em;height:.16em;margin-left:.07em;background:var(--sun);border:var(--rule)}
+.lead{font-weight:500;color:var(--muted);font-size:1.87cqw;line-height:1.57}
+.kicker{display:flex;align-items:center;gap:.75cqw;font-size:1.36cqw;font-weight:700;color:var(--blue);margin-bottom:1.52cqw;letter-spacing:-.035em}
+.kicker:before{content:"";width:1cqw;height:1cqw;background:currentColor}
+.split{display:grid;grid-template-columns:1.04fr 1fr;gap:3cqw;align-items:center}
+.hero{grid-template-columns:1fr 1.12fr;gap:1cqw}
+.art{position:relative;isolation:isolate;height:36.9cqw;display:grid;place-items:center}
+.art:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#a5b4cc .09cqw,transparent .11cqw) 0 0/1.22cqw 1.22cqw;z-index:-1}
+.window{background:var(--white);box-shadow:var(--shadow);border:var(--rule);position:relative}
+.cap{border-bottom:var(--rule);height:3.2cqw;padding:0 1.05cqw;gap:.47cqw;background:var(--ice);font:bold 1.2cqw var(--mono);letter-spacing:0}
+.cap i{height:.9cqw;width:.9cqw;background:var(--white);border:max(1.5px,.15cqw) solid var(--ink);border-radius:50%}
+.cap i:first-child{background:var(--sun)}
+.cap span{margin-left:auto}
+.cover{width:31cqw;text-align:center;box-shadow:.68cqw .68cqw var(--ink),1.6cqw 1.6cqw var(--blue)}
+.cover .cap{background:var(--blue);color:#fff}
+.cover .glass{width:12.65cqw;margin:2.7cqw auto 1.8cqw}
+.cover .fake-btn{background:var(--sun);display:inline-block;border:var(--rule);padding:.47cqw 3.8cqw;box-shadow:.28cqw .28cqw var(--ink);margin-bottom:2.45cqw;font-weight:bold;font-size:2cqw}
+.cursor{position:absolute;width:7.5cqw;bottom:.6cqw;right:10.5cqw;filter:drop-shadow(.23cqw .25cqw var(--ink))}
+.spark{position:absolute;width:4.6cqw;left:3cqw;top:6cqw}
+.spark.s2{width:3.8cqw;left:auto;right:4cqw;top:15cqw}
+.path{display:grid;grid-template-columns:repeat(3,1fr);margin-top:3.35cqw;gap:3.2cqw;text-align:center}
+.path>div{position:relative;padding:1cqw 0}
+.path>div+div:before{content:"→";font:900 3.5cqw/1 var(--mono);color:var(--blue);position:absolute;left:-2.68cqw;top:3.65cqw}
+.path svg{width:9cqw;height:8.3cqw;margin:auto}
+.path p,.note{color:var(--muted);font-size:1.53cqw}
+.spec{list-style:none;margin-top:2.3cqw;width:92%}
+.spec li{display:flex;align-items:center;gap:1.3cqw;border-top:1px solid var(--line);padding:1.1cqw 0}
+.spec strong{color:var(--blue)}
+.blueprint{border:var(--rule);background:linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),#e8f1ff;background-size:1.6cqw 1.6cqw;padding:4.1cqw 3cqw}
+.sketch{margin:auto;max-width:25cqw;background:var(--white);padding:2cqw;text-align:center;border:var(--rule);box-shadow:var(--shadow)}
+.sketch strong{font-size:4.7cqw;display:block}
+.sketch b{display:block;background:var(--sun);border:var(--rule);font-size:1.9cqw;padding:.66cqw}
+.prompt{margin:2.3cqw 0 1.8cqw}
+.prompt .cap{justify-content:space-between;font-family:inherit;letter-spacing:-.04em;font-size:1.34cqw;height:4.2cqw;padding:0 2.1cqw}
+.copy,.reset,.replay{color:var(--blue);font-weight:bold;text-decoration:underline;text-underline-offset:.22em;font-size:1.37cqw}
+.prompt p{font-size:1.86cqw;line-height:1.86;padding:1.65cqw 2.15cqw 1.9cqw;user-select:all;white-space:pre-line}
+mark{background:linear-gradient(transparent 58%,var(--sun) 58%);color:inherit;font-weight:bold}
+.demo{width:88%;justify-self:center;text-align:center}
+.demo .inside{padding:1.85cqw 2.25cqw}
+.demo .glass{width:7cqw;margin:0 auto .7cqw}
+.demo output{display:block;font-size:4.15cqw;font-weight:bold;line-height:1.35;margin-bottom:1.15cqw}
+.demo .controls{display:flex;gap:1cqw;justify-content:center}
+.action,.undo{padding:.72cqw 1.9cqw;font-size:1.65cqw;min-width:11cqw}
+.undo{border:var(--rule);font-weight:700}
+.reset{margin-top:1.25cqw;color:var(--muted);font-size:1.22cqw}
+.status{display:flex;align-items:center;gap:1cqw;margin-top:2.5cqw;font-weight:bold;color:var(--blue);font-size:1.56cqw}
+.status:before{content:"";width:1.2cqw;height:1.2cqw;background:var(--sun);border:var(--rule)}
+.status.pass:before{background:var(--blue)}
+.debug{margin-top:2.6cqw;display:grid;grid-template-columns:32fr 60fr;gap:4cqw;align-items:center}
+.debug .wrong{padding:1.4cqw 0;border-bottom:1px solid var(--line)}
+.wrong strong{display:block;font-size:3.15cqw;letter-spacing:-.045em;line-height:1.4}
+.debug blockquote{padding:2.1cqw 2.3cqw;font-size:2.1cqw;line-height:1.68;letter-spacing:-.05em}
+.debug .cap{font-weight:700;font-family:inherit;font-size:1.4cqw;letter-spacing:-.04em;padding-left:2.25cqw;background:var(--sun);height:3.95cqw}
+.ending{grid-template-columns:1fr 1fr}
+.ending .replay{margin-top:2cqw}
+.ending .art{background:var(--blue);height:32cqw;border:var(--rule);box-shadow:var(--shadow)}
+.ending .art:before{background:radial-gradient(circle,#638aff .08cqw,transparent .11cqw) 0 0/1.35cqw 1.35cqw}
+.book{width:23cqw}
+.ending .spark{left:4cqw;top:4cqw}
+.ending .s2{left:auto;top:auto;bottom:3cqw}
+@media(max-aspect-ratio:6/5){
+ .deck{grid-template-rows:auto 1fr auto;font-size:clamp(16px,2.7cqw,24px);--rule:2px solid var(--ink);--shadow:5px 5px var(--ink)}
+ header,footer{min-height:65px;font-size:14px}
+ .logo{width:42px;height:26px;font-size:16px;padding-right:3px}
+ .brand{gap:8px}
+ section{padding:6cqw 0}
+ .split,.debug{grid-template-columns:1fr;gap:6cqw}
+ h1{font-size:clamp(52px,11.8cqw,88px);margin-bottom:4cqw}
+ h2{font-size:clamp(31px,7.1cqw,60px);margin-bottom:3cqw}
+ h3{font-size:1.24em}
+ .kicker,.copy,.note,.path p,.status,.reset,.replay{font-size:.92em}
+ .lead,.prompt p,.debug blockquote{font-size:1.07em}
+ .art,.ending .art{height:64cqw;max-height:45dvh}
+ .art:before{background-size:3cqw 3cqw;background-image:radial-gradient(circle,#a5b4cc 1px,transparent 1.2px)}
+ .cover{width:min(56cqw,39dvh)}
+ .cover .glass{width:min(23cqw,16dvh);margin:2cqw auto}
+ .cap{height:clamp(25px,6cqw,40px);gap:4px;font-size:14px;padding:0 10px}
+ .cap i{height:8px;width:8px}
+ .cover .fake-btn{font-size:min(4cqw,2.6dvh);padding:.5cqw 6cqw}
+ .cursor{width:13cqw;right:23cqw}
+ .spark,.spark.s2{width:8cqw}
+ .path{grid-template-columns:1fr;text-align:left;gap:0}
+ .path>div{padding:3cqw 0 3cqw 22cqw}
+ .path svg{position:absolute;width:16cqw;height:16cqw;left:0;top:50%;transform:translateY(-50%)}
+ .path>div+div:before{display:none}
+ .spec{width:100%}
+ .spec li{gap:3cqw;padding:2.5cqw 0}
+ .sketch{max-width:55cqw}
+ .sketch strong{font-size:9cqw}
+ .sketch b{font-size:1em}
+ .prompt .cap,.debug .cap{height:45px;font-size:1em}
+ .prompt,.debug{margin:5cqw 0}
+ .prompt p,.debug blockquote,.demo .inside{padding:4cqw;line-height:1.7}
+ .demo{width:min(100%,480px)}
+ .demo .glass{width:14cqw}
+ .demo output{font-size:2.2em}
+ .action,.undo{font-size:1em;padding:.5em 1em}
+ .wrong strong{font-size:1.6em}
+ .book{width:min(48cqw,34dvh)}
+ .arrow{width:43px;height:38px;font-size:22px}
+ .pager{font-size:13px}
+ .pager strong{font-size:18px}
+ .nav a{width:3.75cqw;height:38px}
+ .nav a:after{height:5px}
+}
+</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+  <symbol id="glass" viewBox="0 0 104 112">
+   <path d="M4 4H100V24H96V48H92V72H88V92H84V104H80V108H24V104H20V92H16V72H12V48H8V24H4Z" fill="#fff"/>
+   <path d="M10 39H28V35H44V39H60V43H76V39H94V48H90V72H86V92H82V102H78V106H26V102H22V92H18V72H14V48H10Z" fill="#2854ff"/>
+   <path d="M10 39H28V35H44V39H60V43H76V39H94V48H87V54H73V58H56V54H40V50H25V54H12Z" fill="#66cdff"/>
+   <path d="M4 4H100V24H96V48H92V72H88V92H84V104H80V108H24V104H20V92H16V72H12V48H8V24H4Z" fill="none" stroke="currentColor" stroke-width="5"/>
+   <path d="M15 11H89V17H15Z" fill="#d4e5ff"/>
+   <path d="M23 55V68H27V84H31V90M23 43V48" fill="none" stroke="#fff" stroke-width="5"/>
+   <path d="M76 67V78H72V91H68V96H47" fill="none" stroke="#173cce" stroke-width="6"/>
+  </symbol>
+  <symbol id="spark" viewBox="0 0 48 48">
+   <path d="M20 2H28V12H36V20H46V28H36V36H28V46H20V36H12V28H2V20H12V12H20Z" fill="#ffda4d" stroke="currentColor" stroke-width="3.5"/>
+  </symbol>
+  <symbol id="cursor" viewBox="0 0 50 58">
+   <path fill="white" stroke="currentColor" stroke-width="3" d="M3 2H8V7H13V12H18V17H23V22H28V27H33V32H38V37H26V42H30V50H25V55H19V50H16V43H12V38H8V43H3Z"/>
+  </symbol>
+ </defs>
+</svg>
+<div class="page">
+<div class="deck">
+<header>
+ <div class="brand"><span class="logo" aria-hidden="true">&lt;/&gt;</span>웹 만들기 입문</div>
+ <span id="topic">오늘의 실습</span>
+</header>
+<main>
+<section class="split hero" data-topic="오늘의 실습">
+ <div>
+  <h1>바이브 코딩<br><em>첫걸음</em></h1>
+  <p class="lead">AI와 함께 물 마시기 기록기를<br>버튼 하나부터 만들어 봐요.</p>
+ </div>
+ <div class="art" aria-hidden="true">
+  <div class="window cover">
+   <div class="cap"><i></i><i></i><i></i><span>water.html</span></div>
+   <svg class="glass" viewBox="0 0 104 112"><use href="#glass"/></svg>
+   <div class="fake-btn">+ 한 잔</div>
+  </div>
+  <svg class="cursor" viewBox="0 0 50 58"><use href="#cursor"/></svg>
+  <svg class="spark" viewBox="0 0 48 48"><use href="#spark"/></svg>
+  <svg class="spark s2" viewBox="0 0 48 48"><use href="#spark"/></svg>
+ </div>
+</section>
+<section data-topic="바이브 코딩의 원리" hidden>
+ <h2>말로 요청하고, <em>직접 확인해요</em></h2>
+ <p class="lead">바이브 코딩은 원하는 동작을 일상 언어로 설명하고 AI와 함께 프로그램을 만드는 방식이에요.</p>
+ <div class="path">
+  <div>
+   <svg viewBox="0 0 112 100" aria-hidden="true" stroke="currentColor" stroke-width="5">
+    <path d="M12 11H100V66H50V75H41V84H32V66H12Z" fill="#ffda4d"/>
+    <path d="M29 30H83M29 45H65"/>
+   </svg>
+   <h3>내가 요청해요</h3><p>“한 잔 마실 때마다<br>버튼을 누르고 싶어.”</p>
+  </div>
+  <div>
+   <svg viewBox="0 0 112 100" aria-hidden="true" stroke="currentColor" stroke-width="5">
+    <path d="M8 10H104V85H8Z" fill="white"/>
+    <path d="M8 10H104V28H8Z" fill="#204eff"/>
+    <path d="M17 19H22M27 19H32M37 19H42" stroke="white"/>
+    <path d="M42 43L27 56L42 69M70 43L85 56L70 69M61 39L51 73" fill="none" stroke="#204eff" stroke-width="6"/>
+   </svg>
+   <h3>AI가 코드를 써요</h3><p>화면에 버튼을 만들고<br>숫자가 바뀌게 해요.</p>
+  </div>
+  <div>
+   <svg viewBox="0 0 112 100" aria-hidden="true" stroke="currentColor" stroke-width="5">
+    <path d="M57 53L69 43L101 76L89 88Z" fill="#ffda4d"/>
+    <circle cx="45" cy="38" r="32" fill="#dae7ff"/>
+    <path d="M29 37L41 49L62 27" fill="none" stroke="#204eff" stroke-width="7"/>
+   </svg>
+   <h3>내가 시험해요</h3><p>한 번 눌러 보고, 결과가<br>다르면 수정을 요청해요.</p>
+  </div>
+ </div>
+</section>
+<section class="split" data-topic="첫 버전 정하기" hidden>
+ <div>
+  <p class="kicker">기능 정하기</p>
+  <h2>처음엔 <em>버튼 하나</em>면<br>충분해요</h2>
+  <p class="lead">물 마신 횟수만 세어 봐요.<br>알림과 주간 통계는 나중에 붙여도 돼요.</p>
+  <ul class="spec">
+   <li><strong>시작</strong> 처음 열면 0잔이 보여요.</li>
+   <li><strong>행동</strong> 물을 마시고 버튼을 눌러요.</li>
+   <li><strong>결과</strong> 누를 때마다 1잔씩 늘어요.</li>
+  </ul>
+ </div>
+ <div class="blueprint" role="img" aria-label="처음에 0잔과 한 잔 추가 버튼만 있는 기록기의 화면 설계">
+  <div class="sketch">마신 물<strong>0잔</strong><b>+ 한 잔</b></div>
+ </div>
+</section>
+<section data-topic="AI에게 요청하기" hidden>
+ <h2>요청문에 <em>확인 방법</em>까지 담아요</h2>
+ <p class="lead">원하는 화면과 동작을 적고, 잘 만들어졌는지 판단할 예시를 덧붙여요.</p>
+ <div class="window prompt">
+  <div class="cap">AI에게 보낼 요청문<button class="copy" type="button">요청문 복사</button></div>
+  <p id="request">물 마시기 기록기를 <mark>HTML 파일 하나</mark>로 만들어 줘.
+처음엔 0잔을 표시하고, ‘+ 한 잔’ 버튼을 누를 때마다 1잔씩 늘려 줘.
+<mark>세 번 누르면 3잔</mark>이 보여야 해. 저장 기능은 이번엔 빼 줘.
+인터넷 없이 열 수 있도록 전체 코드를 한 번에 보여 줘.</p>
+ </div>
+ <p class="note" id="help" aria-live="polite">AI가 준 코드만 메모장에 붙여 넣고, 파일 형식을 ‘모든 파일’로 골라 <b>water.html</b>로 저장하세요.</p>
+</section>
+<section class="split" data-topic="동작 확인하기" hidden>
+ <div>
+  <p class="kicker">실습 01</p>
+  <h2>세 번 누르면<br><em>3잔</em>이 될까요?</h2>
+  <p class="lead">이 화면에서 ‘+ 한 잔’을 눌러 보세요.<br>숫자가 1잔, 2잔, 3잔 순서로 바뀌면<br>요청한 대로 작동한 거예요.</p>
+  <p class="status" aria-live="polite">0잔에서 시작해요.</p>
+ </div>
+ <div class="window demo">
+  <div class="cap"><i></i><i></i><i></i><span>water.html</span></div>
+  <div class="inside">
+   <svg class="glass" viewBox="0 0 104 112" aria-hidden="true"><use href="#glass"/></svg>
+   마신 물<output aria-label="마신 물">0잔</output>
+   <div class="controls"><button class="action">+ 한 잔</button></div>
+   <button class="reset">실습 초기화</button>
+  </div>
+ </div>
+</section>
+<section data-topic="오류 설명하기" hidden>
+ <h2>어떻게 <em>다른지</em> 알려 주세요</h2>
+ <p class="lead">예를 들어, 한 번 눌렀는데 두 잔이 늘었다면 어떻게 요청할까요?</p>
+ <div class="debug">
+  <div>
+   <div class="wrong">기대한 동작<strong>0잔 → <em>1잔</em></strong></div>
+   <div class="wrong">실제로 본 동작<strong>0잔 → <mark>2잔</mark></strong></div>
+  </div>
+  <div class="window">
+   <div class="cap">수정 요청 예시</div>
+   <blockquote>“0잔에서 ‘+ 한 잔’을 <b>한 번</b> 눌렀더니 <b>2잔</b>이 됐어. 한 번 누르면 <em><b>1잔</b></em>만 늘어나게 고쳐 줘. 화면 모양은 그대로 두고.”</blockquote>
+  </div>
+ </div>
+ <p class="note" style="margin-top:2.2cqw">수정한 파일을 다시 열고 같은 순서로 눌러 보세요. 세 번 눌렀을 때도 3잔인지 확인해요.</p>
+</section>
+<section class="split" data-topic="기능 추가하기" hidden>
+ <div>
+  <p class="kicker">실습 02</p>
+  <h2>잘못 눌렀다면<br><em>한 잔 취소</em>해요</h2>
+  <p class="lead">“한 잔을 뺄 수 있는 버튼을 추가해 줘.<br>단, 0잔 아래로는 내려가지 않게 해 줘.”</p>
+  <ul class="spec">
+   <li><strong>먼저</strong> 한 잔 추가하고 취소해 보세요.</li>
+   <li><strong>다시</strong> 0잔에서 한 번 더 취소해 보세요.</li>
+  </ul>
+  <p class="status" aria-live="polite">두 번 모두 0잔이면 성공이에요.</p>
+ </div>
+ <div class="window demo">
+  <div class="cap"><i></i><i></i><i></i><span>water-v2.html</span></div>
+  <div class="inside">
+   <svg class="glass" viewBox="0 0 104 112" aria-hidden="true"><use href="#glass"/></svg>
+   마신 물<output aria-label="마신 물">0잔</output>
+   <div class="controls"><button class="action">+ 한 잔</button><button class="undo">한 잔 취소</button></div>
+   <button class="reset">실습 초기화</button>
+  </div>
+ </div>
+</section>
+<section class="split ending" data-topic="혼자 해 보기" hidden>
+ <div>
+  <p class="kicker">다음 도전</p>
+  <h2>이번엔 <em>읽은 쪽수</em>를<br>세어 볼까요?</h2>
+  <p class="lead">물 한 잔을 책 한 쪽으로 바꿔 보세요.<br>버튼 하나로 시작해, 다섯 번 눌렀을 때<br>5쪽이 되는지 직접 확인해 보세요.</p>
+  <button class="replay">요청문 다시 보기 →</button>
+ </div>
+ <div class="art" aria-hidden="true">
+  <svg class="book" viewBox="0 0 200 154" stroke="currentColor" stroke-width="5" stroke-linejoin="miter">
+   <path d="M6 26H194V139H117V145H83V139H6Z" fill="#ffda4d"/>
+   <path d="M16 11H76V16H88V22H100V132H88V126H76V121H16Z" fill="#fff"/>
+   <path d="M184 11H124V16H112V22H100V132H112V126H124V121H184Z" fill="#fff"/>
+   <path d="M29 39H80M29 58H80M29 77H68M29 96H80M120 77H171M120 96H164" stroke="#204eff"/>
+   <path d="M136 11H158V59L147 50L136 59Z" fill="#ffda4d"/>
+  </svg>
+  <svg class="spark" viewBox="0 0 48 48"><use href="#spark"/></svg>
+  <svg class="spark s2" viewBox="0 0 48 48"><use href="#spark"/></svg>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="steps">
+  <div class="pager"><strong id="current">01</strong> / 08</div>
+  <nav class="nav" aria-label="슬라이드 선택"></nav>
+ </div>
+ <div class="nav">
+  <button class="arrow" id="prev" aria-label="이전 장" title="이전 장 (←)">←</button>
+  <button class="arrow" id="next" aria-label="다음 장" title="다음 장 (→)">→</button>
+ </div>
+</footer>
+</div>
+</div>
+<script>
+'use strict';
+const slides = Array.from(document.querySelectorAll('section'));
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+const nav = document.querySelector('nav');
+const links = slides.map((slide, i) => {
+  const link = document.createElement('a');
+  link.href = '#' + (i + 1);
+  link.title = (i + 1) + '장 · ' + slide.dataset.topic;
+  link.setAttribute('aria-label', link.title);
+  slide.setAttribute('aria-label', link.title);
+  nav.appendChild(link);
+  return link;
+});
+let page;
+function show(n) {
+  page = Math.max(1, Math.min(n, slides.length));
+  slides.forEach((slide, i) => {
+    slide.hidden = i !== page - 1;
+    if (slide.hidden) links[i].removeAttribute('aria-current');
+    else links[i].setAttribute('aria-current', 'page');
+  });
+  document.getElementById('current').textContent = String(page).padStart(2, '0');
+  document.getElementById('topic').textContent = slides[page - 1].dataset.topic;
+  prev.disabled = page === 1;
+  next.disabled = page === slides.length;
+  window.scrollTo(0, 0);
+}
+function fromHash() {
+  show(/^#[1-8]$/.test(location.hash) ? Number(location.hash.slice(1)) : 1);
+}
+function go(n) {
+  if (n < 1 || n > slides.length || n === page) return;
+  location.hash = String(n);
+  show(n);
+}
+window.addEventListener('hashchange', fromHash);
+prev.onclick = () => go(page - 1);
+next.onclick = () => go(page + 1);
+document.querySelector('.replay').onclick = () => go(4);
+document.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key === ' ' && event.target.closest('button,a')) return;
+  const routes = {ArrowRight:page+1, ArrowLeft:page-1, PageDown:page+1, PageUp:page-1, Home:1, End:slides.length, ' ':page+1};
+  if (Object.hasOwn(routes, event.key)) {
+    event.preventDefault();
+    go(routes[event.key]);
+  }
+});
+fromHash();
+
+document.querySelector('.copy').onclick = async function() {
+  const prompt = document.getElementById('request');
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(prompt.innerText);
+    copied = true;
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(prompt);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    try { copied = document.execCommand('copy'); } catch {}
+    if (copied) selection.removeAllRanges();
+  }
+  this.textContent = copied ? '복사 완료' : '선택된 글을 Ctrl+C로 복사하세요';
+  setTimeout(() => this.textContent = '요청문 복사', 3500);
+};
+document.querySelectorAll('.demo').forEach(demo => {
+  const undo = demo.querySelector('.undo');
+  const counter = demo.querySelector('output');
+  const status = demo.closest('section').querySelector('.status');
+  const initial = status.textContent;
+  let count = 0;
+  let returnedToZero = false;
+  function update(delta) {
+    const old = count;
+    count = delta ? Math.max(0, count + delta) : 0;
+    counter.textContent = count + '잔';
+    let passed = false;
+    let feedback = initial;
+    if (delta && !undo) {
+      passed = count === 3;
+      feedback = passed ? '성공! 세 번 눌러 3잔이 됐어요.' :
+        count > 3 ? '초기화하면 처음부터 해 볼 수 있어요.' : (3 - count) + '번 더 눌러 보세요.';
+    } else if (delta) {
+      if (count > 0) {
+        returnedToZero = false;
+        feedback = '한 잔 취소를 눌러 0잔으로 돌려 보세요.';
+      } else if (old === 1) {
+        returnedToZero = true;
+        feedback = '0잔이에요. 한 번 더 취소해 보세요.';
+      } else {
+        passed = returnedToZero;
+        feedback = passed ? '성공! 다시 취소해도 0잔이에요.' : '0잔이에요. 한 잔 추가한 뒤 다시 해 보세요.';
+      }
+    } else returnedToZero = false;
+    status.textContent = feedback;
+    status.classList.toggle('pass', passed);
+  }
+  demo.querySelector('.action').onclick = () => update(1);
+  if (undo) undo.onclick = () => update(-1);
+  demo.querySelector('.reset').onclick = () => update(0);
+});
+</script>
+</body>
+</html>

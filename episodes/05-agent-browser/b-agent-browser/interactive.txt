@@ -1,0 +1,70 @@
+- button "Foood Foood 우리집 냉장고 · 소비기한 · 집밥" [ref=e2]
+- button "설정" [ref=e3]
+- heading "✅ 빠른 일괄 검수 (3개 선택)" [level=3, ref=e92]
+- button "다시 선택" [ref=e93]
+- checkbox [checked=true, ref=e94]
+- textbox [ref=e95]: 두부
+- button "냉장" [ref=e96]
+- button "냉동" [ref=e97]
+- button "실온" [ref=e98]
+- button "−" [ref=e99]
+- button "+" [ref=e100]
+- spinbutton "연도" [ref=e142]: 2027
+- spinbutton "월" [ref=e143]: 1
+- spinbutton "일" [ref=e144]: 5
+- button "날짜 선택도구 표시" [ref=e127] hint="id:picker"
+- combobox [expanded=false, ref=e101]: 추정 권장일
+  - option "추정 권장일" [selected, ref=e130]
+  - option "표시 소비기한" [ref=e131]
+  - option "기한 없음" [ref=e132]
+- checkbox [checked=true, ref=e102]
+- textbox [ref=e103]: 달걀
+- button "냉장" [ref=e104]
+- button "냉동" [ref=e105]
+- button "실온" [ref=e106]
+- button "−" [ref=e107]
+- button "+" [ref=e108]
+- spinbutton "연도" [ref=e145]: 2027
+- spinbutton "월" [ref=e146]: 1
+- spinbutton "일" [ref=e147]: 16
+- button "날짜 선택도구 표시" [ref=e128] hint="id:picker"
+- combobox [expanded=false, ref=e109]: 추정 권장일
+  - option "추정 권장일" [selected, ref=e133]
+  - option "표시 소비기한" [ref=e134]
+  - option "기한 없음" [ref=e135]
+- checkbox [checked=true, ref=e110]
+- textbox [ref=e111]: 우유
+- button "냉장" [ref=e112]
+- button "냉동" [ref=e113]
+- button "실온" [ref=e114]
+- button "−" [ref=e115]
+- button "+" [ref=e116]
+- spinbutton "연도" [ref=e148]: 2027
+- spinbutton "월" [ref=e149]: 1
+- spinbutton "일" [ref=e150]: 5
+- button "날짜 선택도구 표시" [ref=e129] hint="id:picker"
+- combobox [expanded=false, ref=e117]: 추정 권장일
+  - option "추정 권장일" [selected, ref=e136]
+  - option "표시 소비기한" [ref=e137]
+  - option "기한 없음" [ref=e138]
+- checkbox [checked=false, ref=e118]
+- textbox [ref=e119]: 종량제봉투 20L
+- button "냉장" [ref=e120]
+- button "냉동" [ref=e121]
+- button "실온" [ref=e122]
+- button "−" [ref=e123]
+- button "+" [ref=e124]
+- spinbutton "연도" [disabled, ref=e151]: 0
+- spinbutton "월" [disabled, ref=e152]: 0
+- spinbutton "일" [disabled, ref=e153]: 0
+- combobox [expanded=false, ref=e125]: 기한 없음
+  - option "추정 권장일" [ref=e139]
+  - option "표시 소비기한" [ref=e140]
+  - option "기한 없음" [selected, ref=e141]
+- button "🧊 선택 3개 한 번에 냉장고 입고" [ref=e126]
+- navigation "하단 메뉴" [ref=e1]
+  - button "🏠 홈" [ref=e4]
+  - button "🧊 냉장고" [ref=e5]
+  - button "➕ 입고" [ref=e6]
+  - button "🍳 레시피" [ref=e7]
+  - button "🛒 장보기" [ref=e8]

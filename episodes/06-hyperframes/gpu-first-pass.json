@@ -1,0 +1,58 @@
+{
+  "a": {
+    "codec_name": "h264",
+    "pix_fmt": "yuv420p",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "450",
+    "duration": "15.000000",
+    "loop_equal": true,
+    "pause_duplicates": 18,
+    "cut_visible": true
+  },
+  "a-early": {
+    "codec_name": "h264",
+    "pix_fmt": "yuv420p",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "450",
+    "duration": "15.000000",
+    "loop_equal": true,
+    "pause_duplicates": 18,
+    "cut_visible": true
+  },
+  "a_0_239_changed": 0,
+  "a_240_425_changed": 138,
+  "a_426_449_changed": 0,
+  "a_shift_30": 66,
+  "b": {
+    "codec_name": "h264",
+    "pix_fmt": "yuv420p",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "450",
+    "duration": "15.000000",
+    "loop_equal": true,
+    "pause_duplicates": 18,
+    "cut_visible": true
+  },
+  "b-early": {
+    "codec_name": "h264",
+    "pix_fmt": "yuv420p",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "450",
+    "duration": "15.000000",
+    "loop_equal": true,
+    "pause_duplicates": 18,
+    "cut_visible": true
+  },
+  "b_0_239_changed": 77,
+  "b_240_425_changed": 140,
+  "b_426_449_changed": 4,
+  "b_shift_30": 66
+}

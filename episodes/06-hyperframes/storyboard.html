@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>퇴근 · 한글 모션 포스터 기획 | Skill-Lab EP.06</title>
+<link rel="stylesheet" href="../series.css">
+<style>
+*{box-sizing:border-box}
+body{background:#f6f5f1;color:#16172a;margin:0;font:16px/1.65 "Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.04em;word-break:keep-all}
+main,.series-footer{width:min(93%,1240px);margin:auto}
+main{padding:42px 0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{letter-spacing:-.065em;line-height:1.2}
+h1{font-size:clamp(34px,4vw,56px);margin:10px 0 14px}
+h2{font-size:29px;margin:36px 0 20px}
+p{color:#48495a}
+a,button{font:inherit;color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #364eff;outline-offset:4px}
+.eyebrow,time,small{color:#362ecd;font:700 15px/1.6 Consolas,"Malgun Gothic",monospace;letter-spacing:.02em}
+#film{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:26px 0 16px}
+#film button{border:0;background:transparent;cursor:pointer;padding:0;text-align:left;letter-spacing:inherit;font-weight:700;min-width:0}
+svg{display:block;width:100%;height:auto}
+#film span{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;border-bottom:3px solid #deddd8;gap:4px;flex-wrap:wrap}
+#film button[aria-pressed=true] span,#film button:hover span{border-color:#362ecd;color:#362ecd}
+#film button[aria-pressed=true] svg{outline:3px solid #362ecd;outline-offset:3px}
+.detail{display:grid;grid-template-columns:1fr 1.5fr 1.25fr;align-items:start;gap:30px;background:white;padding:28px;margin-bottom:32px}
+.detail h3{font-size:26px;margin:9px 0}
+.detail b{display:block;font-size:17px;margin-bottom:6px}
+.detail p{font-size:15px}
+.controls{display:flex;gap:6px;margin-top:16px}
+.controls button{background:#eeedfa;color:#272789;border:0;padding:5px 14px;cursor:pointer}
+.controls button:disabled{opacity:.4;cursor:default}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+article{background:white;padding:24px;border-top:3px solid #191938}
+article h3{margin-bottom:10px}
+article+article{border-color:#392ee0}
+blockquote{margin:0 0 22px;border-left:4px solid #382ad6;padding-left:18px;font-size:18px}
+li{margin:8px 0}
+@media(max-width:880px){#film{grid-template-columns:repeat(3,1fr);gap:18px 12px}.detail{grid-template-columns:1fr 1fr;gap:16px}.detail>div:first-child{grid-column:1/-1}.detail h3{display:inline;margin-left:14px}}
+@media(max-width:600px){#film{grid-template-columns:repeat(2,1fr)}#film button:last-child{grid-column:1/-1;width:calc(50% - 6px);justify-self:center}#film span{font-size:14px}time{font-size:13px}.pair,.detail{grid-template-columns:1fr}.detail{padding:18px}.detail h3{font-size:21px}.series-footer div{flex-wrap:wrap}}
+</style></head><body>
+<header class="series-bar"><div class="series-inner"><a class="series-home" href="../../index.html" aria-label="Skill-Lab 전체 회차">Skill-Lab</a><nav class="series-menu" aria-label="회차 선택"><a href="../01-frontend-design-vs-ui-ux-pro-max/compare.html">1화 카페 페이지</a><a href="../02-frontend-slides/compare.html">2화 웹 발표자료</a><a href="../03-grill-me/compare.html">3화 냉장고 앱</a><a href="../04-humanizer/compare.html">4화 AI 글 윤문</a><a href="../05-agent-browser/compare.html">5화 Foood QA</a><a href="../06-hyperframes/compare.html" aria-current="page">6화 퇴근</a></nav><nav class="series-local" aria-label="이 페이지에서 이동"><a href="#film">장면</a><a href="#brief">비교 설계</a><a href="PLAN.md">기획서</a></nav></div></header>
+<main>
+<div class="eyebrow">EP.06　/　HyperFrames　 ·　기획 시안</div>
+<h1>‘퇴근’ 두 글자로 보낸 하루</h1>
+<p>출근길엔 옆에서, 오후엔 위에서 눌립니다. 6시가 되면 글자가 제 크기를 되찾습니다. 다섯 장면을 눌러 15초 세로 포스터의 동작을 확인해 보세요.</p>
+<div id="film" role="group" aria-label="장면 선택"></div>
+<div class="detail" aria-live="polite">
+<div><small id="frames"></small><h3 id="name"></h3><div class="controls"><button id="back">← 이전</button><button id="next">다음 →</button></div></div>
+<div><b>글자의 움직임</b><p id="motion"></p></div>
+<div><b>확인할 순간</b><p id="check"></p></div>
+</div>
+<h2 id="brief">같은 15초를 두 번 만든다면</h2>
+<blockquote>한글 ‘퇴근’ 두 글자만으로 직장인의 하루를 보여 주는 15초 무음 모션 포스터를 만들어 줘. 출근길의 밀도와 퇴근할 때의 해방감을 글자의 폭과 여백으로 표현해 줘.</blockquote>
+<div class="pair">
+<article><h3>A　스킬 없이 직접 제작</h3><p>HTML에서 시간을 직접 제어하고 프레임을 캡처해 FFmpeg로 묶습니다. 장면 경계와 반복 재생은 제작자가 직접 맞춥니다.</p></article>
+<article><h3>B　HyperFrames</h3><p>다섯 장면을 분리하고 시간표에 맞춰 프레임을 렌더합니다. 다시 찾아간 프레임에서 글자가 같은 자리에 있는지 검사합니다.</p></article>
+</div>
+<h2>퇴근을 1초 앞당기면?</h2>
+<p>두 편이 완성되면 같은 수정 요청을 보냅니다. 퇴근 순간만 12초에서 11초로 앞당깁니다. 점심까지의 움직임은 그대로인지, 15초가 끝나고 다시 출근할 때 이음새는 없는지 비교합니다.</p>
+<ul><li>재생바를 함께 움직여 359번과 360번 프레임에서 두 글자가 풀리는 순간을 비교합니다.</li>
+<li>두 영상을 360px 폭으로 줄여 획이 서로 뭉치거나 화면 밖으로 잘린 구간을 기록합니다.</li>
+<li>수정 전후 결과와 걸린 시간, 다시 손본 파일 수를 함께 공개합니다.</li></ul>
+<p><a href="compare.html">완성된 포스터 두 편과 1초 수정 결과 보기 →</a></p>
+</main>
+<footer class="series-footer"><div><a href="PLAN.md">실험 기획서</a><a href="brief.md">공통 제작 요청서</a></div><div><a href="../05-agent-browser/compare.html">← 5화 Foood QA</a><a href="../../index.html">전체 회차</a></div></footer>
+<script src="board.js"></script></body></html>

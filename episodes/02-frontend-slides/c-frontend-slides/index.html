@@ -1,0 +1,456 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바이브 코딩 첫걸음 — 물 한 잔 카운터</title>
+<style>
+/* === 발표 무대와 오프라인 글꼴 === */
+:root {
+  --ink:#201d23; --paper:#fff5dd; --coral:#ff663f; --sky:#93dcf9; --yellow:#ffda48;
+  --hangul:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  --mono:"Cascadia Mono","Consolas",monospace;
+}
+* {box-sizing:border-box}
+html,body {height:100%;width:100%;margin:0;overflow:hidden}
+body {background:#101014;color:var(--ink);font:36px/1.48 var(--hangul);letter-spacing:-.055em;word-break:keep-all}
+h1,h2,h3,p,figure {margin:0}
+h1,h2,h3,strong,b,button {font-weight:900}
+h1,h2 {letter-spacing:-.078em;line-height:1.2;-webkit-text-stroke:.033em}
+h1 {font-size:150px}
+h2 {font-size:100px}
+button {cursor:pointer;font-family:inherit;color:inherit;letter-spacing:inherit;border:0;background:none}
+button:focus-visible,[contenteditable]:focus {outline:6px solid #325cf2;outline-offset:5px}
+button:disabled {cursor:default;opacity:.32}
+.viewport {position:fixed;inset:0;overflow:hidden;touch-action:pan-y pinch-zoom}
+.stage {width:1920px;height:1080px;position:absolute;top:50%;left:50%;transform-origin:0 0}
+.slide {position:absolute;inset:0;overflow:hidden;background:var(--paper);visibility:hidden;opacity:0;pointer-events:none}
+.slide.active {visibility:visible;opacity:1;pointer-events:auto}
+.coral {background:var(--coral)}
+.blue {background:var(--sky)}
+.dark {color:var(--paper);background:var(--ink)}
+.defs {position:absolute;width:0;height:0;overflow:hidden}
+.art {position:absolute;pointer-events:none}
+svg {display:block;overflow:visible}
+.mono {font:900 32px/1.15 var(--mono);letter-spacing:.01em}
+.bold {font-weight:900;-webkit-text-stroke:.022em}
+/* === 모든 장의 상하단을 맞추는 인쇄선과 조작부 === */
+header {position:absolute;top:56px;left:99px;right:99px;border-bottom:3px solid;padding-bottom:24px;display:flex;align-items:center;gap:21px;font-size:30px;font-weight:900;letter-spacing:-.04em}
+header svg {width:54px;height:54px}
+header .mono {margin-left:auto}
+nav {position:absolute;bottom:50px;left:100px;right:100px;display:flex;align-items:center;gap:16px}
+.stage.night nav {color:var(--paper)}
+#position {font:900 32px var(--mono);letter-spacing:.01em}
+.track {flex:1;height:4px;background:currentColor;margin:0 25px 0 16px}
+#progress {display:block;width:12.5%;height:13px;transform:translateY(-5px);background:currentColor;transition:width .28s}
+.arrow {width:78px;height:68px;border-radius:38px;border:3px solid;display:grid;place-items:center}
+.arrow svg {width:42px;height:42px}
+.arrow:enabled:hover {background:var(--yellow);color:var(--ink)}
+/* === 종이 위 캐릭터와 제목 === */
+.intro {position:absolute;top:232px;left:103px}
+.intro .stamp {transform:rotate(-5deg);margin:0 0 46px 8px}
+.stamp {display:inline-block;padding:11px 35px;font-size:33px;line-height:1.4;font-weight:900;border:4px solid var(--ink);border-radius:60%;background:var(--yellow);box-shadow:5px 6px var(--ink)}
+.intro h1 span {color:var(--paper);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;text-shadow:8px 10px var(--ink)}
+.intro p {margin-top:52px;font-size:43px}
+.hero {width:835px;height:805px;right:60px;top:152px}
+.head {position:absolute;left:103px;top:198px}
+.head p {font-size:40px;margin-top:28px}
+/* === 바이브 코딩의 세 동작 === */
+.flow {position:absolute;top:459px;left:104px;width:1712px;display:flex;align-items:center;justify-content:space-between}
+.flow article {width:473px;text-align:center}
+.flow h3 {font-size:48px;margin:23px 0 7px}
+.flow p {font-size:35px}
+.flow .icon {width:285px;height:212px;margin:auto}
+.flow .arr {width:108px;height:108px;transform:translateY(-60px)}
+/* === 만들 범위 === */
+.scope {position:absolute;top:220px;left:103px}
+.scope p {margin-top:36px;font-size:40px}
+.scope h2 {font-size:110px}
+.tally {display:flex;gap:18px;align-items:center;margin-top:62px}
+.tally b {font-size:42px;background:var(--paper);padding:15px 32px 19px;border:4px solid;box-shadow:6px 7px;border-radius:18px}
+.tally svg {width:76px;height:76px}
+.glass {width:710px;height:710px;right:104px;top:194px}
+/* === 노트의 줄마다 하나씩 작성한 요청 === */
+.paper {position:absolute;top:395px;left:115px;width:1685px;transform:rotate(-1deg);background:#fffef7;color:var(--ink);box-shadow:13px 14px var(--ink);border:5px solid; padding:40px 64px 40px 62px}
+.paper:before {content:"";position:absolute;top:0;bottom:0;left:304px;border-left:4px solid var(--coral)}
+.paper p {height:130px;display:grid;grid-template-columns:287px auto;align-items:center;font-size:44px;font-weight:700}
+.paper p+p {border-top:3px solid #a4cadc}
+.paper b {font-size:35px;letter-spacing:-.045em}
+.tape {position:absolute;width:253px;height:67px;right:129px;top:-34px;background:#ffda48da;transform:rotate(7deg);border:2px dashed #c58322}
+/* === 실행 절차와 실제로 작동하는 카운터 === */
+.run {position:absolute;top:227px;left:103px}
+.run h2 {font-size:95px}
+.run ol {padding:0;margin:58px 0 0;list-style:none;counter-reset:step}
+.run li {margin:24px 0;display:flex;align-items:center;gap:23px;font-size:38px;counter-increment:step}
+.run li:before {content:counter(step);font:900 30px var(--mono);display:grid;place-items:center;border-radius:50%;width:54px;height:54px;background:var(--yellow);color:var(--ink)}
+.app {position:absolute;top:210px;right:145px;width:680px;height:664px;border-radius:34px;background:var(--paper);color:var(--ink);box-shadow:16px 17px var(--sky);text-align:center;overflow:hidden}
+.bar {display:flex;align-items:center;justify-content:center;background:var(--coral);border-bottom:4px solid;height:77px}
+.bar .mono {font-size:27px}
+.bar:before {content:"";position:absolute;left:28px;width:18px;height:18px;border-radius:50%;background:var(--ink);box-shadow:30px 0,60px 0}
+.app h3 {font-size:39px;margin-top:50px}
+.readout {height:268px;display:flex;align-items:center;justify-content:center;gap:24px}
+.readout svg {width:175px;height:210px}
+output {font-size:87px;font-weight:900;letter-spacing:-.05em}
+#count {font:900 122px/1 var(--mono);letter-spacing:-.04em}
+.app button {font-size:36px;border:4px solid var(--ink);border-radius:21px;padding:15px 36px 19px;margin:25px 10px 0;background:var(--yellow);box-shadow:5px 6px}
+.app #clear {background:transparent}
+.app button:active {transform:translate(5px,6px);box-shadow:none}
+/* === 오류 재현 대화 === */
+.chat {position:absolute;top:405px;left:110px;right:110px}
+.bubble {width:fit-content;border:5px solid;border-radius:49px 49px 49px 0;background:var(--paper);padding:31px 58px 37px;font-size:47px;box-shadow:9px 10px}
+.bubble.reply {background:var(--sky);margin:63px 0 0 auto;border-radius:49px 49px 0 49px}
+.bubble small {display:block;font-size:28px;margin-bottom:15px;font-weight:900}
+.bubble strong {background:linear-gradient(transparent 59%,var(--yellow) 59%)}
+.bug {width:206px;height:188px;top:362px;right:224px;transform:rotate(12deg)}
+/* === 테스트 결과 대조표 === */
+.checks {position:absolute;left:108px;top:411px;width:1704px;border-collapse:collapse;text-align:left}
+.checks th {font-size:33px;padding:16px 30px;background:var(--ink);color:var(--paper)}
+.checks td {font-size:43px;border-bottom:3px solid;padding:23px 30px;font-weight:700}
+.checks td:last-child {width:460px;font-size:49px}
+.checks td:first-child {width:350px}
+.checks b {padding:0 20px 4px;background:var(--yellow)}
+/* === 마지막 실습 제안 === */
+.outro {position:absolute;left:105px;top:247px}
+.outro h2 {font-size:115px}
+.outro p {font-size:41px;margin:50px 0 60px}
+.outro .stamp {transform:rotate(-3deg);font-size:37px}
+.finish {width:730px;height:730px;right:92px;top:187px}
+/* === 편집은 별도의 도구 모음으로 제어 === */
+.tools {position:absolute;left:0;top:0;padding:7px 10px;display:flex;gap:8px;opacity:0;transition:opacity .16s}
+.tools:hover,.tools:focus-within,.editing .tools {opacity:1}
+.tools button {font-size:24px;border:2px solid;border-radius:10px;background:var(--paper);padding:5px 15px}
+.tools [hidden] {display:none}
+[data-edit][contenteditable] {cursor:text;outline:2px dashed #4374b4;outline-offset:4px}
+[data-edit][contenteditable]:focus {outline:4px solid #325cf2}
+/* === 한 장 안에서 시선을 순서대로 유도 === */
+.active .reveal {animation:rise .46s cubic-bezier(.22,.71,.25,1) both;animation-delay:var(--delay,0s)}
+.active .pop {animation:pop .63s cubic-bezier(.18,.79,.24,1.21) .12s both}
+@keyframes rise {from {opacity:0;transform:translateY(28px)}to {opacity:1;transform:translateY(0)}}
+@keyframes pop {from {opacity:0;transform:rotate(-7deg) scale(.78)}to {opacity:1;transform:rotate(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after {animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- === 반복 사용하는 벡터 원화와 실크스크린 망점 === -->
+<svg class="defs" aria-hidden="true">
+<defs>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.5" fill="#201d23"/></pattern>
+  <symbol id="spark" viewBox="0 0 100 100">
+    <path d="M50 2Q55 44 98 50Q55 56 50 98Q45 56 2 50Q45 44 50 2Z" fill="currentColor" stroke="#201d23" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="logo" viewBox="0 0 60 60">
+    <g fill="none" stroke="currentColor" stroke-width="10">
+      <path d="M30 1V59M1 30H59M9 9L51 51M9 51L51 9"/>
+    </g>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 100 100">
+    <path d="M9 50H90M55 16L90 50 55 84" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="cup" viewBox="0 0 400 470">
+    <g stroke="#201d23" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M34 74L78 392C90 456 317 456 329 390L367 74Z" fill="#fff5dd"/>
+      <path d="M45 153L79 391C93 455 313 455 329 390L357 155Q292 121 205 154T45 153Z" fill="#93dcf9"/>
+      <ellipse cx="200" cy="74" rx="167" ry="48" fill="#fff5dd"/>
+      <path d="M76 173L98 317M104 352L107 373" stroke="white" stroke-width="16"/>
+      <path d="M161 288Q203 339 246 285" fill="none" stroke-width="12"/>
+    </g>
+    <g fill="#201d23"><ellipse cx="153" cy="236" rx="13" ry="25"/><ellipse cx="255" cy="236" rx="13" ry="25"/></g>
+    <g fill="#ff663f"><ellipse cx="125" cy="275" rx="22" ry="13"/><ellipse cx="282" cy="275" rx="22" ry="13"/></g>
+  </symbol>
+  <symbol id="burst" viewBox="0 0 720 720">
+    <path d="M365 16L423 139 530 56 526 188 665 168 595 286 707 343 591 407 673 520 534 513 549 651 428 578 371 706 304 588 187 661 202 521 56 544 131 413 11 367 126 301 45 195 183 198 167 66 296 139Z" fill="currentColor" stroke="#201d23" stroke-width="9" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="pointer" viewBox="0 0 190 216">
+    <path d="M18 13L170 134 111 141 144 196 110 212 78 150 30 193Z" fill="#201d23" stroke="#201d23" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M8 6L160 125 101 132 134 187 100 203 68 141 20 184Z" fill="#fff5dd" stroke="#201d23" stroke-width="10" stroke-linejoin="round"/>
+  </symbol>
+</defs>
+</svg>
+<div class="viewport">
+<main class="stage" aria-label="바이브 코딩 첫걸음">
+<!-- === 01. 표지 === -->
+<section class="slide coral active" aria-labelledby="s1">
+<header><svg aria-hidden="true"><use href="#logo"/></svg>첫 번째 웹 앱<span class="mono">01 / 08</span></header>
+<div class="intro">
+  <div class="stamp" data-edit>입문 실습</div>
+  <h1 class="reveal" id="s1"><b data-edit>바이브 코딩</b><br><span data-edit>첫걸음</span></h1>
+  <p class="bold reveal" style="--delay:.17s" data-edit>AI와 함께 만드는 물 한 잔 카운터</p>
+</div>
+<svg class="art hero pop" viewBox="0 0 800 800" aria-hidden="true">
+  <circle cx="428" cy="429" r="336" fill="url(#dots)"/>
+  <use href="#burst" x="50" y="49" width="720" height="720" color="#201d23"/>
+  <use href="#burst" x="30" y="27" width="720" height="720" color="#ffda48"/>
+  <use href="#cup" x="186" y="142" width="408" height="488" transform="rotate(11 390 386)"/>
+  <use href="#pointer" x="511" y="510" width="178" height="206" transform="rotate(-12 600 610)"/>
+  <use href="#spark" x="61" y="87" width="109" height="109" color="#fff5dd"/>
+  <use href="#spark" x="612" y="49" width="135" height="135" color="#fff5dd"/>
+  <use href="#spark" x="24" y="555" width="78" height="78" color="#fff5dd"/>
+</svg>
+</section>
+
+<!-- === 02. 역할 분담 === -->
+<section class="slide" aria-labelledby="s2">
+<header><svg aria-hidden="true"><use href="#logo"/></svg>바이브 코딩이란?<span class="mono">02 / 08</span></header>
+<div class="head reveal">
+  <h2 id="s2" data-edit>원하는 동작을 말로 설명해요</h2>
+  <p data-edit>AI가 코드를 쓰면 직접 실행해 보고, 바꿀 점을 다시 말해요.</p>
+</div>
+<div class="flow">
+  <article class="reveal" style="--delay:.1s">
+    <svg class="icon" viewBox="0 0 280 210" aria-hidden="true">
+      <g transform="rotate(-6 140 105)" stroke="#201d23" stroke-width="8" stroke-linejoin="round">
+        <path d="M46 23H238Q265 23 265 54V137Q265 162 239 162H124L62 201 67 162H46Q18 162 18 137V54Q18 23 46 23Z" fill="#ff663f"/>
+        <path d="M61 76H219M61 111H163" stroke-linecap="round" stroke-width="12"/>
+      </g>
+    </svg>
+    <h3 data-edit>내가 요청해요</h3><p data-edit>“물을 마실 때마다 세 줘.”</p>
+  </article>
+  <svg class="arr" aria-hidden="true"><use href="#arrow"/></svg>
+  <article class="reveal" style="--delay:.22s">
+    <svg class="icon" viewBox="0 0 280 210" aria-hidden="true">
+      <rect x="22" y="17" width="248" height="182" rx="24" fill="#201d23"/>
+      <rect x="10" y="7" width="248" height="182" rx="24" fill="#93dcf9" stroke="#201d23" stroke-width="8"/>
+      <path d="M81 66L45 98 81 130M187 66L223 98 187 130M151 47L117 150" fill="none" stroke="#201d23" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h3 data-edit>AI가 코드로 옮겨요</h3><p data-edit>버튼과 숫자를 연결해요.</p>
+  </article>
+  <svg class="arr" aria-hidden="true"><use href="#arrow"/></svg>
+  <article class="reveal" style="--delay:.34s">
+    <svg class="icon" viewBox="0 0 280 210" aria-hidden="true">
+      <circle cx="125" cy="105" r="93" fill="#ffda48" stroke="#201d23" stroke-width="8"/>
+      <path d="M77 104L109 137 174 70" stroke="#201d23" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <use href="#pointer" x="164" y="105" width="98" height="112"/>
+    </svg>
+    <h3 data-edit>내가 확인해요</h3><p data-edit>한 번 누르면 1이 늘까요?</p>
+  </article>
+</div>
+</section>
+<!-- === 03. 작은 목표와 작업 범위 === -->
+<section class="slide blue" aria-labelledby="s3">
+<header><svg aria-hidden="true"><use href="#logo"/></svg>첫 목표 정하기<span class="mono">03 / 08</span></header>
+<div class="scope">
+  <h2 class="reveal" id="s3"><span data-edit>오늘 마신 물,</span><br><span data-edit>몇 잔일까요?</span></h2>
+  <p class="reveal" style="--delay:.12s" data-edit>처음에는 잔 수를 세고 초기화하는 데 집중해요.<br>날짜별 기록은 다음에 추가해도 돼요.</p>
+  <div class="tally reveal" style="--delay:.24s">
+    <b data-edit>0잔</b><svg aria-hidden="true"><use href="#arrow"/></svg><b data-edit>1잔</b><svg aria-hidden="true"><use href="#arrow"/></svg><b data-edit>2잔</b>
+  </div>
+</div>
+<svg class="art glass pop" viewBox="0 0 710 710" aria-hidden="true">
+  <circle cx="378" cy="367" r="315" fill="url(#dots)"/>
+  <circle cx="350" cy="341" r="312" fill="#ff663f" stroke="#201d23" stroke-width="8"/>
+  <use href="#cup" x="130" y="89" width="432" height="510" transform="rotate(-11 346 344)"/>
+  <use href="#spark" x="15" y="68" width="130" height="130" color="#ffda48"/>
+  <use href="#spark" x="481" y="489" width="179" height="179" color="#ffda48"/>
+</svg>
+</section>
+<!-- === 04. 그대로 읽거나 옮겨 쓸 수 있는 프롬프트 === -->
+<section class="slide" aria-labelledby="s4">
+<header><svg aria-hidden="true"><use href="#logo"/></svg>AI에게 보낼 요청문<span class="mono">04 / 08</span></header>
+<div class="head reveal"><h2 id="s4" data-edit>버튼을 누른 뒤의 모습까지 써요</h2></div>
+<div class="paper">
+  <i class="tape" aria-hidden="true"></i>
+  <p class="reveal" style="--delay:.12s"><b data-edit>목표</b><span data-edit>물 마신 잔 수를 세는 웹 앱을 만들어 줘.</span></p>
+  <p class="reveal" style="--delay:.24s"><b data-edit>동작</b><span data-edit>0잔에서 시작해 ‘한 잔 추가’는 1잔씩, ‘초기화’는 0잔으로.</span></p>
+  <p class="reveal" style="--delay:.36s"><b data-edit>파일 형식</b><span data-edit>인터넷 없이 열 수 있게 HTML 파일 하나로 줘.</span></p>
+</div>
+</section>
+<!-- === 05. 발표자가 시연할 수 있는 앱 === -->
+<section class="slide dark" aria-labelledby="s5">
+<header><svg aria-hidden="true"><use href="#logo"/></svg>첫 실행<span class="mono">05 / 08</span></header>
+<div class="run">
+  <h2 class="reveal" id="s5"><span data-edit>직접 눌러 보면</span><br><span data-edit>결과가 보여요</span></h2>
+  <ol class="reveal" style="--delay:.15s">
+    <li data-edit>AI가 준 파일을 index.html로 저장해요.</li>
+    <li data-edit>파일을 더블클릭해 브라우저에서 열어요.</li>
+    <li data-edit>‘한 잔 추가’를 두 번 눌러 보세요.</li>
+  </ol>
+</div>
+<div class="app pop">
+  <div class="bar"><span class="mono">index.html</span></div>
+  <h3 data-edit>오늘 마신 물</h3>
+  <div class="readout">
+    <svg aria-hidden="true"><use href="#cup"/></svg>
+    <output aria-live="polite"><span id="count">0</span>잔</output>
+  </div>
+  <button id="add" data-edit>한 잔 추가</button>
+  <button id="clear" data-edit>초기화</button>
+</div>
+</section>
+<!-- === 06. 잘못된 결과를 재현하는 수정 요청 === -->
+<section class="slide coral" aria-labelledby="s6">
+<header><svg aria-hidden="true"><use href="#logo"/></svg>수정 요청 예시<span class="mono">06 / 08</span></header>
+<div class="head reveal"><h2 id="s6" data-edit>한 번 눌렀는데 2잔이 된다면?</h2></div>
+<div class="chat">
+  <div class="bubble reveal" style="--delay:.1s">
+    <small data-edit>단서가 부족한 요청</small>
+    <span data-edit>“숫자가 이상해. 고쳐 줘.”</span>
+  </div>
+  <div class="bubble reply reveal" style="--delay:.24s">
+    <small data-edit>시작 상태와 실제 결과, 기대한 결과를 담은 요청</small>
+    <span data-edit>“0잔에서 ‘한 잔 추가’를 한 번 누르니 2잔이 돼.</span><br>
+    <strong data-edit>한 번에 1잔씩만</strong><span data-edit> 늘도록 고쳐 줘. 초기화는 그대로 둬.”</span>
+  </div>
+</div>
+<svg class="art bug" viewBox="0 0 200 188" aria-hidden="true">
+  <use href="#burst" width="188" height="188" color="#ffda48"/>
+  <path d="M94 60V101" stroke="#201d23" stroke-width="19" stroke-linecap="round"/>
+  <circle cx="94" cy="127" r="10" fill="#201d23"/>
+</svg>
+</section>
+<!-- === 07. 같은 순서로 다시 실행하는 테스트 === -->
+<section class="slide" aria-labelledby="s7">
+<header><svg aria-hidden="true"><use href="#logo"/></svg>수정 후 다시 확인하기<span class="mono">07 / 08</span></header>
+<div class="head reveal">
+  <h2 id="s7" data-edit>고친 뒤엔 세 번 확인해요</h2>
+  <p data-edit>수정한 파일을 저장하고 다시 연 뒤, 아래 순서대로 숫자를 비교해요.</p>
+</div>
+<table class="checks">
+  <thead><tr><th data-edit>순서</th><th data-edit>내가 할 일</th><th data-edit>기대하는 표시</th></tr></thead>
+  <tbody>
+    <tr class="reveal" style="--delay:.1s"><td data-edit>처음</td><td data-edit>아무것도 누르지 않고 보기</td><td><b data-edit>0잔</b></td></tr>
+    <tr class="reveal" style="--delay:.2s"><td data-edit>더하기</td><td data-edit>‘한 잔 추가’를 두 번 누르기</td><td><b data-edit>1잔 → 2잔</b></td></tr>
+    <tr class="reveal" style="--delay:.3s"><td data-edit>되돌리기</td><td data-edit>‘초기화’를 한 번 누르기</td><td><b data-edit>0잔</b></td></tr>
+  </tbody>
+</table>
+</section>
+<!-- === 08. 응용 문제 === -->
+<section class="slide blue" aria-labelledby="s8">
+<header><svg aria-hidden="true"><use href="#logo"/></svg>직접 해 보기<span class="mono">08 / 08</span></header>
+<div class="outro">
+  <h2 id="s8" class="reveal"><span data-edit>이번엔 한 잔을</span><br><span data-edit>빼 볼까요?</span></h2>
+  <p class="reveal" style="--delay:.14s" data-edit>“잘못 센 한 잔을 취소하는 버튼을 추가해 줘.<br>0잔일 때 누르면 그대로 0잔을 보여 줘.”</p>
+  <div class="stamp" data-edit>2잔과 0잔에서 각각 눌러 보세요.</div>
+</div>
+<svg class="art finish pop" viewBox="0 0 730 730" aria-hidden="true">
+  <circle cx="385" cy="379" r="318" fill="url(#dots)"/>
+  <use href="#burst" width="720" height="720" color="#ff663f"/>
+  <g transform="rotate(-10 360 360)">
+    <rect x="176" y="205" width="383" height="324" rx="65" fill="#201d23"/>
+    <rect x="156" y="182" width="383" height="324" rx="65" fill="#fff5dd" stroke="#201d23" stroke-width="10"/>
+    <path d="M213 354H324M371 311L431 263V429M379 430H481" stroke="#201d23" fill="none" stroke-width="37" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <use href="#pointer" x="453" y="435" width="208" height="245"/>
+  <use href="#spark" x="32" y="90" width="115" height="115" color="#ffda48"/>
+  <use href="#spark" x="534" y="46" width="151" height="151" color="#ffda48"/>
+</svg>
+</section>
+<!-- === 공통 탐색과 편집 도구 === -->
+<nav aria-label="슬라이드 이동">
+  <span id="position" aria-live="polite">01</span>
+  <div class="track" aria-hidden="true"><span id="progress"></span></div>
+  <button class="arrow" id="prev" aria-label="이전 장"><svg aria-hidden="true" style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+  <button class="arrow" id="next" aria-label="다음 장"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+</nav>
+</main>
+<div class="tools">
+  <button id="edit" aria-pressed="false">편집 (E)</button>
+  <button id="save" hidden>사본 저장 (Ctrl+S)</button>
+</div>
+</div>
+
+<script>
+/* === 기기 크기에 따라 무대 전체에 같은 배율을 적용한다. === */
+const one = selector => document.querySelector(selector);
+const stage = one(".stage");
+const slides = [...document.querySelectorAll(".slide")];
+let index = 0, editing = false;
+function resizeStage() {
+  const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = "scale(" + scale + ") translate(-50%,-50%)";
+}
+addEventListener("resize", resizeStage);
+resizeStage();
+
+/* === 숫자 해시로 특정 장을 열 수 있다. file URL에서도 작동한다. === */
+function show(i) {
+  index = Math.min(slides.length-1, Math.max(0, i));
+  slides.forEach((slide,n) => {
+    slide.classList.toggle("active",n === index);
+    slide.inert = n !== index;
+    slide.setAttribute("aria-hidden", String(n !== index));
+  });
+  stage.classList.toggle("night", slides[index].classList.contains("dark"));
+  one("#position").textContent = String(index+1).padStart(2,"0");
+  one("#progress").style.width = 100*(index+1)/slides.length+"%";
+  one("#prev").disabled = index === 0;
+  one("#next").disabled = index === slides.length-1;
+}
+function readHash() {show((parseInt(location.hash.slice(1),10)||1)-1)}
+addEventListener("hashchange", readHash);
+readHash();
+function go(i) {
+  show(i);
+  location.replace("#"+(index+1));
+}
+one("#prev").onclick = () => go(index-1);
+one("#next").onclick = () => go(index+1);
+
+/* === 시연 값은 발표 중에만 유지한다. === */
+const count = one("#count");
+one("#add").onclick = () => {if (!editing) count.textContent = Number(count.textContent)+1};
+one("#clear").onclick = () => {if (!editing) count.textContent = "0"};
+
+/* === 서식 없는 문구 편집과 현재 문서의 독립 사본 저장 === */
+function toggleEditor(value) {
+  editing = value;
+  document.body.classList.toggle("editing",value);
+  one("#edit").setAttribute("aria-pressed",String(value));
+  one("#edit").textContent = value ? "편집 마침 (Esc)" : "편집 (E)";
+  one("#save").hidden = !value;
+  document.querySelectorAll("[data-edit]").forEach(node => {
+    if(value) node.setAttribute("contenteditable","plaintext-only");
+    else node.removeAttribute("contenteditable");
+  });
+}
+function saveCopy() {
+  const copy = document.documentElement.cloneNode(true);
+  copy.querySelectorAll("[contenteditable]").forEach(node => node.removeAttribute("contenteditable"));
+  copy.querySelector("body").classList.remove("editing");
+  copy.querySelector("#count").textContent = "0";
+  copy.querySelector("#edit").textContent = "편집 (E)";
+  copy.querySelector("#edit").setAttribute("aria-pressed","false");
+  copy.querySelector("#save").hidden = true;
+  const blob = new Blob(["<!doctype html>\n",copy.outerHTML],{type:"text/html;charset=utf-8"});
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "vibe-coding.html";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+}
+one("#edit").onclick = () => toggleEditor(!editing);
+one("#save").onclick = saveCopy;
+
+/* === 탐색 키는 한글 조합 중이거나 편집 중일 때 가로채지 않는다. === */
+addEventListener("keydown", e => {
+  if (e.isComposing || e.altKey) return;
+  if(e.ctrlKey || e.metaKey) {
+    if (e.code === "KeyS") {e.preventDefault(); saveCopy()}
+    return;
+  }
+  if(editing) {
+    if(e.key === "Escape") {e.preventDefault(); toggleEditor(false)}
+    return;
+  }
+  if(e.code === "KeyE") {e.preventDefault(); toggleEditor(true); return}
+  if(e.key === " " && e.target.closest("button:focus-visible")) return;
+  const destinations = {ArrowRight:index+1,ArrowDown:index+1,PageDown:index+1,
+    ArrowLeft:index-1,ArrowUp:index-1,PageUp:index-1," ":index+(e.shiftKey?-1:1),Home:0,End:slides.length-1};
+  if(Object.hasOwn(destinations,e.key)) {
+    e.preventDefault();
+    go(destinations[e.key]);
+  }
+});
+let swipeStart;
+addEventListener("touchstart", e => {
+  swipeStart = e.touches.length === 1 && !editing && !e.target.closest("button") ? e.touches[0] : null;
+},{passive:true});
+addEventListener("touchend", e => {
+  if(!swipeStart) return;
+  const dx = e.changedTouches[0].clientX-swipeStart.clientX;
+  const dy = e.changedTouches[0].clientY-swipeStart.clientY;
+  swipeStart = null;
+  if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.5) go(index+(dx<0?1:-1));
+},{passive:true});
+</script>
+</body>
+</html>

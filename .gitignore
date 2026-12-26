@@ -1,0 +1,29 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies & build/deploy metadata
+node_modules/
+.vercel/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Tool caches & temporary directories
+.hyperframes/
+tmp/
+temp/
+.cache/
+*.log
+*.tmp
+*.bak
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini

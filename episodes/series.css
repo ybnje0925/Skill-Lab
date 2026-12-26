@@ -1,0 +1,48 @@
+.series-bar {
+  background:#fff;
+  border-bottom:1px solid #dde2ec;
+  color:#172035;
+  font:700 14px/1.45 "Pretendard","Malgun Gothic",sans-serif;
+  letter-spacing:-.03em;
+}
+.series-inner,.series-footer {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:12px 20px;
+  width:min(94%,1460px);
+  margin:auto;
+}
+.series-inner {min-height:66px;padding:10px 0}
+.series-bar a,.series-footer a {text-decoration:none;color:inherit}
+.series-home {display:inline-flex;align-items:center;gap:10px;font:800 22px Arial;letter-spacing:-.045em}
+.series-home:before {
+  content:"";
+  width:26px;height:26px;
+  background:#294fe6;
+  clip-path:polygon(0 0,100% 0,100% 25%,25% 25%,25% 38%,100% 38%,100% 100%,0 100%,0 75%,75% 75%,75% 63%,0 63%);
+}
+.series-menu,.series-local,.series-footer div {display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+.series-menu {gap:4px}
+.series-menu a {padding:10px 14px;border-radius:8px;color:#47546c}
+.series-menu a[aria-current] {background:#eaf0ff;color:#2145c8}
+.series-bar a:hover,.series-footer a:hover {color:#294fe6;text-decoration:underline;text-underline-offset:4px}
+.series-bar a:focus-visible,.series-footer a:focus-visible {outline:3px solid #457bff;outline-offset:2px}
+.series-footer {padding:22px 0 42px;border-top:1px solid #dce1ea;font:600 14px/1.6 "Malgun Gothic",sans-serif}
+.series-footer div:last-child a {background:#fff;border:1px solid #cdd4df;padding:9px 12px;border-radius:9px}
+@media(max-width:1200px) {
+  .series-inner {gap:8px}
+  .series-menu {order:3;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .series-menu a {padding:10px 0;text-align:center;background:#f5f6f9;font-size:13px}
+  .series-local {font-size:12px;gap:10px}
+  .series-home {font-size:19px;gap:7px}
+  .series-home:before {height:22px;width:22px}
+  .series-footer div {gap:9px}
+}
+@media(max-width:365px) {
+  .series-menu a {font-size:12px}
+  .series-local {font-size:11px;gap:7px}
+  .series-home {font-size:17px}
+}
+@media(max-width:520px){.series-menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
