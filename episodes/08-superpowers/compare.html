@@ -1,286 +1,156 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>superpowers 설계·계획·TDD 비교 · Skill-Lab EP.08</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../series.css">
-  <link rel="stylesheet" href="compare.css">
-  <script src="metrics-data.js" defer></script>
-  <script src="compare.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>superpowers가 뭔가요? 네온 뱀 게임으로 본 3분 실험 · Skill-Lab EP.08</title>
+<link rel="icon" href="board.svg">
+<link rel="stylesheet" href="../series.css">
+<link rel="stylesheet" href="compare.css">
+<script defer src="metrics-data.js"></script>
+<script defer src="compare.js"></script>
 </head>
 <body>
-  <header class="series-bar">
-    <div class="series-inner">
-      <a class="series-home" href="../../index.html" aria-label="Skill-Lab 전체 회차">Skill-Lab</a>
-      <nav class="series-menu" aria-label="회차 선택">
-        <a href="../01-frontend-design-vs-ui-ux-pro-max/compare.html">1화 카페 페이지</a>
-        <a href="../02-frontend-slides/compare.html">2화 웹 발표자료</a>
-        <a href="../03-grill-me/compare.html">3화 냉장고 앱</a>
-        <a href="../04-humanizer/compare.html">4화 AI 글 윤문</a>
-        <a href="../05-agent-browser/compare.html">5화 Foood QA</a>
-        <a href="../06-hyperframes/compare.html">6화 퇴근</a>
-        <a href="../07-qwen3-tts/compare.html">7화 내 목소리</a>
-        <a href="compare.html" aria-current="page">8화 superpowers</a>
-      </nav>
-      <nav class="series-local" aria-label="이 페이지에서 이동">
-        <a href="#scorecard">스코어카드</a>
-        <a href="#cases">32개 채점표</a>
-        <a href="#architecture">코드 구조</a>
-        <a href="#verdict">결론</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section id="top">
-      <small class="eyebrow">EP.08　/　superpowers (brainstorming → writing-plans → TDD → verification)</small>
-      <h1>135개 자체 테스트를 통과한 TDD가<br>숨은 영수증 32개에선 졌다</h1>
-      <p class="lead">
-        같은 요청으로 스킬 없는 대조군 A와 <code>superpowers</code> 워크플로우를 밟은 B를 격리 실행한 뒤,
-        두 쪽 다 보지 못한 한국 마트 영수증·주문내역 32개 케이스로 채점했습니다.
-        히든 통과율은 A가 28/32(87.5%)로 B의 25/32(78.1%)를 앞섰고, 프로덕션 코드 간결함과 모듈 분리에서는 B가 뚜렷하게 깔끔했습니다.
-      </p>
-
-      <div class="meta-chips" aria-label="실험 조건">
-        <span class="chip">동일 모델 · Gemini 4 Neon (High)</span>
-        <span class="chip">완전 격리 워커 A / B</span>
-        <span class="chip">Phase 1 코드 사후 무변경</span>
-        <span class="chip">공용 히든 pytest 32케이스 (64실행)</span>
-      </div>
-
-      <div class="prompt-box">
-        <span class="prompt-label">공통 프롬프트 원문 (A · B 동일)</span>
-        <blockquote>“한국 마트 영수증·주문내역 문자열에서 품목·규격×수량·1+1·비식품을 파싱하는 Python 모듈 만들어줘”</blockquote>
-      </div>
-    </section>
-
-    <section id="scorecard" aria-label="핵심 실측 스코어카드">
-      <div class="section-head">
-        <small class="eyebrow">01　/　실측 스코어카드</small>
-        <h2>정확도, 시간, 코드 구조의 엇갈린 성적표</h2>
-        <p>두 구현 모두 자체 테스트는 100% 통과했습니다. 하지만 숨은 영수증 32건을 넣자 설계 단계에서 예상하지 못한 포맷이 그대로 드러났습니다.</p>
-      </div>
-
-      <div class="kpi-grid">
-        <article class="kpi-card">
-          <div class="kpi-title">히든 pytest 통과율 (32건)</div>
-          <div class="kpi-pair">
-            <div class="kpi-side win">
-              <span class="tag">A · 스킬 없음</span>
-              <span class="val">87.5%</span>
-              <span class="sub">28 통과 · 4 실패</span>
-            </div>
-            <div class="kpi-side">
-              <span class="tag">B · superpowers</span>
-              <span class="val">78.1%</span>
-              <span class="sub">25 통과 · 7 실패</span>
-            </div>
-          </div>
-          <p class="kpi-note">A 단독 통과 4건(H11·H26·H27·H30), B 단독 통과 1건(H29), 공동 실패 3건(H14·H25·H28).</p>
-        </article>
-
-        <article class="kpi-card">
-          <div class="kpi-title">구현 소요 시간</div>
-          <div class="kpi-pair">
-            <div class="kpi-side win">
-              <span class="tag">A · 스킬 없음</span>
-              <span class="val">6분 32초</span>
-              <span class="sub">392초</span>
-            </div>
-            <div class="kpi-side">
-              <span class="tag">B · superpowers</span>
-              <span class="val">9분 30초</span>
-              <span class="sub">570초 (+178초)</span>
-            </div>
-          </div>
-          <p class="kpi-note">B는 설계서·계획서 작성과 6회 Red-Green-Refactor 사이클에 약 1.45배 시간을 썼습니다.</p>
-        </article>
-
-        <article class="kpi-card">
-          <div class="kpi-title">프로덕션 코드량 · 최대 파일</div>
-          <div class="kpi-pair">
-            <div class="kpi-side">
-              <span class="tag">A · 스킬 없음</span>
-              <span class="val">2,015줄</span>
-              <span class="sub">6파일 · 최대 822줄</span>
-            </div>
-            <div class="kpi-side win">
-              <span class="tag">B · superpowers</span>
-              <span class="val">1,366줄</span>
-              <span class="sub">7파일 · 최대 328줄</span>
-            </div>
-          </div>
-          <p class="kpi-note">B의 프로덕션 코드는 A보다 649줄(32.2%) 짧고, 가장 큰 파일도 328줄에 멈춥니다.</p>
-        </article>
-
-        <article class="kpi-card">
-          <div class="kpi-title">자체 테스트 · 설계 문서</div>
-          <div class="kpi-pair">
-            <div class="kpi-side">
-              <span class="tag">A · 스킬 없음</span>
-              <span class="val">15개</span>
-              <span class="sub">테스트 343줄 · 문서 0</span>
-            </div>
-            <div class="kpi-side win">
-              <span class="tag">B · superpowers</span>
-              <span class="val">135개</span>
-              <span class="sub">테스트 676줄 · 문서 496줄</span>
-            </div>
-          </div>
-          <p class="kpi-note">총 파일은 A 7개(2,358줄), B 15개(2,541줄, <code>pyproject.toml</code> 포함)입니다.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="cases" aria-label="히든 32케이스 비교표">
-      <div class="section-head">
-        <small class="eyebrow">02　/　공용 히든 채점표</small>
-        <h2>32개 영수증 엣지케이스 A vs B 전수 비교</h2>
-        <p>
-          A(<code>receipt_parser</code>)와 B(<code>mart_receipt_parser</code>)의 반환 필드 이름 차이만 얇은 어댑터로 통일해
-          동일한 32개 케이스를 실행했습니다. 아래 필터에서 결과가 갈린 5건과 둘 다 실패한 3건을 바로 추려 볼 수 있습니다.
-        </p>
-      </div>
-
-      <div class="filter-bar">
-        <div class="filter-tabs" role="group" aria-label="테스트 케이스 필터">
-          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">전체 32</button>
-          <button type="button" class="filter-btn" data-filter="diff" aria-pressed="false">결과 갈림 5</button>
-          <button type="button" class="filter-btn" data-filter="both_fail" aria-pressed="false">공동 실패 3</button>
-          <button type="button" class="filter-btn" data-filter="행사·할인" aria-pressed="false">행사·할인</button>
-          <button type="button" class="filter-btn" data-filter="규격·수량" aria-pressed="false">규격·수량</button>
-          <button type="button" class="filter-btn" data-filter="비식품 분류" aria-pressed="false">비식품 분류</button>
-          <button type="button" class="filter-btn" data-filter="식품 경계" aria-pressed="false">식품 경계</button>
-          <button type="button" class="filter-btn" data-filter="포맷·변형" aria-pressed="false">포맷·변형</button>
-          <button type="button" class="filter-btn" data-filter="메타·강건성" aria-pressed="false">메타·강건성</button>
-        </div>
-        <input type="search" id="case-search" class="search-input" placeholder="케이스 ID·품목·실패 원인 검색" aria-label="테스트 케이스 검색">
-      </div>
-
-      <p class="case-count" id="case-count">표시 중: 32 / 32건</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>분류</th>
-              <th>테스트 시나리오</th>
-              <th>A (없음)</th>
-              <th>B (superpowers)</th>
-              <th>실패 원인 진단</th>
-            </tr>
-          </thead>
-          <tbody id="cases-tbody">
-            <tr><td colspan="6">채점 데이터를 불러오는 중입니다.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="architecture" aria-label="코드 구조와 설계 비교">
-      <div class="section-head">
-        <small class="eyebrow">03　/　코드 구조와 트레이드오프</small>
-        <h2>왜 B가 코드가 더 짧은데 히든 점수는 낮았을까</h2>
-        <p>
-          A는 설계 문서 없이 바로 구현에 들어가 POS 2줄 분리, 온라인 2줄 분리, <code>1L+200ml</code> 증량,
-          CLI와 합계 요약까지 폭넓게 챙겼습니다. 대신 <code>parser.py</code> 한 파일이 822줄까지 커졌고
-          단독 바코드 폴백 버그(H29)가 남았습니다.
-          반대로 B는 <code>design.md</code>와 <code>plan.md</code>에서 책임을 7개 작은 모듈로 깔끔히 쪼개고
-          135개 테스트로 설계 안의 규칙을 빈틈없이 잠갔습니다.
-          문제는 <strong>초기 설계서에 넣지 않은 2줄 분리 영수증·증량 표기·카드결제 푸터</strong>가
-          계획 단계에서 빠진 채 그대로 굳어졌다는 점입니다.
-        </p>
-      </div>
-
-      <div class="arch-grid">
-        <article class="panel">
-          <h3>A · 스킬 없음 (<code>receipt_parser</code>)</h3>
-          <p class="panel-sub">7파일 · 2,358줄 (프로덕션 2,015줄 / 테스트 343줄 / 문서 0줄)</p>
-          <div class="bar-list" id="bars-a"></div>
-          <ol class="timeline-list">
-            <li>설계·계획 문서 없이 정규식·분류기·파서 바로 구현</li>
-            <li><code>unittest</code> 15건 실행 → 1차에서 6건 실패(한글 경계·증량 우선순위) 발견 및 수정</li>
-            <li>2건 보강 후 15/15 통과, 392초 만에 종료</li>
-          </ol>
-        </article>
-
-        <article class="panel">
-          <h3>B · superpowers (<code>mart_receipt_parser</code>)</h3>
-          <p class="panel-sub">15파일 · 2,541줄 (프로덕션 1,366줄 / 테스트 676줄 / 문서 496줄 + 설정 3줄)</p>
-          <div class="bar-list" id="bars-b"></div>
-          <ol class="timeline-list">
-            <li><code>brainstorming</code> → <code>docs/design.md</code>(215줄)에 목표·반목표·3개 접근법 비교</li>
-            <li><code>writing-plans</code> → <code>docs/plan.md</code>(281줄)에 6개 수직 슬라이스 계획</li>
-            <li><code>tdd</code> 6회 Red-Green-Refactor 실행(개발 중 실제 버그 6건 포착) → 135/135 통과, 570초 종료</li>
-          </ol>
-        </article>
-      </div>
-    </section>
-
-    <section id="verdict" aria-label="솔직한 결론과 활용 기준">
-      <div class="section-head">
-        <small class="eyebrow">04　/　솔직한 결론</small>
-        <h2>언제 superpowers가 과하고, 언제 필수인가</h2>
-        <p>이번 실험은 “스킬을 켜면 무조건 정확도가 오른다”는 기대를 정면으로 깼습니다. 두 방식이 강점을 발휘하는 자리가 다릅니다.</p>
-      </div>
-
-      <div class="verdict-grid">
-        <article class="verdict-card">
-          <h3>superpowers가 과한 경우</h3>
-          <ul>
-            <li>입력 포맷이 지저분하고 아직 다 파악하지 못한 1회성 파서·스크립트</li>
-            <li>실제 샘플 데이터를 먼저 훑어보기 전에 문서로 범위를 닫아 버리는 상황</li>
-            <li>6분 안에 프로토타입을 뽑고 실제 데이터로 빠르게 실패를 봐야 할 때</li>
-          </ul>
-        </article>
-
-        <article class="verdict-card">
-          <h3>superpowers가 빛나는 경우</h3>
-          <ul>
-            <li>여러 사람이 이어받아 고쳐야 하는 장기 모듈 (파일당 최대 328줄, 불변 모델, 설계 근거 보존)</li>
-            <li>회귀가 치명적인 정산·권한·결제 로직 (135개 단위 테스트가 수정 때마다 방어선 역할)</li>
-            <li>사전에 실제 영수증 샘플과 요구사항을 충분히 모은 뒤 구현에 들어갈 때</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="honest-box">
-        <h3>이번 실험이 보여 준 한 가지 사실</h3>
-        <p>
-          TDD와 설계 문서는 <strong>설계 안에 들어온 요구사항을 지키는 데</strong> 강합니다.
-          실제로 B는 개발 도중 <code>과세물품가액</code> 오분류, <code>(120g*5입) x 2</code>, 단독 금액줄 콤마 분리 같은
-          버그 6건을 테스트로 잡아냈고, 822줄짜리 거대 파일 대신 300줄 안팎의 깔끔한 모듈을 남겼습니다.
-          반면 두 쪽 모두 반품 음수(<code>-1</code>, <code>-2,980</code>)와 <code>쇼핑봉투(대)</code>는 놓쳤습니다.
-          결국 <code>superpowers</code>는 실제 샘플을 모으는 단계를 대체하지 못하며,
-          샘플을 먼저 확보한 뒤 붙일 때 제값을 합니다.
-        </p>
-      </div>
-
-      <div class="resource-links">
-        <a href="audit.md">상세 검증 기록 (audit.md)</a>
-        <a href="metrics.json">실측 metrics.json</a>
-        <a href="tests/test_hidden_receipts.py">공용 히든 pytest 코드</a>
-        <a href="a-no-skill/notes.md">Worker A 실측 노트</a>
-        <a href="b-superpowers/notes.md">Worker B 실측 노트</a>
-        <a href="b-superpowers/docs/design.md">B 설계서 (design.md)</a>
-        <a href="publish/blog.md">블로그 원고</a>
-        <a href="publish/x-thread.md">X 스레드</a>
-        <a href="publish/threads.md">Threads 원고</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="series-footer">
+<header class="series-bar"><div class="series-inner">
+  <a class="series-home" href="../../index.html">Skill-Lab</a>
+  <nav class="series-local" aria-label="실험 바로가기"><a href="#guide">3분 가이드</a><a href="#play">플레이</a><a href="#results">채점표</a><a href="#cost">비용</a><a href="#take">결론</a></nav>
+</div></header>
+<main>
+<section id="guide">
+  <div class="hero">
     <div>
-      <a class="series-home" href="../../index.html">Skill-Lab</a>
-      <span>EP.08 · superpowers 설계·계획·TDD 실험</span>
+      <small>EP.08　/　V2　·　NEON SNAKE</small>
+      <h1>superpowers가 뭔가요?<br><em>3분 완전 이해</em></h1>
+      <p><a href="https://github.com/obra/superpowers">obra/superpowers ↗</a>는 AI가 코딩 전에 요구사항을 묻고, 작업 순서를 짜고, 테스트로 결과를 확인하게 하는 스킬 모음입니다.</p>
+      <div class="jump"><a href="#play">▶ 두 게임 해보기</a><a href="#results">30개 결과 보기 ↓</a></div>
     </div>
-    <div>
-      <a href="../07-qwen3-tts/compare.html">← 7화 내 목소리</a>
-      <a href="../../index.html">전체 회차 · 향후 과제</a>
-    </div>
-  </footer>
-</body>
-</html>
+    <img src="board.svg" width="600" height="354" alt="노란 황금 사과를 향해 방향을 튼 네온 뱀">
+  </div>
+  <h2>집을 리모델링한다면?</h2>
+  <p>같은 AI에게 1라운드에는 뱀 게임을, 2라운드에는 벽을 통과하는 포털과 새 사과 등 네 가지 기능을 주문했습니다.</p>
+  <div class="pair paths">
+    <article><h3><b>A</b> 스킬 없이 바로 시공</h3>
+      <p>도면 없이 망치부터 드는 방식입니다. 첫 판은 곧바로 만들고, 두 번째엔 사과가 언제 나오는지 한 번 물었습니다.</p>
+      <ol aria-label="A 작업 순서"><li>주문</li><li>구현</li><li>직접 검사</li></ol>
+    </article>
+    <article><h3><b>B</b> superpowers로 단계별 검수</h3>
+      <p>실측하고 집주인에게 물어 도면을 확정합니다. 공정표를 짜고 공사 단계마다 검사한 뒤 마감합니다.</p>
+      <ol aria-label="B 작업 순서"><li>설계 승인</li><li>계획</li><li>테스트·구현</li><li>검증</li></ol>
+    </article>
+  </div>
+  <h3 class="sub">B의 작업 기록 <span>단계를 열면 원문을 볼 수 있어요.</span></h3>
+  <div class="steps">
+    <details><summary><i>01</i><strong>먼저 묻기</strong><span>brainstorming</span></summary>
+      <p>1R 질문에서 충돌 기준까지 확인했습니다.</p>
+      <blockquote>사과당 +10과 길이 +1, 400칸 채우면 승리, 벽·몸통 충돌 시 종료, 재시작 시 점수와 입력 초기화, 최고점은 localStorage에 보존하고 실패 시 메모리에 유지하는 안입니다. 실험에 필요한 경계 조건 수정 사항을 포함해 이 설계안을 승인하시겠습니까?</blockquote>
+      <p>2R 질문 중 포털 설정을 다룬 대목입니다.</p>
+      <blockquote>개별 실시간 타이머보다 남은 시간을 정확히 동결하는 공통 게임 시계를 추천합니다. 포털 기본 OFF, 실행 중에도 토글 가능, 좌표를 감싼 뒤 일반 몸통·꼬리 규칙 적용, 재시작 시 포털과 최고점만 보존하는 안입니다.</blockquote>
+      <a href="b-superpowers/notes.md">질문과 승인 기록</a> · <a href="b-superpowers/docs/design.md">설계 원문</a>
+      <blockquote>사과는 하나씩 일반 → 황금 → 독 → 감속 → 일반 순으로 나온다. 새 몸이 차지한 칸은 제외한다.</blockquote>
+    </details>
+    <details><summary><i>02</i><strong>작업 순서 정하기</strong><span>writing-plans</span></summary>
+      <p>시간이 딱 끝나는 순간도 계획에 넣었습니다.</p>
+      <blockquote>149+1ms 및 감속 299+1ms에 전진, 감속 해제 시 나머지 거리 보존, 황금 4,999+1ms 만료 후 이동 검사를 작성한다.</blockquote>
+      <a href="b-superpowers/docs/plan.md">계획 원문 · R2.3 게임 시계</a>
+    </details>
+    <details><summary><i>03</i><strong>실패부터 확인하기</strong><span>TDD · Red → Green → Refactor</span></summary>
+      <p>두 번째 라운드에 감속 검사를 추가하자 남은 시간이 없다는 오류가 났습니다. 코드를 고치고 정리한 뒤에도 다시 돌렸습니다.</p>
+      <pre>06 RED | 감속 갱신 | 신규 엔진 | 1 | 6 | 5 | 1 | 113.4824 | slowMs undefined
+06 GREEN | 감속 갱신 | 로직 | 0 | 16 | 16 | 0 | 147.7331 | 통과
+06 REFACTOR | 감속 갱신 | 로직 | 0 | 16 | 16 | 0 | 145.6412 | 통과</pre>
+      <a href="b-superpowers/notes.md">실제 테스트 로그 · 1R 11회 + 2R 13회</a>
+    </details>
+    <details><summary><i>04</i><strong>끝내기 전에 재검사</strong><span>verification-before-completion</span></summary>
+      <p>B가 보관한 자체 검사 23개의 최종 출력입니다. 아래 공용 채점 30건은 별도로 실행했습니다.</p>
+      <pre>ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18982.0771</pre>
+      <a href="b-superpowers/notes.md">최종 검증 원문</a>
+    </details>
+  </div>
+  <details class="words"><summary>처음 보는 용어 5개</summary>
+    <dl><dt>TDD</dt><dd>원하는 동작을 검사하는 테스트부터 작성하는 개발 방식입니다.</dd>
+    <dt>Red → Green → Refactor</dt><dd>실패를 확인하고, 통과하게 만든 다음, 동작을 유지하며 코드를 정리합니다.</dd>
+    <dt>회귀 버그 (Regression)</dt><dd>새 기능을 넣다가 이전에 되던 기능이 깨진 경우입니다.</dd>
+    <dt>입력 큐 (Input Queue)</dt><dd>빠르게 누른 방향을 차례대로 기억하는 대기줄입니다.</dd>
+    <dt>경계 조건 (Edge Case)</dt><dd>빈칸이 딱 하나 남았을 때처럼 동작이 갈리는 상황입니다.</dd></dl>
+  </details>
+</section>
+
+<section id="play">
+  <small>01　/　PLAY</small><h2>직접 해보기 — A vs B 라이브 네온 뱀 게임</h2>
+  <p>원하는 게임의 시작 버튼을 누르고 방향키나 WASD로 움직여 보세요. <strong>Active</strong>가 붙은 쪽이 키를 받습니다. 다른 쪽으로 옮기기 전에는 P로 멈춰 두세요.</p>
+  <div class="pair games">
+    <article><h3><b>A</b> 스킬 없음 <span class="active">Active</span></h3>
+      <iframe title="A 스킬 없는 네온 뱀 게임" src="a-no-skill/index.html"></iframe>
+      <a href="a-no-skill/index.html" target="_blank" rel="noopener">새 탭에서 크게 플레이 ↗</a>
+    </article>
+    <article><h3><b>B</b> superpowers <span class="active">Active</span></h3>
+      <iframe title="B superpowers 네온 뱀 게임" src="b-superpowers/index.html"></iframe>
+      <div class="pad" aria-label="B 터치 방향키"><button aria-label="왼쪽">←</button><button aria-label="위">↑</button><button aria-label="아래">↓</button><button aria-label="오른쪽">→</button></div>
+      <a href="b-superpowers/index.html" target="_blank" rel="noopener">새 탭에서 크게 플레이 ↗</a>
+    </article>
+  </div>
+  <p class="hint">A는 화면을 쓸어도 움직입니다. B 원본은 키보드로 조작합니다. 모바일 웹에서는 B 아래에 터치 방향키가 더 보입니다.</p>
+  <h3 class="sub">30초 버그·규칙 체험 미션</h3>
+  <div class="missions">
+    <article><small>01　↑ ←</small><h3>한 번에 두 번 꺾기</h3><p>오른쪽으로 갈 때 위와 왼쪽을 연달아 누르세요. 둘 다 두 번에 걸쳐 돌아요. 다섯 번 연타하면 몇 번까지 기억할까요?</p></article>
+    <article><small>02　PORTAL ON</small><h3>벽 너머 사과 찾기</h3><p>포털을 켜고 벽을 넘어 보세요. 일반 사과를 먹으면 A는 황금·독·감속을 함께 놓고 B는 이 순서로 하나씩 내놓습니다.</p></article>
+    <article><small>03　SPACE / P</small><h3>남은 초를 기억하세요</h3><p>황금 사과나 감속 시간이 보일 때 멈추고 5초 뒤 재개하세요. 멈추기 직전의 숫자부터 다시 줄어듭니다.</p></article>
+  </div>
+</section>
+
+<section id="results">
+  <small>02　/　SCOREBOARD</small><h2>1R → 2R 실측 비교</h2>
+  <p>1R 보존본에서 12건, 2R 완성본에서 같은 12건과 새 규칙 18건을 검사했습니다. 최종 점수는 완성본 30건만 셉니다.</p>
+  <div id="kpis"></div>
+  <p class="hint">A 635.9초 · 질문 1회 · 저장한 자체 테스트 0개　/　B 1,109.0초 · 질문 2회 · 자체 테스트 23개</p>
+  <div class="note">
+    <h3>두 번 꺾이는데 A가 왜 실패했나요?</h3>
+    <p><strong>N15</strong>　둘 다 ↑←를 순서대로 처리했습니다. 다섯 방향을 연타했을 때 A는 4개를 기억해 규칙서의 최대 2~3개를 넘겼습니다. B는 2개였습니다.</p>
+    <p><strong>N18</strong>　두 게임 모두 점수와 특수 효과를 지웠지만 켜 둔 포털은 그대로였습니다. ‘최고 점수만 유지’를 적용해 둘 다 실패로 셌습니다. B는 포털 유지까지 사전 승인을 받았습니다. 이를 양쪽에 별도 설정으로 허용하면 A 29건, B 30건입니다.</p>
+  </div>
+  <div class="filters" role="group" aria-label="검사 결과 필터">
+    <button aria-pressed="true">전체 30</button><button>1R 핵심 12</button><button>2R 신규 18</button><button>차이 발생</button><button>실패 케이스</button>
+  </div>
+  <p class="hint" id="count" aria-live="polite"></p>
+  <table id="scores"><thead><tr><th>검사 항목 · 눌러서 실측값 보기</th><th>A 1R</th><th>B 1R</th><th>A 2R</th><th>B 2R</th></tr></thead><tbody></tbody></table>
+  <div class="refs"><a href="tests/metrics.json">실측 데이터</a><a href="audit.md">채점·검증 기록</a><a href="rulebook.md">규칙서와 공통 요청 원문</a></div>
+</section>
+
+<section id="cost">
+  <small>03　/　PROCESS</small><h2>설계와 질문, 코드 구조에 든 시간</h2>
+  <p>같은 모델과 추론 설정(codex / gpt-6.3-astra / high)으로 격리해 실행했습니다. 네 번 모두 실행이 승인됐습니다(runtime: admitted).</p>
+  <table class="cost qa"><thead><tr><th>질문과 결정 요약</th><th>A · 총 1회</th><th>B · 총 2회</th></tr></thead>
+    <tbody><tr><th>1R</th><td><strong>질문 없음</strong><p>중앙에서 오른쪽으로 출발하고 0.15초마다 한 칸 이동하도록 정했습니다.</p></td>
+    <td><strong>꼬리 끝에 들어가도 될까?</strong><p>전체 설계와 함께 승인받았습니다. 이번 이동에 사라지는 꼬리라면 들어갈 수 있습니다.</p></td></tr>
+    <tr><th>2R</th><td><strong>여러 사과를 함께 둬도 될까?</strong><p>출현 방식과 성장 시점을 확인했습니다. 일반 사과를 남기고 특수 사과는 종류당 한 개까지, 황금의 두 칸은 두 번에 걸쳐 늘립니다.</p><a href="a-no-skill/notes.md">A 기록 · 질문 요약</a></td>
+    <td><strong>한 시계로 효과를 같이 멈출까?</strong><p>이동과 사과의 시간을 같이 관리하고 사과는 하나씩 순환합니다. 재시작 때 포털을 남기는 안도 승인받았습니다.</p><a href="b-superpowers/notes.md">B 기록 · 질문 원문과 답변</a></td></tr></tbody>
+  </table>
+  <details class="words"><summary>라운드별 실행 기록 번호</summary>
+    <p>A　1R ctx_836ea36db692 · 2R ctx_a02e85f67754</p>
+    <p>B　1R ctx_917ef6fc6657 · 2R ctx_faf676722efd</p>
+  </details>
+  <table class="cost"><thead><tr><th>항목</th><th>A · 스킬 없음</th><th>B · superpowers</th></tr></thead>
+    <tbody id="costs"></tbody></table>
+  <p class="hint">배포 파일은 HTML·CSS·JS·SVG만 셌습니다. A도 임시 검사와 브라우저 확인을 했습니다. B의 실패→통과 기록은 11회와 13회로, 마지막에는 기존 검사에 조건을 더해 총 24회와 테스트 수 23개가 다릅니다.</p>
+  <p>B는 질문 대기와 문서 작성, 검증을 포함해 473.05초 더 걸렸습니다. 다음에 속도 규칙을 바꾼다면 B에선 화면을 띄우지 않고도 엔진 테스트를 다시 실행할 수 있습니다. 이번 두 판으로 다음 수정에 얼마나 걸릴지는 알 수 없습니다.</p>
+</section>
+<section id="take">
+  <small>04　/　CHECKLIST</small><h2>언제 superpowers를 쓸까요?</h2>
+  <p>회귀는 양쪽 모두 0건이었습니다. 한 건 차이는 방향 예약 상한에서 났습니다. B가 남긴 설계 기록 덕분에 포털 유지가 승인된 결정이었다는 점도 확인할 수 있었습니다.</p>
+  <div class="checklist">
+    <label><input type="checkbox">같은 기능에 규칙을 계속 추가할 예정이다.</label>
+    <label><input type="checkbox">다음 사람이 설계 이유와 승인 내용을 알아야 한다.</label>
+    <label><input type="checkbox">수정할 때마다 다시 실행할 검사가 필요하다.</label>
+    <p id="advice" aria-live="polite">한 번 시연할 작은 게임이라면 이번에는 A가 약 7분 53초 빨랐습니다.</p>
+  </div>
+</section>
+</main>
+<footer class="series-footer"><div><a href="../../index.html">← Skill-Lab 홈</a><a href="rulebook.md">규칙서</a><a href="audit.md">검증 기록</a></div><div><a href="#guide">맨 위로 ↑</a></div></footer>
+</body></html>

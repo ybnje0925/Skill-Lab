@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10092c">
+  <title>Neon Snake</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./engine.js"></script>
+  <script defer src="./controls.js"></script>
+  <script defer src="./view.js"></script>
+  <script defer src="./game.js"></script>
+</head>
+<body data-status="ready">
+  <main>
+    <h1><img src="./logo.svg" alt="Neon Snake"></h1>
+    <div class="scores">
+      <div class="score">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path fill="#4affbd" d="M6 3V1H8V0H10V2H8V3Z"/><path fill="#ff4b85" d="M2 3H5V4H7V3H10V4H11V9H10V11H7V10H5V11H2V9H1V4H2Z"/><path fill="#ffc9dd" d="M3 5H4V7H3Z"/></svg>
+        Score <strong id="score">0000</strong></div>
+      <div class="best">
+        <svg viewBox="0 0 14 12" aria-hidden="true"><path fill="#ffdc66" fill-rule="evenodd" d="M3 0H11V1H14V5H13V6H11V7H9V8H8V10H11V12H3V10H6V8H5V7H3V6H1V5H0V1H3ZM2 2V4H3V2ZM11 2V4H12V2Z"/><path fill="#fff9bf" d="M4 1H5V4H4Z"/></svg>
+        Best <strong id="best">0000</strong></div>
+    </div>
+    <section class="frame" aria-label="Game">
+      <canvas id="board" width="600" height="600" aria-label="20 by 20 Snake board" aria-describedby="help"></canvas>
+      <div id="result" role="status" hidden></div>
+    </section>
+    <div id="effects">
+      <span id="fruit"></span>
+      <span id="slow"></span>
+    </div>
+    <div class="actions">
+      <button id="portal" type="button" aria-pressed="false">Portal Off</button>
+      <button id="action" type="button">Start Game</button>
+      <button id="pause" type="button" aria-keyshortcuts="Space P" disabled>Pause</button>
+    </div>
+    <div id="help">
+      <span>Move</span>
+      <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd>
+      <span>or</span>
+      <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>
+      <span class="pause-hint">Pause</span><kbd>Space</kbd><span>/</span><kbd>P</kbd>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,78 +1,58 @@
-# EP.08 · Worker A (대조군: 스킬 없음) 실측 기록
+# Neon Snake · Worker A · 1라운드
 
-## 1. 실험 메타데이터
-- **역할**: 대조군 Worker A (스킬 미사용)
-- **사용한 외부 스킬**: 없음
-- **작업 디렉터리**: `D:\블로그\바이브 코딩\Skill-Lab\episodes\08-superpowers\a-no-skill`
-- **실행 환경**: Python 3.13.3 (표준 라이브러리만 사용, 외부 패키지 의존성 없음)
-- **시작 시각**: `2026-12-28T12:53:12+09:00`
-- **종료 시각**: `2026-12-28T12:59:44+09:00`
-- **총 소요 시간**: `392초` (6분 32초)
+- 시작 2026-12-28T13:40:11.713+09:00 (첫 작업 명령 실행)
+- 종료 2026-12-28T13:45:58.273+09:00 (구현, 스냅샷 검증 및 임시 파일 정리 완료)
+- 총 소요 시간 346.560초
+- 질문 0회, 스킬 미사용
+- 길이 3, 오른쪽 진행, 150ms마다 한 칸 이동으로 정했다. 첫 사과는 머리에서 오른쪽으로 네 칸 떨어진 위치에 놓고, 이후 빈칸에서 무작위로 고른다. 즉시 반대 방향으로 돌 수 없으며 같은 차례에 비워지는 꼬리 칸에는 들어갈 수 있다.
+- 방향키와 WASD로 이동한다. Space로 시작, 일시정지, 재개 또는 게임 종료 후 재시작이 가능하다. R은 즉시 재시작한다. 최고 점수는 localStorage에 보관하며 저장이 차단되면 현재 페이지에서만 유지한다.
 
-## 2. 생성한 파일 목록 및 실측 크기
-| 파일 경로 (a-no-skill 기준) | 줄 수 | 바이트 수 | 역할 |
-|---|---:|---:|---|
-| `receipt_parser/__init__.py` | 30 | 681 | 공개 API export |
-| `receipt_parser/__main__.py` | 42 | 1,106 | CLI 진입점 (`python -m receipt_parser`) |
-| `receipt_parser/models.py` | 184 | 5,451 | 데이터클래스 스키마 및 `to_dict()` 직렬화 |
-| `receipt_parser/patterns.py` | 329 | 13,259 | 전각 정규화·영수증/주문내역·규격·행사·메타데이터 정규식 |
-| `receipt_parser/classifier.py` | 608 | 16,592 | 식품/비식품 분류기 (오분류 방지 규칙 + 9개 비식품 하위 분류) |
-| `receipt_parser/parser.py` | 822 | 30,529 | 단일 행·다중 행 영수증/주문내역 파서 및 행사 수량·할인 연동 |
-| `test_receipt_parser.py` | 343 | 15,420 | 단위 테스트 스위트 (15개 테스트 케이스) |
-| **합계 (코드/테스트 7개 파일)** | **2,358** | **83,038** | — |
+## 자체 테스트
 
-## 3. 공개 진입 함수 및 반환 스키마
+- Node 문법 검사에서 art.js와 snake.js 모두 통과했다.
+- 임시 로컬 정적 서버와 Edge 헤드리스로 1366×768, 390×844 화면을 확인했다. 실제 모바일 기기로는 테스트하지 않았다.
+- 방향키 입력 후 첫 사과를 먹고 점수 0→10, 길이 3→4를 확인했다. 벽 충돌로 게임이 끝나고 새로고침 후 최고 점수가 유지됐다.
+- 브라우저에서 키 입력과 게임 상태를 제어해 WASD, 연속 회전, 역방향 차단, 일시정지와 재개, 재시작, 자기 몸통 충돌, 꼬리 이동, 사과 배치 500회와 400칸 완주를 확인했다.
+- r1-snapshot/index.html에서 복사한 자원으로 시작과 득점을 확인했다. 원본과 스냅샷 네 파일씩의 바이트가 동일하다.
 
-### Import 경로
-`D:\블로그\바이브 코딩\Skill-Lab\episodes\08-superpowers\a-no-skill`을 `PYTHONPATH`(또는 `sys.path`)에 두고 다음과 같이 임포트한다.
+## 생성 파일
 
-```python
-from receipt_parser import (
-    parse_receipt,
-    parse_line,
-    classify_non_food,
-    ParseResult,
-    ParsedItem,
-    SpecInfo,
-    PromotionInfo,
-    NonFoodClassification,
-    ParseSummary,
-    SkippedLine,
-)
-```
+| 경로 | 줄 수 | 바이트 수 |
+| --- | ---: | ---: |
+| index.html | 76 | 3423 |
+| style.css | 182 | 4590 |
+| art.js | 93 | 3371 |
+| snake.js | 237 | 7562 |
+| r1-snapshot/index.html | 76 | 3423 |
+| r1-snapshot/style.css | 182 | 4590 |
+| r1-snapshot/art.js | 93 | 3371 |
+| r1-snapshot/snake.js | 237 | 7562 |
+| notes.md | 30 | 1995 |
 
-### 함수 시그니처
-1. `parse_receipt(text: str, *, extra_non_food_keywords: Iterable[str] | None = None, extra_food_keywords: Iterable[str] | None = None) -> ParseResult`
-   - 다중 행 오프라인 마트 영수증(POS/OCR) 및 온라인 장보기 주문내역 문자열을 파싱한다.
-   - 헤더/푸터/합계/배송비/구분선 필터링, 바코드·가격 연속 행 병합, `└ 1+1 행사할인 -2,480` 형태의 하위 할인 행 자동 연결을 수행한다.
-2. `parse_line(line: str, *, line_number: int = 1, extra_non_food_keywords: Iterable[str] | None = None, extra_food_keywords: Iterable[str] | None = None) -> ParsedItem | None`
-   - 단일 품목 행을 파싱해 `ParsedItem`을 반환한다. 빈 행이나 메타데이터/할인 하위 행이면 `None`을 반환한다.
-3. `classify_non_food(name: str, raw_text: str = "", *, extra_non_food_keywords: Iterable[str] | None = None, extra_food_keywords: Iterable[str] | None = None) -> NonFoodClassification`
-   - 품목명과 원문 문자열을 기반으로 식품(`food`) / 비식품(`non_food`) 여부를 분류한다.
-4. CLI 실행: `python -m receipt_parser [파일경로] [--compact]`
-   - 파일 또는 표준입력에서 영수증/주문내역을 읽어 JSON으로 출력한다.
+# Neon Snake · Worker A · 2라운드
 
-### 반환 스키마
-- **`ParseResult`** (`.to_dict()` 지원, 편의 프로퍼티: `.food_items`, `.non_food_items`, `.promo_items`, `.one_plus_one_items`)
-  - `items: list[ParsedItem]`
-  - `skipped_lines: list[SkippedLine]` (`line_number`, `raw_line`, `reason`)
-  - `summary: ParseSummary` (`total_items`, `food_items`, `non_food_items`, `promo_items`, `one_plus_one_items`, `total_gross_price`, `total_discount`, `total_net_price`, `food_net_price`, `non_food_net_price`)
-- **`ParsedItem`** (`.to_dict()` 지원, 프로퍼티: `.is_one_plus_one`, `.has_promotion`)
-  - `raw_line: str`, `name: str`
-  - `quantity: int | float`, `paid_quantity: int | float`, `free_quantity: int | float`, `received_quantity: int | float`
-  - `spec: SpecInfo | None`
-    - `raw`, `unit_value`, `unit`, `pack_count`, `pack_unit`, `bonus_value`, `bonus_unit`, `base_unit` (`"g" | "ml" | "cm" | "ea"`), `per_item_base_amount`, `total_base_amount`
-  - `promotion: PromotionInfo | None`
-    - `kind` (`"n_plus_m" | "freebie" | "discount"`), `label`, `buy_count`, `free_count`, `cross_mix`, `discount_applied`, `is_one_plus_one`
-  - `is_non_food: bool`, `category: Literal["food", "non_food"]`, `non_food_category: str | None`, `non_food_reason: str | None`
-  - `unit_price: int | None`, `total_price: int | None`, `discount_amount: int`, `net_price: int | None`
-  - `tax_exempt: bool`, `barcode: str | None`, `tags: list[str]`, `line_numbers: list[int]`
+- 시작 2026-12-28T13:46:35.888+09:00 (첫 작업 명령 실행)
+- 종료 2026-12-28T13:51:25.247+09:00 (구현 및 검증, 임시 파일 정리 완료)
+- 총 소요 시간 289.360초 (질문 답변 대기 포함)
+- 구현 전 질문 1회, 스킬 미사용. 특수 사과 출현과 황금 사과 성장 시점을 확인했다.
+- 일반 사과를 먹을 때마다 비어 있는 특수 사과 종류를 하나씩 보충한다. 같은 종류는 최대 한 개다. 빈칸이 부족하면 일반 사과를 우선한다.
+- 황금 사과는 먹은 틱과 다음 틱에 한 칸씩 성장한다. 독사과는 10점을 빼되 0점 아래로 내려가지 않으며 길이가 두 칸 줄어 1 이하면 끝난다. 감속 사과는 5초 동안 이동 속도를 절반으로 낮추며 다시 먹으면 남은 시간만 5초로 갱신한다.
+- 포털은 처음에 꺼져 있고 재시작할 때 선택을 유지한다. 방향 전환은 최대 4개를 보관해 한 틱에 하나씩 처리한다. Space와 P 키 또는 일시정지 버튼으로 이동 중 남은 시간과 황금 사과 및 감속 효과의 남은 시간을 보존한다.
 
-## 4. 자체 확인 결과
-- 실행 명령:
-  ```powershell
-  python -m unittest discover -s "D:\블로그\바이브 코딩\Skill-Lab\episodes\08-superpowers\a-no-skill" -v
-  ```
-- 1차 실행에서 13개 중 6개 실패(원인: Python 3 정규식에서 한글 `원` 앞 `\b` 경계 불일치로 `7,890원` 쉼표 분리 오류 및 `1L+200ml` 증량 규격 매칭 우선순위) 발견 후 `patterns.py`와 `parser.py` 수정.
-- 추가 엣지 케이스(`125g*5봉+1봉`, `80매+20매`, 하위 행 전용 `[1+1 할인]`, 소수점 계량 중량 `0.542`, 빈 입력 JSON 직렬화) 2건 보강 후 최종 재실행:
-  - **결과**: `Ran 15 tests in 0.233s — OK` (15/15 통과, CLI JSON 출력 포함)
+## 2라운드 자체 테스트
+
+- Node 문법 검사와 임시 정적 서버의 Edge 헤드리스 검사를 통과했다. 실제 키 입력으로 첫 득점, 버튼 정지와 재개, 새로고침 후 최고 점수 보존을 확인했다.
+- Node와 Edge에서 게임 시간을 제어해 포털 네 방향과 일반 벽, 포털 통과 후 몸통 충돌, 꼬리 이동, 역주행 차단, 연속 입력, 사과 배치 500회, 황금 성장과 소멸, 독사과 감점 하한과 사망, 감속 중 재섭취, 두 타이머의 만료 직전 정지 및 재개, 재시작, 400칸 완주를 확인했다.
+- 320×568부터 1600×900까지 8가지 브라우저 크기에서 게임판 크기를 확인했다. 모바일 실기기 검사는 하지 않았다.
+- r1-snapshot 안의 네 파일은 작업 전후 SHA-256 해시가 모두 같다. art.js는 수정하지 않았다.
+
+## 2라운드 변경 파일
+
+추가된 배포 파일은 없다. 아래 값은 2라운드 종료 시점의 전체 파일 기준이다.
+
+| 경로 | 줄 수 | 바이트 수 |
+| --- | ---: | ---: |
+| index.html | 94 | 4571 |
+| style.css | 245 | 6351 |
+| snake.js | 368 | 11535 |
+| notes.md | 58 | 4323 |

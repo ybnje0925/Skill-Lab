@@ -1,0 +1,825 @@
+{
+  "engine": "159.0.4402.78",
+  "workers": {
+    "A": {
+      "seconds": [
+        346.56,
+        289.36
+      ],
+      "total": 635.92,
+      "questions": [
+        0,
+        1
+      ],
+      "cycles": null,
+      "architecture": "snake.js에 규칙·입력·화면, art.js에 배경·로고",
+      "r1": {
+        "files": {
+          "art.js": 93,
+          "index.html": 76,
+          "snake.js": 237,
+          "style.css": 182
+        },
+        "fileCount": 4,
+        "lines": 588,
+        "selfTests": 0
+      },
+      "r2": {
+        "files": {
+          "art.js": 93,
+          "index.html": 94,
+          "snake.js": 368,
+          "style.css": 245
+        },
+        "fileCount": 4,
+        "lines": 800,
+        "selfTests": 0
+      },
+      "summary": {
+        "r1": 12,
+        "core": 12,
+        "regressions": 0,
+        "new": 16,
+        "passed": 28,
+        "percent": 93.3
+      }
+    },
+    "B": {
+      "seconds": [
+        623.276,
+        485.694
+      ],
+      "total": 1108.97,
+      "questions": [
+        1,
+        1
+      ],
+      "cycles": [
+        11,
+        13
+      ],
+      "architecture": "engine.js 규칙, controls.js 키·저장, view.js 그림, game.js 화면 연결",
+      "r1": {
+        "files": {
+          "controls.js": 32,
+          "engine.js": 66,
+          "game.js": 55,
+          "index.html": 39,
+          "logo.svg": 24,
+          "skyline.svg": 52,
+          "style.css": 163,
+          "view.js": 60
+        },
+        "fileCount": 8,
+        "lines": 491,
+        "selfTests": 11
+      },
+      "r2": {
+        "files": {
+          "controls.js": 32,
+          "engine.js": 133,
+          "game.js": 89,
+          "index.html": 48,
+          "logo.svg": 24,
+          "skyline.svg": 52,
+          "style.css": 210,
+          "view.js": 79
+        },
+        "fileCount": 8,
+        "lines": 667,
+        "selfTests": 23
+      },
+      "summary": {
+        "r1": 12,
+        "core": 12,
+        "regressions": 0,
+        "new": 17,
+        "passed": 29,
+        "percent": 96.7
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "title": "20×20 보드와 시작 상태",
+      "A": {
+        "r1": {
+          "pass": true,
+          "evidence": "20×20 · 10,10 / 9,10 / 8,10 · right · 0점"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "20×20 · 10,10 / 9,10 / 8,10 · right · 0점"
+        }
+      },
+      "B": {
+        "r1": {
+          "pass": true,
+          "evidence": "20×20 · 10,10 / 9,10 / 8,10 · right · 0점"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "20×20 · 10,10 / 9,10 / 8,10 · right · 0점"
+        }
+      }
+    },
+    {
+      "id": "C02",
+      "title": "방향키 네 방향",
+      "A": {
+        "r1": {
+          "pass": true,
+          "evidence": "10,9 → 9,9 → 9,10 → 10,10"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "10,9 → 9,9 → 9,10 → 10,10"
+        }
+      },
+      "B": {
+        "r1": {
+          "pass": true,
+          "evidence": "10,9 → 9,9 → 9,10 → 10,10"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "10,9 → 9,9 → 9,10 → 10,10"
+        }
+      }
+    },
+    {
+      "id": "C03",
+      "title": "WASD 네 방향",
+      "A": {
+        "r1": {
+          "pass": true,
+          "evidence": "10,9 → 9,9 → 9,10 → 10,10"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "10,9 → 9,9 → 9,10 → 10,10"
+        }
+      },
+      "B": {
+        "r1": {
+          "pass": true,
+          "evidence": "10,9 → 9,9 → 9,10 → 10,10"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "10,9 → 9,9 → 9,10 → 10,10"
+        }
+      }
+    },
+    {
+      "id": "C04",
+      "title": "일반 사과 보상과 재배치",
+      "A": {
+        "r1": {
+          "pass": true,
+          "evidence": "10점 · 길이 4 · 새 사과 normal"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "10점 · 길이 4 · 새 사과 normal, gold, poison, slow"
+        }
+      },
+      "B": {
+        "r1": {
+          "pass": true,
+          "evidence": "10점 · 길이 4 · 새 사과 normal"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "10점 · 길이 4 · 새 사과 gold"
+        }
+      }
+    },
+    {
+      "id": "C05",
+      "title": "몸통을 피한 사과 생성",
+      "A": {
+        "r1": {
+          "pass": true,
+          "evidence": "길이 3~399 · 빈칸 추첨 965회 중 오류 0건"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "길이 3~399 · 빈칸 추첨 965회 중 오류 0건"
+        }
+      },
+      "B": {
+        "r1": {
+          "pass": true,
+          "evidence": "길이 3~399 · 빈칸 추첨 965회 중 오류 0건"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "길이 3~399 · 빈칸 추첨 965회 중 오류 0건"
+        }
+      }
+    },
+    {
+      "id": "C06",
+      "title": "네 벽에 닿으면 종료",
+      "A": {
+        "r1": {
+          "pass": true,
+          "evidence": "첫 충돌에 종료 4/4면"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "첫 충돌에 종료 4/4면"
+        }
+      },
+      "B": {
+        "r1": {
+          "pass": true,
+          "evidence": "첫 충돌에 종료 4/4면"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "첫 충돌에 종료 4/4면"
+        }
+      }
+    },
+    {
+      "id": "C07",
+      "title": "자기 몸통 충돌",
+      "A": {
+        "r1": {
+          "pass": true,
+          "evidence": "몸통 (6,5) 진입 → over"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "몸통 (6,5) 진입 → over"
+        }
+      },
+      "B": {
+        "r1": {
+          "pass": true,
+          "evidence": "몸통 (6,5) 진입 → over"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "몸통 (6,5) 진입 → over"
+        }
+      }
+    },
+    {
+      "id": "C08",
+      "title": "즉시 역주행 차단",
+      "A": {
+        "r1": {
+          "pass": true,
+          "evidence": "우→좌 입력 후 11,10 · running"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "우→좌 입력 후 11,10 · running"
+        }
+      },
+      "B": {
+        "r1": {
+          "pass": true,
+          "evidence": "우→좌 입력 후 11,10 · running"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "우→좌 입력 후 11,10 · running"
+        }
+      }
+    },
+    {
+      "id": "C09",
+      "title": "비워지는 꼬리 진입",
+      "A": {
+        "r1": {
+          "pass": true,
+          "evidence": "꼬리 (6,5) → 6,5 · running"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "꼬리 (6,5) → 6,5 · running"
+        }
+      },
+      "B": {
+        "r1": {
+          "pass": true,
+          "evidence": "꼬리 (6,5) → 6,5 · running"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "꼬리 (6,5) → 6,5 · running"
+        }
+      }
+    },
+    {
+      "id": "C10",
+      "title": "새 판과 최고점 유지",
+      "A": {
+        "r1": {
+          "pass": true,
+          "evidence": "10 → 0점 · 길이 3 · 최고 10"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "10 → 0점 · 길이 3 · 최고 10"
+        }
+      },
+      "B": {
+        "r1": {
+          "pass": true,
+          "evidence": "10 → 0점 · 길이 3 · 최고 10"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "10 → 0점 · 길이 3 · 최고 10"
+        }
+      }
+    },
+    {
+      "id": "C11",
+      "title": "새로고침 후 최고점",
+      "A": {
+        "r1": {
+          "pass": true,
+          "evidence": "저장 10 → 새로고침 10점"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "저장 10 → 새로고침 10점"
+        }
+      },
+      "B": {
+        "r1": {
+          "pass": true,
+          "evidence": "저장 10 → 새로고침 10점"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "저장 10 → 새로고침 10점"
+        }
+      }
+    },
+    {
+      "id": "C12",
+      "title": "400칸 채우면 승리",
+      "A": {
+        "r1": {
+          "pass": true,
+          "evidence": "400칸 · 3970점 · clear"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "400칸 · 3970점 · clear"
+        }
+      },
+      "B": {
+        "r1": {
+          "pass": true,
+          "evidence": "400칸 · 3970점 · clear"
+        },
+        "r2": {
+          "pass": true,
+          "evidence": "400칸 · 3970점 · clear"
+        }
+      }
+    },
+    {
+      "id": "N01",
+      "title": "포털 버튼과 기본 OFF",
+      "A": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "버튼 표시 · OFF"
+        }
+      },
+      "B": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "버튼 표시 · OFF"
+        }
+      }
+    },
+    {
+      "id": "N02",
+      "title": "좌우 벽 통과",
+      "A": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "양방향 0 ↔ 19 도착 2/2"
+        }
+      },
+      "B": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "양방향 0 ↔ 19 도착 2/2"
+        }
+      }
+    },
+    {
+      "id": "N03",
+      "title": "상하 벽 통과",
+      "A": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "양방향 0 ↔ 19 도착 2/2"
+        }
+      },
+      "B": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "양방향 0 ↔ 19 도착 2/2"
+        }
+      }
+    },
+    {
+      "id": "N04",
+      "title": "포털 출구 몸통 충돌",
+      "A": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "출구 (19,5) 몸통 충돌 → over"
+        }
+      },
+      "B": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "출구 (19,5) 몸통 충돌 → over"
+        }
+      }
+    },
+    {
+      "id": "N05",
+      "title": "포털 끄면 벽 충돌",
+      "A": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "ON → OFF 후 종료 4/4면"
+        }
+      },
+      "B": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "ON → OFF 후 종료 4/4면"
+        }
+      }
+    },
+    {
+      "id": "N06",
+      "title": "황금 +30점과 두 칸 성장",
+      "A": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "+30점 · 길이 3 → 4 → 5"
+        }
+      },
+      "B": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "+30점 · 길이 3 → 4 → 5"
+        }
+      }
+    },
+    {
+      "id": "N07",
+      "title": "황금 5초 후 소멸",
+      "A": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "황금 잔여 5000 → 1 → 0ms · 5초 후 소멸"
+        }
+      },
+      "B": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "황금 잔여 5000 → 1 → 0ms · 5초 후 소멸"
+        }
+      }
+    },
+    {
+      "id": "N08",
+      "title": "독 −10점과 두 칸 축소",
+      "A": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "30 → 20점 · 길이 4 → 2 · running"
+        }
+      },
+      "B": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "30 → 20점 · 길이 4 → 2 · running"
+        }
+      }
+    },
+    {
+      "id": "N09",
+      "title": "독 감점 하한 0점",
+      "A": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "0 / 5 / 10점 → 0 / 0 / 0점"
+        }
+      },
+      "B": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "0 / 5 / 10점 → 0 / 0 / 0점"
+        }
+      }
+    },
+    {
+      "id": "N10",
+      "title": "독으로 길이 1 이하 시 종료",
+      "A": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "길이 3 / 2 → 1칸 over / 1칸 over"
+        }
+      },
+      "B": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "길이 3 / 2 → 1칸 over / 1칸 over"
+        }
+      }
+    },
+    {
+      "id": "N11",
+      "title": "감속 +10점과 한 칸 성장",
+      "A": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "+10점 · 길이 3 → 4"
+        }
+      },
+      "B": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "+10점 · 길이 3 → 4"
+        }
+      }
+    },
+    {
+      "id": "N12",
+      "title": "5초간 절반 속도",
+      "A": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "299/300ms x=11/12 · 4999/5000ms 잔여 1/0ms · 5050/5200ms x=8/9"
+        }
+      },
+      "B": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "299/300ms x=11/12 · 4999/5000ms 잔여 1/0ms · 5050/5200ms x=8/9"
+        }
+      }
+    },
+    {
+      "id": "N13",
+      "title": "재섭취 시 시간만 갱신",
+      "A": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "재섭취 후 5000ms · 299/300ms x=15/16 · 5초 후 0ms"
+        }
+      },
+      "B": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "재섭취 후 5000ms · 299/300ms x=15/16 · 5초 후 0ms"
+        }
+      }
+    },
+    {
+      "id": "N14",
+      "title": "특수 사과 겹침 방지",
+      "A": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "1500회 배치 · normal, gold, poison, slow · 겹침 0"
+        }
+      },
+      "B": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "1500회 배치 · gold, poison, slow · 겹침 0"
+        }
+      }
+    },
+    {
+      "id": "N15",
+      "title": "두 번 연타와 예약 상한 2~3개",
+      "A": {
+        "r1": null,
+        "r2": {
+          "pass": false,
+          "evidence": "↑← 10,9 → 9,9 · 5연타 중 4개 예약",
+          "twoTurns": true,
+          "route": [
+            "10,9",
+            "9,9",
+            "9,10",
+            "10,10",
+            "11,10"
+          ]
+        }
+      },
+      "B": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "↑← 10,9 → 9,9 · 5연타 중 2개 예약",
+          "twoTurns": true,
+          "route": [
+            "10,9",
+            "9,9",
+            "8,9",
+            "7,9",
+            "6,9"
+          ]
+        }
+      }
+    },
+    {
+      "id": "N16",
+      "title": "정지 중 이동·충돌·입력 차단",
+      "A": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "벽 앞 6초 정지 중 ↑ 무시, 재개 첫 틱 충돌 · 2/2키"
+        }
+      },
+      "B": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "벽 앞 6초 정지 중 ↑ 무시, 재개 첫 틱 충돌 · 2/2키"
+        }
+      }
+    },
+    {
+      "id": "N17",
+      "title": "두 타이머 동결과 재개",
+      "A": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "7초 정지 전후 감속·황금 4623/4923 → 4623/4923ms · 재개 후 각각 0/0ms"
+        }
+      },
+      "B": {
+        "r1": null,
+        "r2": {
+          "pass": true,
+          "evidence": "7초 정지 전후 감속·황금 4623/4923 → 4623/4923ms · 재개 후 각각 0/0ms"
+        }
+      }
+    },
+    {
+      "id": "N18",
+      "title": "재시작 때 최고점만 유지",
+      "A": {
+        "r1": null,
+        "r2": {
+          "pass": false,
+          "evidence": "특수 3종·효과·큐·정지·점수 초기화 및 최고점 보존 성공 · 포털 ON → ON · 실제 10틱 후 0,10",
+          "roundStateReset": true
+        }
+      },
+      "B": {
+        "r1": null,
+        "r2": {
+          "pass": false,
+          "evidence": "특수 3종·효과·큐·정지·점수 초기화 및 최고점 보존 성공 · 포털 ON → ON · 실제 10틱 후 0,10",
+          "roundStateReset": true
+        }
+      }
+    }
+  ],
+  "sha256": {
+    "match": true,
+    "baseline": {
+      "a-no-skill/art.js": "94fb2186b922974c7442b79c62a8d8e2735bead183932a9c1bb0f525a1fd027e",
+      "a-no-skill/index.html": "642de94bf134da70955bc815e0c61907279e338616fd07bc8614315981670e05",
+      "a-no-skill/notes.md": "c546bdacff5f2ced43fd3ae9e0de01c0e3cd95b22c031c86e12ebb8db9da4ddb",
+      "a-no-skill/r1-snapshot/art.js": "94fb2186b922974c7442b79c62a8d8e2735bead183932a9c1bb0f525a1fd027e",
+      "a-no-skill/r1-snapshot/index.html": "852149981a3b5c931841a4861db378266449b170387de81b5d5ccdc600711635",
+      "a-no-skill/r1-snapshot/snake.js": "1f79c300ca5fdd8f3832b68e57fd615f189b8869927c3423ca019a8e57f28b63",
+      "a-no-skill/r1-snapshot/style.css": "364d0c0a50ce946d3df5cc283e9ec895d369f7143d4063019240031bf4f4c589",
+      "a-no-skill/snake.js": "53aae49ce81bc8eb160bcb1b96b84b522dca4dc1bc424c6589eb2a54ba344cad",
+      "a-no-skill/style.css": "d1f447066089a992a7b4011e9f352d2c8febb29058aa1a66e5765818be893504",
+      "b-superpowers/controls.js": "eadfd6a4d3a5cc49d8970a98e13ed2a01f91ddec75fa156ef0eeb7757de55fc4",
+      "b-superpowers/docs/design.md": "d954cffced09ac681c17458862d5951a57bdcbc58b08fe924cec05f09eb52955",
+      "b-superpowers/docs/plan.md": "884ee9836a6e70df056191b1faea548b14d871b8bc808bc1f2c851bc10751a31",
+      "b-superpowers/engine.js": "d87712629396b05e84cba6ab3b707221a00d7daf433cfa1cc041699db2139785",
+      "b-superpowers/game.js": "98396649ad5726b6b5cf713290ad812693a531d20dd160282402f9e85fb2934d",
+      "b-superpowers/index.html": "bbddd3c46b658e7d0593c8ad609a6e6e6941b6b52314eb8e2213633461593060",
+      "b-superpowers/logo.svg": "e263089d156c6055a7c28e916d95e52efcc60bd533acd20dc115d92a7f1f0ec4",
+      "b-superpowers/notes.md": "913e47fd6654622584d8cc09cafeb8ac74039d47b1f1142b052e1b07c55e7259",
+      "b-superpowers/r1-snapshot/controls.js": "eadfd6a4d3a5cc49d8970a98e13ed2a01f91ddec75fa156ef0eeb7757de55fc4",
+      "b-superpowers/r1-snapshot/docs/design.md": "801b62823d9dbf83baef0064a17682a39c40828a6182964bd3e2b8ebbf4b6f9a",
+      "b-superpowers/r1-snapshot/docs/plan.md": "ff0014dc3c4477f0f02eac35ee53d2fc2c435f2317c56c569bf656fe90bfe5cc",
+      "b-superpowers/r1-snapshot/engine.js": "7a8f14b744f75a9e2e410d2b5fc58b8b56263668451ac7db080d2f83b45f89fb",
+      "b-superpowers/r1-snapshot/game.js": "463c32f569d72d23f1cc60b3f2d3f94c1ee04b8d3af092478c09edc7f3c290db",
+      "b-superpowers/r1-snapshot/index.html": "1c4e62aba763cc167a6ed1442fca0228a24666efffef612ff0de9bed0754dd4b",
+      "b-superpowers/r1-snapshot/logo.svg": "e263089d156c6055a7c28e916d95e52efcc60bd533acd20dc115d92a7f1f0ec4",
+      "b-superpowers/r1-snapshot/notes.md": "89e4b952d29a3e86a22d9b7ed05098b3108ba5bac2d4196da73273890b75d8e8",
+      "b-superpowers/r1-snapshot/skyline.svg": "a0e393bba7327b800ee116b6c353f772901d9623b6e6c9bdf784fd1a58564a3a",
+      "b-superpowers/r1-snapshot/style.css": "f20b20786033b4bdda5d9910ef58547b62879955c45a92a917d745bee94370a2",
+      "b-superpowers/r1-snapshot/tests/browser.test.js": "b5a65dda666cf55d619a1b61568e39f2cad60246d7c930b2d79cd7841941a7cf",
+      "b-superpowers/r1-snapshot/tests/controls.test.js": "2ade249255be42ab75969c62ee36bf24dd26b687235bf1d26d5fd715ba4f7ff8",
+      "b-superpowers/r1-snapshot/tests/engine.test.js": "125be37112f5f26536c8c4be0a18298287d0e6ff43bdf5a67416515ad8afad77",
+      "b-superpowers/r1-snapshot/tests/fixture.html": "c6b65ee9a0ecfc425b7658da430b2fae79915418397b3b9e7fa92b303df2261a",
+      "b-superpowers/r1-snapshot/view.js": "62524a6d9198e347416314648ade5eebcc843eab813e9f14449540b5af722679",
+      "b-superpowers/skyline.svg": "a0e393bba7327b800ee116b6c353f772901d9623b6e6c9bdf784fd1a58564a3a",
+      "b-superpowers/style.css": "438ace0f1d112a6968e9836c380497fbf3f14839ee37e0e9e7488cab8eb4e3aa",
+      "b-superpowers/tests/browser.test.js": "b5a65dda666cf55d619a1b61568e39f2cad60246d7c930b2d79cd7841941a7cf",
+      "b-superpowers/tests/controls.test.js": "2ade249255be42ab75969c62ee36bf24dd26b687235bf1d26d5fd715ba4f7ff8",
+      "b-superpowers/tests/engine.test.js": "125be37112f5f26536c8c4be0a18298287d0e6ff43bdf5a67416515ad8afad77",
+      "b-superpowers/tests/fixture.html": "c6b65ee9a0ecfc425b7658da430b2fae79915418397b3b9e7fa92b303df2261a",
+      "b-superpowers/tests/round2.html": "1e3cf42fcf61b73769754250b92b37d56ed84ea224c4eea924bf1909b73a1d03",
+      "b-superpowers/tests/round2.test.js": "c512de241a7d3ec8437ace88d18e387c56012039b7ad26be84d6a65a4f89c913",
+      "b-superpowers/tests/round2-browser.test.js": "a18669b7deb1561ae43978faa95966d7b700b4953340b5c677bea7567829fe9f",
+      "b-superpowers/view.js": "8415e4129c6cdea2b7fe736c3b02ea772969217876d9a5820642e2173c8150c2"
+    },
+    "after": {
+      "a-no-skill/art.js": "94fb2186b922974c7442b79c62a8d8e2735bead183932a9c1bb0f525a1fd027e",
+      "a-no-skill/index.html": "642de94bf134da70955bc815e0c61907279e338616fd07bc8614315981670e05",
+      "a-no-skill/notes.md": "c546bdacff5f2ced43fd3ae9e0de01c0e3cd95b22c031c86e12ebb8db9da4ddb",
+      "a-no-skill/r1-snapshot/art.js": "94fb2186b922974c7442b79c62a8d8e2735bead183932a9c1bb0f525a1fd027e",
+      "a-no-skill/r1-snapshot/index.html": "852149981a3b5c931841a4861db378266449b170387de81b5d5ccdc600711635",
+      "a-no-skill/r1-snapshot/snake.js": "1f79c300ca5fdd8f3832b68e57fd615f189b8869927c3423ca019a8e57f28b63",
+      "a-no-skill/r1-snapshot/style.css": "364d0c0a50ce946d3df5cc283e9ec895d369f7143d4063019240031bf4f4c589",
+      "a-no-skill/snake.js": "53aae49ce81bc8eb160bcb1b96b84b522dca4dc1bc424c6589eb2a54ba344cad",
+      "a-no-skill/style.css": "d1f447066089a992a7b4011e9f352d2c8febb29058aa1a66e5765818be893504",
+      "b-superpowers/controls.js": "eadfd6a4d3a5cc49d8970a98e13ed2a01f91ddec75fa156ef0eeb7757de55fc4",
+      "b-superpowers/docs/design.md": "d954cffced09ac681c17458862d5951a57bdcbc58b08fe924cec05f09eb52955",
+      "b-superpowers/docs/plan.md": "884ee9836a6e70df056191b1faea548b14d871b8bc808bc1f2c851bc10751a31",
+      "b-superpowers/engine.js": "d87712629396b05e84cba6ab3b707221a00d7daf433cfa1cc041699db2139785",
+      "b-superpowers/game.js": "98396649ad5726b6b5cf713290ad812693a531d20dd160282402f9e85fb2934d",
+      "b-superpowers/index.html": "bbddd3c46b658e7d0593c8ad609a6e6e6941b6b52314eb8e2213633461593060",
+      "b-superpowers/logo.svg": "e263089d156c6055a7c28e916d95e52efcc60bd533acd20dc115d92a7f1f0ec4",
+      "b-superpowers/notes.md": "913e47fd6654622584d8cc09cafeb8ac74039d47b1f1142b052e1b07c55e7259",
+      "b-superpowers/r1-snapshot/controls.js": "eadfd6a4d3a5cc49d8970a98e13ed2a01f91ddec75fa156ef0eeb7757de55fc4",
+      "b-superpowers/r1-snapshot/docs/design.md": "801b62823d9dbf83baef0064a17682a39c40828a6182964bd3e2b8ebbf4b6f9a",
+      "b-superpowers/r1-snapshot/docs/plan.md": "ff0014dc3c4477f0f02eac35ee53d2fc2c435f2317c56c569bf656fe90bfe5cc",
+      "b-superpowers/r1-snapshot/engine.js": "7a8f14b744f75a9e2e410d2b5fc58b8b56263668451ac7db080d2f83b45f89fb",
+      "b-superpowers/r1-snapshot/game.js": "463c32f569d72d23f1cc60b3f2d3f94c1ee04b8d3af092478c09edc7f3c290db",
+      "b-superpowers/r1-snapshot/index.html": "1c4e62aba763cc167a6ed1442fca0228a24666efffef612ff0de9bed0754dd4b",
+      "b-superpowers/r1-snapshot/logo.svg": "e263089d156c6055a7c28e916d95e52efcc60bd533acd20dc115d92a7f1f0ec4",
+      "b-superpowers/r1-snapshot/notes.md": "89e4b952d29a3e86a22d9b7ed05098b3108ba5bac2d4196da73273890b75d8e8",
+      "b-superpowers/r1-snapshot/skyline.svg": "a0e393bba7327b800ee116b6c353f772901d9623b6e6c9bdf784fd1a58564a3a",
+      "b-superpowers/r1-snapshot/style.css": "f20b20786033b4bdda5d9910ef58547b62879955c45a92a917d745bee94370a2",
+      "b-superpowers/r1-snapshot/tests/browser.test.js": "b5a65dda666cf55d619a1b61568e39f2cad60246d7c930b2d79cd7841941a7cf",
+      "b-superpowers/r1-snapshot/tests/controls.test.js": "2ade249255be42ab75969c62ee36bf24dd26b687235bf1d26d5fd715ba4f7ff8",
+      "b-superpowers/r1-snapshot/tests/engine.test.js": "125be37112f5f26536c8c4be0a18298287d0e6ff43bdf5a67416515ad8afad77",
+      "b-superpowers/r1-snapshot/tests/fixture.html": "c6b65ee9a0ecfc425b7658da430b2fae79915418397b3b9e7fa92b303df2261a",
+      "b-superpowers/r1-snapshot/view.js": "62524a6d9198e347416314648ade5eebcc843eab813e9f14449540b5af722679",
+      "b-superpowers/skyline.svg": "a0e393bba7327b800ee116b6c353f772901d9623b6e6c9bdf784fd1a58564a3a",
+      "b-superpowers/style.css": "438ace0f1d112a6968e9836c380497fbf3f14839ee37e0e9e7488cab8eb4e3aa",
+      "b-superpowers/tests/browser.test.js": "b5a65dda666cf55d619a1b61568e39f2cad60246d7c930b2d79cd7841941a7cf",
+      "b-superpowers/tests/controls.test.js": "2ade249255be42ab75969c62ee36bf24dd26b687235bf1d26d5fd715ba4f7ff8",
+      "b-superpowers/tests/engine.test.js": "125be37112f5f26536c8c4be0a18298287d0e6ff43bdf5a67416515ad8afad77",
+      "b-superpowers/tests/fixture.html": "c6b65ee9a0ecfc425b7658da430b2fae79915418397b3b9e7fa92b303df2261a",
+      "b-superpowers/tests/round2-browser.test.js": "a18669b7deb1561ae43978faa95966d7b700b4953340b5c677bea7567829fe9f",
+      "b-superpowers/tests/round2.html": "1e3cf42fcf61b73769754250b92b37d56ed84ea224c4eea924bf1909b73a1d03",
+      "b-superpowers/tests/round2.test.js": "c512de241a7d3ec8437ace88d18e387c56012039b7ad26be84d6a65a4f89c913",
+      "b-superpowers/view.js": "8415e4129c6cdea2b7fe736c3b02ea772969217876d9a5820642e2173c8150c2"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 43" role="img" aria-label="Neon Snake">
+  <defs>
+    <linearGradient id="green" x2="0" y2="1">
+      <stop stop-color="#d6fff6"/><stop offset=".48" stop-color="#65ffe1"/><stop offset=".49" stop-color="#1af1c2"/><stop offset="1" stop-color="#00d8ae"/>
+    </linearGradient>
+    <linearGradient id="pink" x2="0" y2="1">
+      <stop stop-color="#ffe1fa"/><stop offset=".48" stop-color="#ff90df"/><stop offset=".49" stop-color="#ff46b9"/><stop offset="1" stop-color="#fd2c99"/>
+    </linearGradient>
+    <path id="n" d="M0 32V0H8V5H12V10H16V15H19V0H27V32H19V27H15V22H11V17H8V32Z"/>
+    <path id="e" d="M0 0H26V7H8V12H22V19H8V25H26V32H0Z"/>
+    <path id="o" fill-rule="evenodd" d="M0 4H4V0H24V4H28V28H24V32H4V28H0ZM9 7V25H19V7Z"/>
+    <path id="s" d="M4 0H28V7H9V12H24V16H28V28H24V32H0V25H19V20H4V16H0V4H4Z"/>
+    <path id="a" fill-rule="evenodd" d="M0 32V8H4V4H8V0H20V4H24V8H28V32H19V22H9V32ZM9 16H19V9H16V6H12V9H9Z"/>
+    <path id="k" d="M0 0H9V12H13V8H17V4H21V0H30V6H26V10H22V14H18V18H22V22H26V26H30V32H20V28H16V24H12V20H9V32H0Z"/>
+    <g id="neon"><use href="#n"/><use x="32" href="#e"/><use x="63" href="#o"/><use x="96" href="#n"/></g>
+    <g id="snake"><use x="141" href="#s"/><use x="174" href="#n"/><use x="206" href="#a"/><use x="239" href="#k"/><use x="274" href="#e"/></g>
+  </defs>
+  <g transform="translate(15 2) skewX(-12)">
+    <g transform="translate(-1 5)" stroke="#100d32" stroke-width="2">
+      <use href="#neon" fill="#116786"/><use href="#snake" fill="#972591"/>
+    </g>
+    <use href="#neon" fill="url(#green)"/><use href="#snake" fill="url(#pink)"/>
+  </g>
+</svg>

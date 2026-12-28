@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 354" role="img" aria-label="네온 뱀과 황금 사과가 놓인 격자 게임판">
+  <defs>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="36" height="36" x="12" y="15">
+      <path d="M0 36V0H36" fill="none" stroke="#374070" stroke-width="1.6"/>
+      <path d="M0 3V0H3" stroke="#727dc2" stroke-width="2" fill="none"/>
+    </pattern>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="10"/></filter>
+    <g id="snake" stroke="#101632" stroke-width="3" stroke-linejoin="round">
+      <path fill="#316aa1" d="M84 231h36v36H84zM120 231h36v36h-36z"/>
+      <path fill="#248dba" d="M156 231h36v36h-36zM156 195h36v36h-36z"/>
+      <path fill="#19bfc6" d="M156 159h36v36h-36zM156 123h36v36h-36z"/>
+      <path fill="#32e7bf" d="M156 87h36v36h-36zM192 87h36v36h-36zM228 87h36v36h-36z"/>
+      <path fill="#52f5a4" d="M264 87h36v36h-36zM264 123h36v36h-36zM264 159h36v36h-36z"/>
+      <path fill="#8cff8d" d="M264 195h36v36h-36zM300 195h36v36h-36zM336 195h36v36h-36z"/>
+      <rect x="372" y="195" rx="6" width="36" height="36" fill="#c4ff68"/>
+    </g>
+    <path id="fruit" d="M480 199h12v5h10v-5h12v5h5v18h-5v6h-12v-3h-10v3h-12v-6h-5v-18h5z"/>
+  </defs>
+  <rect width="600" height="354" fill="#101632"/>
+  <rect width="600" height="354" fill="url(#grid)"/>
+  <use href="#snake" opacity=".52" filter="url(#glow)"/>
+  <use href="#snake"/>
+  <path fill="#101632" d="M393 201h6v7h-6zm0 16h6v7h-6z"/>
+  <path d="M413 213h48" stroke="#c4ff68" stroke-width="3" stroke-dasharray="5 8"/>
+  <use href="#fruit" fill="#ff9225" filter="url(#glow)"/>
+  <use href="#fruit" fill="#ffcc35"/>
+  <path fill="#b4ff83" d="M494 199v-8h6v-7h10v7h-8v8z"/>
+  <path fill="#fffde3" d="M495 205h4v6h6v4h-6v6h-4v-6h-6v-4h6z"/>
+  <g fill="#c1cef9" font-family="Consolas, monospace" font-size="15" font-weight="bold" letter-spacing="2">
+    <text x="32" y="39">EP.08 / NEON SNAKE</text>
+    <text x="568" y="39" text-anchor="end">20 × 20</text>
+    <text x="32" y="327">R1 + R2</text>
+    <text x="568" y="327" text-anchor="end" fill="#baff86">30 TESTS</text>
+  </g>
+  <path d="M435 86h8v-8h4v8h8v4h-8v8h-4v-8h-8zM80 138h6v-6h3v6h6v3h-6v6h-3v-6h-6zM355 276h6v-6h3v6h6v3h-6v6h-3v-6h-6z" fill="#99aaff"/>
+</svg>

@@ -45,7 +45,7 @@ episodes/<NN>-<slug>/
 | **5편** | `05-agent-browser` | 소스 검토 vs `vercel-labs/agent-browser` | ✅ 완료 · 순차 검증 | Foood 영수증 QA 6건, 스냅샷 정보 누락과 키보드 포커스 실측 |
 | **6편** | `06-hyperframes` | 직접 제작 vs `HyperFrames` | ✅ 완료 · 단일 세션 | 〈퇴근〉 한글 15초 모션 포스터(450프레임)와 1초 앞당기기 수정 실험 |
 | **7편** | `07-qwen3-tts` | Edge TTS vs Qwen3-TTS 1.7B | ✅ 완료 | 6.66초 전처리 음성 복제 블라인드 테스트 — 카페 후기 22.90초 vs 14.43초, 모델명 발음 오독 검증 |
-| **8편** | `08-superpowers` | 스킬 없음 vs `superpowers` (`brainstorming`→`writing-plans`→`TDD`→`verification`) | ✅ 완료 · 완전 격리 | 한국 마트 영수증 파서 히든 `pytest` 32건: A 28/32(87.5%, 392초, 프로덕션 2,015줄) vs B 25/32(78.1%, 570초, 프로덕션 1,366줄·자체 테스트 135개) |
+| **8편** | `08-superpowers` | 스킬 없음 vs `superpowers` (`brainstorming`→`writing-plans`→`TDD`→`verification`) | ✅ 완료 · 완전 격리 | V2 네온 뱀 게임 1R·2R · 회귀 양쪽 0건 · A 28/30(93.3%, 635.920초) vs B 29/30(96.7%, 1,108.970초) |
 
 ---
 
@@ -96,14 +96,14 @@ episodes/<NN>-<slug>/
 - **핵심 실측**: 8.17초 원본에서 전처리한 6.66초 음성으로 클론 생성. 카페 후기 22.90초(Edge) vs 14.43초(Qwen), 정보 설명 트랙의 `Qwen3` 모델명 발음 오독을 원문 그대로 기록. 원본 음성(`voice_private/`)은 `.gitignore` 및 `.vercelignore`로 격리.
 - **산출물**: `episodes/07-qwen3-tts/compare.html`, `episodes/07-qwen3-tts/audit.md`, `skills/qwen3-voice-clone/SKILL.md`
 
-### 8편. `superpowers` (`brainstorming` → `writing-plans` → `TDD` → `verification-before-completion`) — ✅ 완료 · 완전 격리
-- **공통 프롬프트**: `"한국 마트 영수증·주문내역 문자열에서 품목·규격×수량·1+1·비식품을 파싱하는 Python 모듈 만들어줘"`
-- **실행 조건**: 동일 모델 `Gemini 4 Neon (High)`, 완전 격리 워커 A/B, Phase 1 산출물 코드 사후 무변경, 공용 히든 `pytest` 32케이스(64실행) 채점.
-- **핵심 실측**:
-  - A(스킬 없음): 28/32 통과(87.5%), 4실패, 392초(6분 32초), 7파일 2,358줄(프로덕션 2,015줄·최대 `parser.py` 822줄, 테스트 15건).
-  - B(`superpowers`): 25/32 통과(78.1%), 7실패, 570초(9분 30초), 15파일 2,541줄(프로덕션 1,366줄·최대 `classifier.py` 328줄, 테스트 135건, 설계/계획 문서 496줄).
-  - 핵심 교훈: TDD와 설계 문서는 설계 안의 요구사항과 모듈 유지보수성을 강력히 지켜주지만, 초기 설계서(`design.md`)에서 빠진 현실 포맷(POS/온라인 2줄 분리, `1L+200ml`, `카드결제` 푸터)은 135개 테스트가 전부 통과해도 막지 못한다.
-- **산출물**: `episodes/08-superpowers/compare.html`, `episodes/08-superpowers/audit.md`, `episodes/08-superpowers/metrics.json`, `episodes/08-superpowers/tests/test_hidden_receipts.py`, `episodes/08-superpowers/publish/{blog,x-thread,threads}.md`
+### 8편. `superpowers` · V2 네온 뱀 게임 — ✅ 완료 · 완전 격리
+- 1R에는 20×20 기본 게임을 만들고 2R에는 포털 벽, 특수 사과 3종, 연속 방향 입력, 일시정지를 추가했다. [공통 프롬프트와 고정 Q&A](episodes/08-superpowers/rulebook.md)
+- codex / gpt-6.3-astra / high로 격리 실행했다. A는 스킬 없이, B는 brainstorming → writing-plans → TDD → verification-before-completion 순으로 작업했다.
+- 양쪽 모두 1R 보존본과 2R에서 핵심 12건을 통과해 회귀는 0건이다. 각 42회씩 총 84회 검사했다.
+- A는 신규 16/18, 합계 28/30(93.3%), 635.920초, 질문 1회, 배포 4파일 800줄이다. 임시 검사를 했고 저장한 테스트는 없다.
+- B는 신규 17/18, 합계 29/30(96.7%), 1,108.970초, 질문 2회, 배포 8파일 667줄이다. 실패→통과 24회와 자체 테스트 23개를 남겼다.
+- N15에서 두 게임 모두 ↑←를 처리했으나 A는 최대 4개를 예약해 규칙서 상한 2~3개를 넘었다. N18은 최고점만 유지한다는 문구에 따라 포털을 유지한 양쪽 모두 실패다. B가 승인받은 포털 유지 조건을 양쪽에 적용하면 각각 29/30과 30/30이다.
+- [3분 가이드와 라이브 플레이](episodes/08-superpowers/compare.html) · [감사 기록](episodes/08-superpowers/audit.md) · [공용 실측 데이터](episodes/08-superpowers/tests/metrics.json) · [발행 초안](episodes/08-superpowers/publish/blog.md)
 
 ---
 

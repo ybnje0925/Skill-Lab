@@ -1,281 +1,146 @@
-# Korean Mart Receipt & Order History Parser Implementation Plan
+# Neon Snake Implementation Plan
 
-> **For agentic workers:** Implement this plan task-by-task following strict Red-Green-Refactor TDD (`test-driven-development` and `tdd` skills). Steps use checkbox (`- [ ]`) syntax for tracking. Do NOT run git commit/push per workspace constraints.
+> 지정된 1인 실행 방식으로 각 단계의 실패와 통과를 확인한다. 커밋과 배포는 하지 않는다.
 
-**Goal:** Build a zero-dependency Python 3.10+ module (`mart_receipt_parser`) that parses Korean mart receipts and online grocery order histories into structured items with normalized specs×quantities, 1+1/N+M promotions, and accurate food vs. non-food classification.
+**Goal:** 정적 서버에서 즉시 실행되는 Neon Snake를 만든다.
 
-**Architecture:** A five-stage deterministic pipeline backed by frozen dataclasses (`models.py`): `normalizer.py` cleans text and classifies lines (`ITEM` / `DISCOUNT_SUBLINE` / `NOISE`), `promo_parser.py` extracts `1+1`/`N+M`/`증정` promotions with scope (`line`/`pack`/`discount_line`), `spec_parser.py` extracts prices, order quantities, spec×pack counts, and base metric amounts (`g`/`ml`), `classifier.py` classifies non-food items with food-override masking to prevent Korean compound false positives, and `parser.py` orchestrates `parse_line()` / `parse_receipt()` including POS discount sub-line attachment.
+**Architecture:** 순수 엔진을 Node와 브라우저에서 같이 사용한다. 별도 렌더러와 브라우저 이벤트가 엔진 상태를 소비한다.
 
-**Tech Stack:** Python 3.13 (3.10+ compatible, stdlib `dataclasses`, `re`, `unicodedata`, `typing`), `pytest` for testing.
+**Tech Stack:** HTML, CSS, Canvas 2D, JavaScript, Node 내장 테스트 러너
 
-**Spec:** [design.md](file:///D:/블로그/바이브%20코딩/Skill-Lab/episodes/08-superpowers/b-superpowers/docs/design.md)
+**Spec:** [설계안](design.md)
 
 ## Global Constraints
 
-- Python 3.10+ standard library only at runtime (0 external dependencies).
-- Pure functional public entrypoints (`parse_receipt`, `parse_line`, `classify_non_food`, `extract_spec`, `extract_promo`) with no mutable global state or filesystem side effects.
-- All outputs restricted strictly to `b-superpowers/`.
-- UTF-8 with full-width digits/symbols (`×`, `Ｘ`, `＋`, `１`, `，`, `￦`), `\r\n`, tabs, and irregular spacing normalized cleanly.
-- Never raise unhandled exceptions on empty or malformed receipt lines; classify unparseable/non-item lines into `skipped_lines`.
+20×20, 0..19, 길이 3, 오른쪽 시작, 틱 150ms, 방향 큐 2, 사과 +10과 길이 +1, 최고점 localStorage. 모든 파일은 B 디렉터리 안에서 상대 경로로 참조한다.
 
 ## Review Focus
 
-1. **POS `1+1` double-counting**: A POS receipt scanning `quantity=2` followed by `1+1 행사할인 -1,700` (even if the item line also carries `[1+1]`) must yield `total_units=2, paid_units=1, free_units=1`, never `4` -> pinned in Task 5 (`test_pos_discount_subline_prevents_double_counting`).
-2. **Korean brand & compound food false positives**: Items like `풀무원 국산콩 두부`, `매일 생크림`, `농심 멸치칼국수`, `육개장 컵라면`, `크림치즈`, `치킨랩` must classify as food (`is_non_food=False`), while `크림치즈 키친타올 기획` or `종량제봉투 20L` classify as non-food -> pinned in Task 4 (`test_food_compound_and_brand_overrides`).
-3. **Product-name numeric preservation**: Numbers inside product names (`오뚜기 3분 카레`, `2% 부족할때 500ml`, `크리넥스 3겹 데코 화장지 30롤`, `1등급 계란 30구`) must not be stolen as order quantities or corrupted -> pinned in Task 3 (`test_preserves_numbers_embedded_in_product_names`).
-4. **Full-width / OCR symbol noise**: Receipts containing `５００ｍｌ×２０`, `１＋１`, `￦12,900`, `\r\n`, and barcode lines (`8801043014830`) must normalize and parse identically to ASCII equivalents -> pinned in Task 1 & Task 6 (`test_fullwidth_and_ocr_noise_receipt`).
-5. **Multi-level pack multiplication + order quantity + decimal weight**: `생수 500ml*6입*2팩 2개` (`pack_count=12, quantity=2, total_units=24, total_base_amount=12000.0 ml`) and `삼겹살 0.65kg 16,250원` (`unit_value=0.65, unit="kg", base_unit="g", total_base_amount=650.0`) -> pinned in Task 3 & Task 5 (`test_nested_pack_and_decimal_weight`).
+- 연속 입력에서 예약한 방향의 정반대는 무시한다.
+- 꼬리 칸이 비면 이동할 수 있다.
+- 만석이면 사과 재추첨 없이 종료한다.
+- 저장소가 막혀도 플레이할 수 있다.
+- 작은 화면과 재시작 연타에서도 보드와 이동 속도를 유지한다.
 
----
+## 파일과 실행 순서
 
-## File Structure
+테스트는 tests 아래에 둔다. 각 단계에서 실패 확인 후 필요한 만큼 구현하고 전체 회귀 검사를 거쳐 정리한다. 7단계는 실제 브라우저로도 점검한다.
 
-- `pyproject.toml`: Minimal pytest config (`pythonpath = ["."]`, `testpaths = ["tests"]`).
-- `mart_receipt_parser/__init__.py`: Public API exports (`parse_receipt`, `parse_line`, `classify_non_food`, `extract_spec`, `extract_promo`, `SpecInfo`, `PromoInfo`, `ReceiptItem`, `ParseResult`).
-- `mart_receipt_parser/models.py`: Frozen dataclasses (`SpecInfo`, `PromoInfo`, `ReceiptItem`, `ParseResult`).
-- `mart_receipt_parser/normalizer.py`: Text normalization, line type classification (`LineKind`), discount subline parsing, prefix stripping.
-- `mart_receipt_parser/promo_parser.py`: `1+1`, `N+M`, `원플러스원`, `5+1입`, `+1증정` extraction and unit math helper.
-- `mart_receipt_parser/spec_parser.py`: Price, order quantity, spec×pack extraction, unit normalization, and base `g`/`ml` conversion.
-- `mart_receipt_parser/classifier.py`: Food-override masking + categorized non-food classifier (`classify_non_food`).
-- `mart_receipt_parser/parser.py`: End-to-end `parse_line` and `parse_receipt` orchestrator.
-- `tests/test_normalizer.py`, `tests/test_promo_parser.py`, `tests/test_spec_parser.py`, `tests/test_classifier.py`, `tests/test_parser.py`: Behavior-focused unit and integration test suites.
+### 1. 엔진 초기화와 이동
 
----
+engine.js · createGame(best=0), start(state), step(state, sample=0) → State
+- [x] tests/engine.test.js에 검사를 추가한다. ready는 그대로, start 후 머리 (10,10)→(11,10), 길이 3, 원본 불변
+- [x] `node --test tests/engine.test.js` 실행 후 새 검사의 실패를 확인한다.
+- [x] 좌표 배열 snake와 apple, direction, queue, status, score, best 필드를 반환한다.
+- [x] `node --test tests/*.test.js`에서 fail 0을 확인한다.
+- [x] 중복을 검토하고 정리 후 재검사한다.
 
-### Task 1: Project Config, Models, and Line Normalizer
+### 2. 연속 입력
 
-**Files:**
-- Create: `pyproject.toml`
-- Create: `mart_receipt_parser/models.py`
-- Create: `mart_receipt_parser/normalizer.py`
-- Test: `tests/test_normalizer.py`
+engine.js · turn(state, direction) → State
+- [x] tests/engine.test.js에 검사를 추가한다. left 무시, up/down/left/down 입력에서 [up,left]만 남고 2틱 뒤 (9,9)
+- [x] `node --test tests/engine.test.js` 실행 후 새 검사의 실패를 확인한다.
+- [x] 마지막 방향과 같은 축은 무시하고 대기 중 유효 입력은 출발시킨다.
+- [x] `node --test tests/*.test.js`에서 fail 0을 확인한다.
+- [x] 중복을 검토하고 정리 후 재검사한다.
 
-**Interfaces:**
-- Consumes: Python stdlib only.
-- Produces:
-  - `models.py`: `SpecInfo`, `PromoInfo`, `ReceiptItem`, `ParseResult`
-  - `normalizer.py`:
-    - `LineKind(Enum)`: `ITEM`, `DISCOUNT_SUBLINE`, `NOISE`
-    - `DiscountSubline(frozen dataclass)`: `amount: int`, `promo: Optional[PromoInfo]`, `raw_line: str`
-    - `normalize_text(text: str) -> str`
-    - `classify_line(line: str, has_prev_item: bool = False) -> LineKind`
-    - `parse_discount_subline(line: str) -> Optional[DiscountSubline]`
-    - `strip_item_prefixes(line: str) -> tuple[str, list[str]]` (returns cleaned line and extracted bracket tags like `["생활"]`)
+### 3. 성장과 배치
 
-- [ ] **Step 1: Write failing tests in `tests/test_normalizer.py`**
+engine.js · step, placeApple(snake, sample) → Point | null
+- [x] tests/engine.test.js에 검사를 추가한다. 사과 (11,10)을 먹으면 [길이,점수,최고] = [4,10,10], 빈칸 첫째와 끝 추첨
+- [x] `node --test tests/engine.test.js` 실행 후 새 검사의 실패를 확인한다.
+- [x] 먹을 때만 꼬리를 유지하고 새 몸을 제외한 좌표에서 추첨한다.
+- [x] `node --test tests/*.test.js`에서 fail 0을 확인한다.
+- [x] 중복을 검토하고 정리 후 재검사한다.
 
-Tests to include:
-- `test_normalize_text_converts_fullwidth_and_symbols`: `"５００ｍｌ×２０　１＋１　￦5,980"` -> `"500ml*20 1+1 5,980"` (or `￦` stripped/normalized consistently; let's normalize `￦`/`₩` to `₩` and fullwidth digits/latin/operators to ASCII, `×`/`✕`/`Ｘ` to `*` when between/near tokens or normalize `×` -> `*`).
-- `test_classify_line_identifies_receipt_noise`: headers (`[이마트 성수점]`, `사업자등록번호: 123-45-67890`), table headers (`상품명 단가 수량 금액`), separators (`--------`), totals/tax/payment (`합계 42,800`, `부가세 3,200`, `신용카드 42,800`, `배송비 3,000원`), barcodes (`8801043014830`), legends (`* 면세상품`) all return `LineKind.NOISE`.
-- `test_classify_line_keeps_bag_items_as_item`: `"종량제봉투 20L 1개 560원"` and `"재사용봉투 1 100"` return `LineKind.ITEM`.
-- `test_classify_line_detects_discount_subline_only_after_item`: `"  1+1 행사할인   -1,700"` returns `LineKind.DISCOUNT_SUBLINE` when `has_prev_item=True`, and `LineKind.NOISE` when `has_prev_item=False`; `"총 할인금액 -5,000"` returns `LineKind.NOISE` even when `has_prev_item=True`.
-- `test_strip_item_prefixes_removes_index_and_delivery_tags`: `"001 * [냉장] [로켓프레시] 서울우유 1000ml"` -> `("서울우유 1000ml", [])`, while `"[생활] 크리넥스 화장지"` -> `("크리넥스 화장지", ["생활"])`.
+### 4. 충돌과 종료
 
-- [ ] **Step 2: Run test to verify it fails**
+engine.js · step, turn
+- [x] tests/engine.test.js에 검사를 추가한다. 네 벽과 몸통은 over, 종료 후 고정, 꼬리 끝 진입은 running
+- [x] `node --test tests/engine.test.js` 실행 후 새 검사의 실패를 확인한다.
+- [x] 성장 여부에 따라 남을 몸통으로 충돌 검사한다.
+- [x] `node --test tests/*.test.js`에서 fail 0을 확인한다.
+- [x] 중복을 검토하고 정리 후 재검사한다.
 
-Run: `pytest tests/test_normalizer.py -v`
-Expected: FAIL (`ModuleNotFoundError: No module named 'mart_receipt_parser'`)
+### 5. 완주와 재시작
 
-- [ ] **Step 3: Implement `pyproject.toml`, `mart_receipt_parser/models.py`, and `mart_receipt_parser/normalizer.py`**
+engine.js · step, createGame(best)
+- [x] tests/engine.test.js에 검사를 추가한다. 마지막 한 칸에서 clear, 3970점, 사과 null, 새 판 [점수,큐,최고] = [0,[],3970]
+- [x] `node --test tests/engine.test.js` 실행 후 새 검사의 실패를 확인한다.
+- [x] 빈칸이 없으면 clear로 바꾼다.
+- [x] `node --test tests/*.test.js`에서 fail 0을 확인한다.
+- [x] 중복을 검토하고 정리 후 재검사한다.
 
-Implement frozen dataclasses in `models.py` matching Spec Section 5.1, and normalization + line classification + prefix stripping in `normalizer.py` matching Spec Section 5.2.
+### 6. 입력과 영속성
 
-- [ ] **Step 4: Run tests to verify they pass**
+controls.js · directionFor(key), readBest(storage), saveBest(storage, best)
+- [x] tests/controls.test.js에 검사를 추가한다. 대소문자 WASD와 네 화살표 일치, 손상 값과 예외는 0, 저장 후 복원
+- [x] `node --test tests/controls.test.js` 실행 후 새 검사의 실패를 확인한다.
+- [x] 키 매핑과 안전한 읽기·쓰기를 분리하고 메모리 최고는 엔진이 유지한다.
+- [x] `node --test tests/*.test.js`에서 fail 0을 확인한다.
+- [x] 중복을 검토하고 정리 후 재검사한다.
 
-Run: `pytest tests/test_normalizer.py -v`
-Expected: All tests in `tests/test_normalizer.py` PASS.
+### 7. 화면과 실행
 
----
+index.html, style.css, view.js, game.js · draw(canvas, state), 브라우저 이벤트 → 엔진 호출
+- [x] tests/browser.test.js에 검사를 추가한다. 좁은 화면에서 가로 넘침 없음, 시작 전 정지, 150ms 틱, 종료·재시작, 재시작 연타에도 한 타이머
+- [x] `node --test tests/browser.test.js` 실행 후 새 검사의 실패를 확인한다.
+- [x] 고해상도 Canvas와 DOM 점수·버튼을 연결한다.
+- [x] `node --test tests/*.test.js`에서 fail 0을 확인한다.
+- [x] 중복을 검토하고 정리 후 재검사한다.
 
-### Task 2: Promotion Extractor (`1+1`, `N+M`, `5+1입`, `증정`)
+### 8. 보존
+- [x] node --check 및 정적 서버 HTTP 응답을 확인한다.
+- [x] notes.md에 측정값과 테스트 기록을 정리한다.
+- [x] r1-snapshot에 복사 후 파일 해시, 테스트와 독립 경로를 검증한다.
 
-**Files:**
-- Create: `mart_receipt_parser/promo_parser.py`
-- Test: `tests/test_promo_parser.py`
+## 2라운드 Implementation Plan
 
-**Interfaces:**
-- Consumes: `PromoInfo` from `mart_receipt_parser.models`
-- Produces:
-  - `extract_promo(text: str) -> tuple[Optional[PromoInfo], str]`
-  - `compute_unit_breakdown(pack_count: int, quantity: int, promo: Optional[PromoInfo]) -> tuple[int, int, int]` (returns `(paid_units, free_units, total_units)`)
+**목표** — [설계안](design.md)의 추가 규칙을 기존 순수 엔진과 Canvas에 통합한다. R1 테스트 파일 4개와 스냅샷을 그대로 유지한다.
 
-- [ ] **Step 1: Write failing tests in `tests/test_promo_parser.py`**
+**공통 조건** — 20×20, 입력 두 개까지, 150/300ms, 게임 시간 기준 5초, 정지 중 방향키 무시, 최고점 보존. 구현은 별도 의존성 없이 이 폴더에서 직접 수행한다.
 
-Tests to include:
-- `test_extract_line_n_plus_m_promos`: `"[1+1] 바나나맛우유 240ml"`, `"코카콜라 500ml 2+1"`, `"원플러스원 삼각김밥"`, `"투플러스원 컵라면"` -> `PromoInfo(kind="n_plus_m", buy=1/2, free=1, label="1+1"/"2+1", scope="line")` with promo token removed from remaining text.
-- `test_extract_pack_scoped_promo`: `"농심 신라면 120g (5+1입)"`, `"초코파이 12+2개"` -> `PromoInfo(kind="n_plus_m", buy=5/12, free=1/2, label="5+1"/"12+2", scope="pack")`.
-- `test_extract_bonus_gift_promo`: `"참치캔 100g +1증정"` -> `PromoInfo(kind="bonus", buy=1, free=1, label="+1증정", scope="line")`; `"삼푸 500ml (증정)"` -> `PromoInfo(kind="bonus", buy=1, free=0, label="증정", scope="line")`.
-- `test_ignores_non_promo_plus_expressions`: `"비타민B1+B2 60정"`, `"오메가3+루테인"`, `"1등급 계란 30구"`, `"A+ 한우"` -> `(None, unchanged_text)`.
-- `test_compute_unit_breakdown_across_scopes`: verifies `(paid_units, free_units, total_units)` for no promo, `scope="line"` (`1+1` × qty 1 = `(1,1,2)`; `1+1` × pack 6 × qty 1 = `(6,6,12)`), `scope="pack"` (`5+1입`, pack_count=6, qty=2 -> `(10,2,12)`), and `scope="discount_line"` (POS qty=2, `1+1` -> `(1,1,2)`; qty=4 -> `(2,2,4)`).
+**검토 대상** — 반대편 몸통, 성장하는 꼬리, 마지막 빈칸, 동시 만료와 이동, 정지 중 재시작을 각각 아래 검사에 반영한다.
 
-- [ ] **Step 2: Run test to verify it fails**
+각 기능마다 tests/round2.test.js에서 먼저 실패를 확인하고 engine.js를 변경한다. 실패 확인은 `node --test tests/round2.test.js`, 엔진 회귀 확인은 `node --test tests/engine.test.js tests/controls.test.js tests/round2.test.js`를 쓴다. 화면 연결 후 기존·신규 브라우저 검사도 함께 실행한다.
 
-Run: `pytest tests/test_promo_parser.py -v`
-Expected: FAIL (`ModuleNotFoundError: No module named 'mart_receipt_parser.promo_parser'`)
+### R2.1 포털
 
-- [ ] **Step 3: Implement `mart_receipt_parser/promo_parser.py`**
+- [x] 네 방향 경계에서 반대편, OFF에서 종료, 출구의 몸통은 충돌하고 빠지는 꼬리는 통과 검사를 작성한다.
+- [x] 미구현 동작이 실패하는지 확인한다.
+- [x] togglePortal(state), step(state, sample)에 동작을 구현한다.
+- [x] 통과 후 중복을 검토하고 회귀 검사를 실행한다.
 
-Implement `extract_promo` and `compute_unit_breakdown` per Spec Section 5.3.
+### R2.2 특수 사과
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] 일반→황금→독→감속 순환과 5,000ms 초기화, 황금 +30과 두 틱 성장, 독 0점 하한과 결과 길이 1 종료, 감속 +10과 시간 갱신 검사를 작성한다.
+- [x] 미구현 동작이 실패하는지 확인한다.
+- [x] step, placeApple에 동작을 구현한다.
+- [x] 통과 후 중복을 검토하고 회귀 검사를 실행한다.
 
-Run: `pytest tests/test_promo_parser.py -v`
-Expected: PASS.
+### R2.3 게임 시계
 
----
+- [x] 149+1ms 및 감속 299+1ms에 전진, 감속 해제 시 나머지 거리 보존, 황금 4,999+1ms 만료 후 이동 검사를 작성한다.
+- [x] 미구현 동작이 실패하는지 확인한다.
+- [x] advance(state, ms, sample), interval(state)에 동작을 구현한다.
+- [x] 통과 후 중복을 검토하고 회귀 검사를 실행한다.
 
-### Task 3: Spec × Pack Count, Price & Order Quantity Extractor
+### R2.4 정지 및 재시작
 
-**Files:**
-- Create: `mart_receipt_parser/spec_parser.py`
-- Test: `tests/test_spec_parser.py`
+- [x] 정지 중 두 타이머와 큐 보존, 재개 후 위→왼쪽을 두 틱에 반영, 정지·종료에서 재시작 후 최고점과 포털만 유지 검사를 작성한다.
+- [x] 미구현 동작이 실패하는지 확인한다.
+- [x] togglePause(state), restart(state), turn에 동작을 구현한다.
+- [x] 통과 후 중복을 검토하고 회귀 검사를 실행한다.
 
-**Interfaces:**
-- Consumes: `SpecInfo` from `mart_receipt_parser.models`
-- Produces:
-  - `PriceQtyInfo(frozen dataclass)`: `unit_price: Optional[int]`, `quantity: int`, `total_price: Optional[int]`, `remaining: str`
-  - `extract_price_and_qty(text: str) -> PriceQtyInfo`
-  - `extract_spec(text: str) -> tuple[Optional[SpecInfo], str]`
+### R2.5 브라우저
 
-- [ ] **Step 1: Write failing tests in `tests/test_spec_parser.py`**
+- [x] Edge에서 포털 전환과 통과, Space/P, 정지 중 방향 무시, 재개와 재시작, 사과 종류·남은 시간 표시 검사를 작성한다.
+- [x] 미구현 동작이 실패하는지 확인한다.
+- [x] index.html, game.js, view.js, style.css, tests/round2-browser.test.js, tests/round2.html에 동작을 구현한다.
+- [x] 통과 후 중복을 검토하고 회귀 검사를 실행한다.
 
-Tests to include:
-- `test_extract_tabular_price_qty`: `"신라면 120g*5봉   4,500   2   9,000"` -> `unit_price=4500, quantity=2, total_price=9000, remaining="신라면 120g*5봉"`.
-- `test_extract_inline_price_and_qty_formats`: slash (`"서울우유 1000ml / 2개 / 5,980원"`), comma (`"삼다수 2L*6입, 2개, 13,000원"`), label (`"햇반 210g*12개 (수량: 2) 25,800원"`), trailing qty+price (`"다우니 1L 2개 15,800원"`), implicit qty=1 (`"삼겹살 600g 15,800원"`).
-- `test_extract_spec_with_pack_multiplier`: `"제주삼다수 500ml*20"` -> `SpecInfo(unit_value=500.0, unit="ml", pack_count=20, base_unit="ml", unit_base_amount=500.0)`; `"코카콜라 355ml x 24캔"`, `"서울우유 1L(2입)"`, `"신라면 120g 5봉"`, `"물티슈 100매*10팩"`.
-- `test_nested_pack_and_decimal_weight` *(Review Focus #5)*: `"생수 500ml*6입*2팩"` -> `unit_value=500.0, unit="ml", pack_count=12`; `"삼겹살 0.65kg"` -> `unit_value=0.65, unit="kg", pack_count=1, base_unit="g", unit_base_amount=650.0`; `"한우 등심 1근"` -> `unit_value=1.0, unit="근", base_unit="g", unit_base_amount=600.0`.
-- `test_preserves_numbers_embedded_in_product_names` *(Review Focus #3)*: `"오뚜기 3분 카레 200g 2개 3,600원"` keeps `"오뚜기 3분 카레"`, `"롯데 2% 부족할때 500ml 1,500원"` keeps `"롯데 2% 부족할때"`, `"크리넥스 3겹 데코 화장지 30롤 18,900원"` keeps `"크리넥스 3겹 데코 화장지"`, `"1등급 계란 30구 1판 7,980원"` keeps `"1등급 계란"`.
+### R2.6 검증 및 기록
 
-- [ ] **Step 2: Run test to verify it fails**
-
-Run: `pytest tests/test_spec_parser.py -v`
-Expected: FAIL (`ModuleNotFoundError`)
-
-- [ ] **Step 3: Implement `mart_receipt_parser/spec_parser.py`**
-
-Implement tabular & inline price/qty extraction and unit/pack extraction with base metric normalization per Spec Section 5.4.
-
-- [ ] **Step 4: Run tests to verify they pass**
-
-Run: `pytest tests/test_spec_parser.py -v`
-Expected: PASS.
-
----
-
-### Task 4: Non-Food Classifier with Compound & Brand Disambiguation
-
-**Files:**
-- Create: `mart_receipt_parser/classifier.py`
-- Test: `tests/test_classifier.py`
-
-**Interfaces:**
-- Consumes: Python stdlib only.
-- Produces:
-  - `classify_non_food(name: str, tags: Optional[list[str]] = None) -> tuple[bool, Optional[str]]`
-
-- [ ] **Step 1: Write failing tests in `tests/test_classifier.py`**
-
-Tests to include:
-- `test_classifies_all_non_food_categories`: verifies representative items across all 7 categories (`household` 화장지/물티슈/키친타올/칫솔/치약/지퍼백/크린랩, `cleaning` 주방세제/섬유유연제/락스/과탄산소다, `personal_care` 샴푸/바디워시/핸드크림/선크림, `kitchenware` 프라이팬/밀폐용기/텀블러, `stationery_electronics` 건전지/멀티탭/볼펜/딱풀, `pet` 강아지 사료/고양이 츄르/배변패드, `bag_packaging` 종량제봉투/재사용봉투/쇼핑백).
-- `test_explicit_non_food_tags_override`: `classify_non_food("프리미엄 세트", tags=["생활"])` -> `(True, "household")`; `classify_non_food("신상품", tags=["비식품"])` -> `(True, "household")`.
-- `test_food_compound_and_brand_overrides` *(Review Focus #2)*: `풀무원 국산콩 두부`, `매일 생크림`, `휘핑크림`, `하겐다즈 아이스크림`, `필라델피아 크림치즈`, `단팥 크림빵`, `농심 멸치칼국수`, `육개장 컵라면`, `오뚜기 컵밥`, `솜사탕`, `치킨랩`, `크랩 맛살`, `식용 베이킹소다`, `비비고 물만두`, `배즙`, `치즈볼` -> all `(False, None)`.
-- `test_mixed_override_and_real_non_food_still_detected`: `"크림치즈 증정 키친타올"` -> `(True, "household")` (masking food token does not hide real non-food keyword).
-
-- [ ] **Step 2: Run test to verify it fails**
-
-Run: `pytest tests/test_classifier.py -v`
-Expected: FAIL (`ModuleNotFoundError`)
-
-- [ ] **Step 3: Implement `mart_receipt_parser/classifier.py`**
-
-Implement explicit tag check, food-override masking, and categorized non-food lexicon matching per Spec Section 5.5.
-
-- [ ] **Step 4: Run tests to verify they pass**
-
-Run: `pytest tests/test_classifier.py -v`
-Expected: PASS.
-
----
-
-### Task 5: Unified Parser Orchestration & Public API
-
-**Files:**
-- Create: `mart_receipt_parser/parser.py`
-- Create: `mart_receipt_parser/__init__.py`
-- Test: `tests/test_parser.py`
-
-**Interfaces:**
-- Consumes: `models`, `normalizer`, `promo_parser`, `spec_parser`, `classifier`
-- Produces:
-  - `parse_line(line: str) -> Optional[ReceiptItem]`
-  - `parse_receipt(text: str) -> ParseResult`
-  - Public exports in `mart_receipt_parser/__init__.py`
-
-- [ ] **Step 1: Write failing tests in `tests/test_parser.py`**
-
-Tests to include:
-- `test_parse_line_basic_food_with_spec_pack`: `"제주삼다수 500ml*20 2개 16,800원"` -> `name="제주삼다수"`, `spec.unit_value=500.0`, `spec.unit="ml"`, `spec.pack_count=20`, `quantity=2`, `total_units=40`, `total_base_amount=20000.0`, `base_unit="ml"`, `total_price=16800`, `is_non_food=False`.
-- `test_parse_line_online_1_plus_1`: `"[1+1] 빙그레 바나나맛우유 240ml 1개 1,700원"` -> `promo.label="1+1"`, `promo.scope="line"`, `paid_units=1`, `free_units=1`, `total_units=2`, `total_base_amount=480.0`, `base_unit="ml"`.
-- `test_parse_line_pack_5_plus_1`: `"농심 신라면 120g (5+1입) 2개 9,000원"` -> `spec.pack_count=6`, `promo.label="5+1"`, `promo.scope="pack"`, `paid_units=10`, `free_units=2`, `total_units=12`, `total_base_amount=1440.0`, `base_unit="g"`.
-- `test_pos_discount_subline_prevents_double_counting` *(Review Focus #1)*:
-  - Case A: `"빙그레 바나나맛우유 240ml   1,700   2   3,400\n  1+1 행사할인   -1,700"` -> 1 item, `quantity=2`, `paid_units=1`, `free_units=1`, `total_units=2`, `discount_amount=1700`, `total_price=1700`, `total_base_amount=480.0`.
-  - Case B: `"[1+1] 빙그레 바나나맛우유 240ml   1,700   2   3,400\n  1+1 행사할인   -1,700"` -> same `total_units=2` (no double counting to 4!).
-- `test_parse_line_returns_none_for_noise`: `"합계 42,800"` and `""` return `None`.
-- `test_parse_receipt_empty_or_noise_only`: returns `ParseResult(items=[], skipped_lines=[...], food_items=[], non_food_items=[])`.
-
-- [ ] **Step 2: Run test to verify it fails**
-
-Run: `pytest tests/test_parser.py -v`
-Expected: FAIL (`ModuleNotFoundError` / `ImportError`)
-
-- [ ] **Step 3: Implement `mart_receipt_parser/parser.py` and `mart_receipt_parser/__init__.py`**
-
-Wire the 5 stages cleanly: normalize -> classify -> strip prefixes -> extract price/qty -> extract promo -> extract spec (merging pack-scoped promo into `pack_count`) -> clean product name -> classify non-food -> compute unit & metric totals -> attach POS discount sub-lines in `parse_receipt`.
-
-- [ ] **Step 4: Run full test suite to verify it passes**
-
-Run: `pytest -v`
-Expected: All tests across all files PASS.
-
----
-
-### Task 6: Real-World Multi-Format Korean Receipt Integration Tests & Refactoring
-
-**Files:**
-- Modify: `tests/test_parser.py`
-- Modify (if needed): `mart_receipt_parser/*.py`
-
-**Interfaces:**
-- Consumes: `mart_receipt_parser.parse_receipt`
-
-- [ ] **Step 1: Add realistic end-to-end integration tests in `tests/test_parser.py`**
-
-Tests to include:
-- `test_emart_pos_receipt_end_to_end`: Multi-line 이마트 영수증 with header, business number, date, table header, numbered items, tax markers (`*`), barcodes, POS `1+1 행사할인` subline, `5+1입` ramen pack, `풀무원 두부`, `크리넥스 3겹 화장지 30롤`, `종량제봉투 20L`, VAT/totals/credit card footer -> asserts exact item count, food vs non-food split, total units, discounts, and prices.
-- `test_coupang_kurly_online_order_history`: Online order list with `[새벽배송]`, `[냉장]`, `[1+1]`, slash/comma delimiters, decimal meat weight `0.65kg`, nested `500ml*6입*2팩 2개`, `다우니 섬유유연제`, `배송비 3,000원` skipped -> asserts exact fields.
-- `test_convenience_store_2_plus_1_receipt`: CU/GS25 style receipt with `2+1` POS discount subline (`qty=3`, `-1,800`) and inline `원플러스원` item.
-- `test_fullwidth_and_ocr_noise_receipt` *(Review Focus #4)*: Full-width characters `５００ｍｌ×２０`, `１＋１`, `￦12,900`, `\r\n`, tabs, and malformed gibberish lines cleanly handled without exceptions.
-
-- [ ] **Step 2: Run full test suite to check for any failures (RED if any gap found)**
-
-Run: `pytest -v`
-Observe any failures on real-world integration cases.
-
-- [ ] **Step 3: Fix any discovered gaps cleanly & refactor if duplication exists**
-
-Keep all functions concise and clean without adding speculative features.
-
-- [ ] **Step 4: Run full verification (`pytest -v`)**
-
-Run: `pytest -v`
-Expected: 100% PASS, 0 warnings, exit code 0.
-
----
-
-## Plan Self-Review
-
-1. **Spec coverage**: Every section of `docs/design.md` (5.1 Models, 5.2 Normalizer, 5.3 Promo, 5.4 Spec/Price/Qty, 5.5 Non-food Classifier, 6 Builder Check decisions) maps 1:1 to Tasks 1–6.
-2. **Step scan**: Every step names exact files, public signatures, test names, assertions, and verification commands.
-3. **Type consistency**: `SpecInfo`, `PromoInfo`, `ReceiptItem`, `ParseResult`, `LineKind`, `DiscountSubline`, `PriceQtyInfo`, `extract_promo`, `extract_spec`, `classify_non_food`, `parse_line`, `parse_receipt` match across every task's `Interfaces` block.
-4. **Review Focus**: All 5 high-risk failure modes are listed at top and explicitly pinned to named tests in Tasks 1, 3, 4, 5, and 6.
-5. **Proportion**: Plan stays concise and specification-driven without pre-writing implementation bodies.
+- [x] `node --test tests/*.test.js`에서 실패와 건너뜀 0개를 확인한다.
+- [x] JS 구문, 정적 HTTP 응답, R1 테스트 및 스냅샷 해시를 확인한다.
+- [x] notes.md에 시각·질문·답변·사이클·변경 파일 지표를 기록한다.

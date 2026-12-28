@@ -1,0 +1,72 @@
+<!doctype html>
+<meta charset="utf-8">
+<output>waiting</output>
+<iframe width="390" height="760" src="/index.html"></iframe>
+<script>
+const result = document.querySelector('output');
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+function check(condition, message) {
+  if (!condition) throw new Error(message);
+}
+window.onload = async () => {
+  try {
+    const win = frames[0];
+    const doc = win.document;
+    const get = id => doc.getElementById(id);
+    const key = (key, repeat = false) =>
+      win.dispatchEvent(new KeyboardEvent('keydown', { key, repeat }));
+    const status = () => doc.body.dataset.status;
+    const canvas = get('board');
+    const mint = (x, y) => {
+      const unit = canvas.width / 20;
+      const [r,g,b,alpha] = canvas.getContext('2d').getImageData(
+        (x + 0.5) * unit, (y + 0.5) * unit, 1, 1).data;
+      return alpha > 240 && g > 170 && b > 80 && r < 180;
+    };
+    check(get('portal')?.getAttribute('aria-pressed') === 'false', 'missing portal toggle');
+    get('portal').click();
+    check(get('portal').getAttribute('aria-pressed') === 'true', 'portal not enabled');
+    get('action').click();
+    await wait(1550);
+    check(status() === 'running' && mint(0,10), 'wrap failed');
+    key(' ');
+    key(' ', true);
+    key('s');
+    await wait(500);
+    check(status() === 'paused' && mint(0,10), 'space or repeat failed');
+    key('P');
+    await wait(155);
+    check(mint(1,10), 'paused input leaked');
+    key('ArrowUp');
+    key('a');
+    await wait(300);
+    check(mint(0,9), 'two buffered turns failed');
+    get('action').click();
+    await wait(800);
+    key('w');
+    await wait(600);
+    key('p');
+    const frozen = get('effects').textContent;
+    check(status() === 'paused' && /Gold/i.test(frozen) && /4\.\d|5\.0/.test(frozen),
+          'missing gold countdown: ' + frozen);
+    await wait(5100);
+    check(get('effects').textContent === frozen, 'paused countdown changed');
+    get('action').click();
+    check(status() === 'running' && Number(get('score').textContent) === 0, 'reset');
+    check(!/Gold/i.test(get('effects').textContent), 'gold survived restart');
+    check(get('portal').getAttribute('aria-pressed') === 'true', 'portal lost');
+    get('portal').click();
+    check(get('portal').getAttribute('aria-pressed') === 'false', 'toggle off');
+    check(doc.documentElement.scrollWidth <= 390, 'horizontal overflow');
+    const colors = new Set();
+    for (const kind of ['normal','gold','poison','slow']) {
+      win.draw(canvas, { snake: [], kind, apple: [4,4] });
+      const point = canvas.width * 4.5 / 20;
+      const pixel = canvas.getContext('2d').getImageData(point, point, 1, 1).data;
+      colors.add(pixel.slice(0, 3).join(','));
+    }
+    check(colors.size === 4, 'apple colors indistinguishable');
+    result.textContent = 'PASS';
+  } catch (e) { result.textContent = e.message; }
+};
+</script>

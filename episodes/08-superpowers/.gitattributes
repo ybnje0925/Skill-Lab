@@ -1,0 +1,3 @@
+# The published SHA-256 manifest covers exact bytes, including mixed line endings.
+a-no-skill/** -text
+b-superpowers/** -text
