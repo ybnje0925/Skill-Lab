@@ -1,0 +1,12 @@
+# Private raw voice recordings (never deploy to Vercel)
+**/voice_private/
+
+# Local working / preview scratch artifacts
+**/_work/
+tmp/
+temp/
+.cache/
+__pycache__/
+*.py[cod]
+.env
+.env.*

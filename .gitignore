@@ -19,9 +19,13 @@ __pycache__/
 tmp/
 temp/
 .cache/
+**/_work/
 *.log
 *.tmp
 *.bak
+
+# Private raw voice recordings (never commit or deploy)
+**/voice_private/
 
 # OS artifacts
 .DS_Store

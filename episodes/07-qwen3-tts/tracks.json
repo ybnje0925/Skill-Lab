@@ -1,0 +1,36 @@
+{
+  "episode": "EP.07",
+  "title": "Qwen3-TTS 내 목소리 클론",
+  "reference_prompt_recommended": "안녕하세요, 용쨔입니다. 오늘은 주말에 다녀온 곳 이야기를 천천히 정리해 보려고 합니다. 편하게 들어주세요.",
+  "loudness_target": {
+    "integrated_lufs": -14.0,
+    "true_peak_dbtp": -1.0,
+    "lra": 11.0
+  },
+  "tracks": [
+    {
+      "id": "track1",
+      "label": "트랙 1",
+      "category": "블로그·클립 구어체",
+      "target_duration_sec": 20,
+      "focus": "일상 후기 말투의 자연스러운 호흡, 어미 억양, 말속도 재현력",
+      "text": "안녕하세요, 용쨔입니다. 주말에 아이랑 동네 카페에 다녀왔습니다. 좌석 간격이 넉넉해서 유모차를 끌고 가기 편하더라고요. 아메리카노도 괜찮았고 구운 식빵이 바삭해서 좋았어요. 주차장도 바로 옆이라 다음에 또 들러 보려고 합니다.",
+      "files": {
+        "edge": "media/track1-edge.mp3",
+        "qwen3": "media/track1-qwen3.mp3"
+      }
+    },
+    {
+      "id": "track2",
+      "label": "트랙 2",
+      "category": "정보·설명체",
+      "target_duration_sec": 20,
+      "focus": "AI·Qwen3·1.7B·7초 등 한영·숫자 혼용 발음과 또렷한 정보 전달력",
+      "text": "이번 7화에서는 AI 모델 Qwen3 1.7B에 7초짜리 내 목소리를 넣어 복제해 봅니다. 기본 Edge TTS와 같은 대본을 나란히 재생하고 블라인드 테스트로 차이도 확인하는데요. 이렇게 정리한 스킬은 블로그 클립이나 유튜브 내레이션에도 그대로 쓸 수 있습니다.",
+      "files": {
+        "edge": "media/track2-edge.mp3",
+        "qwen3": "media/track2-qwen3.mp3"
+      }
+    }
+  ]
+}

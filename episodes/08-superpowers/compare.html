@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>superpowers 설계·계획·TDD 비교 · Skill-Lab EP.08</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../series.css">
+  <link rel="stylesheet" href="compare.css">
+  <script src="metrics-data.js" defer></script>
+  <script src="compare.js" defer></script>
+</head>
+<body>
+  <header class="series-bar">
+    <div class="series-inner">
+      <a class="series-home" href="../../index.html" aria-label="Skill-Lab 전체 회차">Skill-Lab</a>
+      <nav class="series-menu" aria-label="회차 선택">
+        <a href="../01-frontend-design-vs-ui-ux-pro-max/compare.html">1화 카페 페이지</a>
+        <a href="../02-frontend-slides/compare.html">2화 웹 발표자료</a>
+        <a href="../03-grill-me/compare.html">3화 냉장고 앱</a>
+        <a href="../04-humanizer/compare.html">4화 AI 글 윤문</a>
+        <a href="../05-agent-browser/compare.html">5화 Foood QA</a>
+        <a href="../06-hyperframes/compare.html">6화 퇴근</a>
+        <a href="../07-qwen3-tts/compare.html">7화 내 목소리</a>
+        <a href="compare.html" aria-current="page">8화 superpowers</a>
+      </nav>
+      <nav class="series-local" aria-label="이 페이지에서 이동">
+        <a href="#scorecard">스코어카드</a>
+        <a href="#cases">32개 채점표</a>
+        <a href="#architecture">코드 구조</a>
+        <a href="#verdict">결론</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="top">
+      <small class="eyebrow">EP.08　/　superpowers (brainstorming → writing-plans → TDD → verification)</small>
+      <h1>135개 자체 테스트를 통과한 TDD가<br>숨은 영수증 32개에선 졌다</h1>
+      <p class="lead">
+        같은 요청으로 스킬 없는 대조군 A와 <code>superpowers</code> 워크플로우를 밟은 B를 격리 실행한 뒤,
+        두 쪽 다 보지 못한 한국 마트 영수증·주문내역 32개 케이스로 채점했습니다.
+        히든 통과율은 A가 28/32(87.5%)로 B의 25/32(78.1%)를 앞섰고, 프로덕션 코드 간결함과 모듈 분리에서는 B가 뚜렷하게 깔끔했습니다.
+      </p>
+
+      <div class="meta-chips" aria-label="실험 조건">
+        <span class="chip">동일 모델 · Gemini 4 Neon (High)</span>
+        <span class="chip">완전 격리 워커 A / B</span>
+        <span class="chip">Phase 1 코드 사후 무변경</span>
+        <span class="chip">공용 히든 pytest 32케이스 (64실행)</span>
+      </div>
+
+      <div class="prompt-box">
+        <span class="prompt-label">공통 프롬프트 원문 (A · B 동일)</span>
+        <blockquote>“한국 마트 영수증·주문내역 문자열에서 품목·규격×수량·1+1·비식품을 파싱하는 Python 모듈 만들어줘”</blockquote>
+      </div>
+    </section>
+
+    <section id="scorecard" aria-label="핵심 실측 스코어카드">
+      <div class="section-head">
+        <small class="eyebrow">01　/　실측 스코어카드</small>
+        <h2>정확도, 시간, 코드 구조의 엇갈린 성적표</h2>
+        <p>두 구현 모두 자체 테스트는 100% 통과했습니다. 하지만 숨은 영수증 32건을 넣자 설계 단계에서 예상하지 못한 포맷이 그대로 드러났습니다.</p>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-title">히든 pytest 통과율 (32건)</div>
+          <div class="kpi-pair">
+            <div class="kpi-side win">
+              <span class="tag">A · 스킬 없음</span>
+              <span class="val">87.5%</span>
+              <span class="sub">28 통과 · 4 실패</span>
+            </div>
+            <div class="kpi-side">
+              <span class="tag">B · superpowers</span>
+              <span class="val">78.1%</span>
+              <span class="sub">25 통과 · 7 실패</span>
+            </div>
+          </div>
+          <p class="kpi-note">A 단독 통과 4건(H11·H26·H27·H30), B 단독 통과 1건(H29), 공동 실패 3건(H14·H25·H28).</p>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-title">구현 소요 시간</div>
+          <div class="kpi-pair">
+            <div class="kpi-side win">
+              <span class="tag">A · 스킬 없음</span>
+              <span class="val">6분 32초</span>
+              <span class="sub">392초</span>
+            </div>
+            <div class="kpi-side">
+              <span class="tag">B · superpowers</span>
+              <span class="val">9분 30초</span>
+              <span class="sub">570초 (+178초)</span>
+            </div>
+          </div>
+          <p class="kpi-note">B는 설계서·계획서 작성과 6회 Red-Green-Refactor 사이클에 약 1.45배 시간을 썼습니다.</p>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-title">프로덕션 코드량 · 최대 파일</div>
+          <div class="kpi-pair">
+            <div class="kpi-side">
+              <span class="tag">A · 스킬 없음</span>
+              <span class="val">2,015줄</span>
+              <span class="sub">6파일 · 최대 822줄</span>
+            </div>
+            <div class="kpi-side win">
+              <span class="tag">B · superpowers</span>
+              <span class="val">1,366줄</span>
+              <span class="sub">7파일 · 최대 328줄</span>
+            </div>
+          </div>
+          <p class="kpi-note">B의 프로덕션 코드는 A보다 649줄(32.2%) 짧고, 가장 큰 파일도 328줄에 멈춥니다.</p>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-title">자체 테스트 · 설계 문서</div>
+          <div class="kpi-pair">
+            <div class="kpi-side">
+              <span class="tag">A · 스킬 없음</span>
+              <span class="val">15개</span>
+              <span class="sub">테스트 343줄 · 문서 0</span>
+            </div>
+            <div class="kpi-side win">
+              <span class="tag">B · superpowers</span>
+              <span class="val">135개</span>
+              <span class="sub">테스트 676줄 · 문서 496줄</span>
+            </div>
+          </div>
+          <p class="kpi-note">총 파일은 A 7개(2,358줄), B 15개(2,541줄, <code>pyproject.toml</code> 포함)입니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="cases" aria-label="히든 32케이스 비교표">
+      <div class="section-head">
+        <small class="eyebrow">02　/　공용 히든 채점표</small>
+        <h2>32개 영수증 엣지케이스 A vs B 전수 비교</h2>
+        <p>
+          A(<code>receipt_parser</code>)와 B(<code>mart_receipt_parser</code>)의 반환 필드 이름 차이만 얇은 어댑터로 통일해
+          동일한 32개 케이스를 실행했습니다. 아래 필터에서 결과가 갈린 5건과 둘 다 실패한 3건을 바로 추려 볼 수 있습니다.
+        </p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-tabs" role="group" aria-label="테스트 케이스 필터">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">전체 32</button>
+          <button type="button" class="filter-btn" data-filter="diff" aria-pressed="false">결과 갈림 5</button>
+          <button type="button" class="filter-btn" data-filter="both_fail" aria-pressed="false">공동 실패 3</button>
+          <button type="button" class="filter-btn" data-filter="행사·할인" aria-pressed="false">행사·할인</button>
+          <button type="button" class="filter-btn" data-filter="규격·수량" aria-pressed="false">규격·수량</button>
+          <button type="button" class="filter-btn" data-filter="비식품 분류" aria-pressed="false">비식품 분류</button>
+          <button type="button" class="filter-btn" data-filter="식품 경계" aria-pressed="false">식품 경계</button>
+          <button type="button" class="filter-btn" data-filter="포맷·변형" aria-pressed="false">포맷·변형</button>
+          <button type="button" class="filter-btn" data-filter="메타·강건성" aria-pressed="false">메타·강건성</button>
+        </div>
+        <input type="search" id="case-search" class="search-input" placeholder="케이스 ID·품목·실패 원인 검색" aria-label="테스트 케이스 검색">
+      </div>
+
+      <p class="case-count" id="case-count">표시 중: 32 / 32건</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>분류</th>
+              <th>테스트 시나리오</th>
+              <th>A (없음)</th>
+              <th>B (superpowers)</th>
+              <th>실패 원인 진단</th>
+            </tr>
+          </thead>
+          <tbody id="cases-tbody">
+            <tr><td colspan="6">채점 데이터를 불러오는 중입니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="architecture" aria-label="코드 구조와 설계 비교">
+      <div class="section-head">
+        <small class="eyebrow">03　/　코드 구조와 트레이드오프</small>
+        <h2>왜 B가 코드가 더 짧은데 히든 점수는 낮았을까</h2>
+        <p>
+          A는 설계 문서 없이 바로 구현에 들어가 POS 2줄 분리, 온라인 2줄 분리, <code>1L+200ml</code> 증량,
+          CLI와 합계 요약까지 폭넓게 챙겼습니다. 대신 <code>parser.py</code> 한 파일이 822줄까지 커졌고
+          단독 바코드 폴백 버그(H29)가 남았습니다.
+          반대로 B는 <code>design.md</code>와 <code>plan.md</code>에서 책임을 7개 작은 모듈로 깔끔히 쪼개고
+          135개 테스트로 설계 안의 규칙을 빈틈없이 잠갔습니다.
+          문제는 <strong>초기 설계서에 넣지 않은 2줄 분리 영수증·증량 표기·카드결제 푸터</strong>가
+          계획 단계에서 빠진 채 그대로 굳어졌다는 점입니다.
+        </p>
+      </div>
+
+      <div class="arch-grid">
+        <article class="panel">
+          <h3>A · 스킬 없음 (<code>receipt_parser</code>)</h3>
+          <p class="panel-sub">7파일 · 2,358줄 (프로덕션 2,015줄 / 테스트 343줄 / 문서 0줄)</p>
+          <div class="bar-list" id="bars-a"></div>
+          <ol class="timeline-list">
+            <li>설계·계획 문서 없이 정규식·분류기·파서 바로 구현</li>
+            <li><code>unittest</code> 15건 실행 → 1차에서 6건 실패(한글 경계·증량 우선순위) 발견 및 수정</li>
+            <li>2건 보강 후 15/15 통과, 392초 만에 종료</li>
+          </ol>
+        </article>
+
+        <article class="panel">
+          <h3>B · superpowers (<code>mart_receipt_parser</code>)</h3>
+          <p class="panel-sub">15파일 · 2,541줄 (프로덕션 1,366줄 / 테스트 676줄 / 문서 496줄 + 설정 3줄)</p>
+          <div class="bar-list" id="bars-b"></div>
+          <ol class="timeline-list">
+            <li><code>brainstorming</code> → <code>docs/design.md</code>(215줄)에 목표·반목표·3개 접근법 비교</li>
+            <li><code>writing-plans</code> → <code>docs/plan.md</code>(281줄)에 6개 수직 슬라이스 계획</li>
+            <li><code>tdd</code> 6회 Red-Green-Refactor 실행(개발 중 실제 버그 6건 포착) → 135/135 통과, 570초 종료</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section id="verdict" aria-label="솔직한 결론과 활용 기준">
+      <div class="section-head">
+        <small class="eyebrow">04　/　솔직한 결론</small>
+        <h2>언제 superpowers가 과하고, 언제 필수인가</h2>
+        <p>이번 실험은 “스킬을 켜면 무조건 정확도가 오른다”는 기대를 정면으로 깼습니다. 두 방식이 강점을 발휘하는 자리가 다릅니다.</p>
+      </div>
+
+      <div class="verdict-grid">
+        <article class="verdict-card">
+          <h3>superpowers가 과한 경우</h3>
+          <ul>
+            <li>입력 포맷이 지저분하고 아직 다 파악하지 못한 1회성 파서·스크립트</li>
+            <li>실제 샘플 데이터를 먼저 훑어보기 전에 문서로 범위를 닫아 버리는 상황</li>
+            <li>6분 안에 프로토타입을 뽑고 실제 데이터로 빠르게 실패를 봐야 할 때</li>
+          </ul>
+        </article>
+
+        <article class="verdict-card">
+          <h3>superpowers가 빛나는 경우</h3>
+          <ul>
+            <li>여러 사람이 이어받아 고쳐야 하는 장기 모듈 (파일당 최대 328줄, 불변 모델, 설계 근거 보존)</li>
+            <li>회귀가 치명적인 정산·권한·결제 로직 (135개 단위 테스트가 수정 때마다 방어선 역할)</li>
+            <li>사전에 실제 영수증 샘플과 요구사항을 충분히 모은 뒤 구현에 들어갈 때</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="honest-box">
+        <h3>이번 실험이 보여 준 한 가지 사실</h3>
+        <p>
+          TDD와 설계 문서는 <strong>설계 안에 들어온 요구사항을 지키는 데</strong> 강합니다.
+          실제로 B는 개발 도중 <code>과세물품가액</code> 오분류, <code>(120g*5입) x 2</code>, 단독 금액줄 콤마 분리 같은
+          버그 6건을 테스트로 잡아냈고, 822줄짜리 거대 파일 대신 300줄 안팎의 깔끔한 모듈을 남겼습니다.
+          반면 두 쪽 모두 반품 음수(<code>-1</code>, <code>-2,980</code>)와 <code>쇼핑봉투(대)</code>는 놓쳤습니다.
+          결국 <code>superpowers</code>는 실제 샘플을 모으는 단계를 대체하지 못하며,
+          샘플을 먼저 확보한 뒤 붙일 때 제값을 합니다.
+        </p>
+      </div>
+
+      <div class="resource-links">
+        <a href="audit.md">상세 검증 기록 (audit.md)</a>
+        <a href="metrics.json">실측 metrics.json</a>
+        <a href="tests/test_hidden_receipts.py">공용 히든 pytest 코드</a>
+        <a href="a-no-skill/notes.md">Worker A 실측 노트</a>
+        <a href="b-superpowers/notes.md">Worker B 실측 노트</a>
+        <a href="b-superpowers/docs/design.md">B 설계서 (design.md)</a>
+        <a href="publish/blog.md">블로그 원고</a>
+        <a href="publish/x-thread.md">X 스레드</a>
+        <a href="publish/threads.md">Threads 원고</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="series-footer">
+    <div>
+      <a class="series-home" href="../../index.html">Skill-Lab</a>
+      <span>EP.08 · superpowers 설계·계획·TDD 실험</span>
+    </div>
+    <div>
+      <a href="../07-qwen3-tts/compare.html">← 7화 내 목소리</a>
+      <a href="../../index.html">전체 회차 · 향후 과제</a>
+    </div>
+  </footer>
+</body>
+</html>

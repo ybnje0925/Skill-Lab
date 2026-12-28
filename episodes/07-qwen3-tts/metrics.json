@@ -1,0 +1,130 @@
+{
+  "episode": "EP.07",
+  "title": "Qwen3-TTS 내 목소리 클론",
+  "stage": "stage2_complete",
+  "loudness_target": {
+    "integrated_lufs": -14.0,
+    "true_peak_dbtp": -1.0,
+    "lra": 11.0
+  },
+  "systems": {
+    "edge": {
+      "label": "A · Edge TTS",
+      "engine": "edge-tts",
+      "voice": "ko-KR-InJoonNeural",
+      "rate": "+0%",
+      "pitch": "+0Hz",
+      "status": "ready",
+      "updated_at": "2026-12-27T20:12:20+09:00"
+    },
+    "qwen3": {
+      "label": "B · Qwen3-TTS 1.7B 내 목소리 클론",
+      "provider": "hf",
+      "space_or_endpoint": "Qwen/Qwen3-TTS",
+      "api_name": "/generate_voice_clone",
+      "model_size": "1.7B",
+      "language": "Korean",
+      "use_xvector_only": false,
+      "reference_duration_sec": 6.663,
+      "status": "ready",
+      "updated_at": "2026-12-27T20:25:57+09:00"
+    }
+  },
+  "tracks": {
+    "track1": {
+      "id": "track1",
+      "label": "트랙 1",
+      "category": "블로그·클립 구어체",
+      "text_chars": 127,
+      "edge": {
+        "file": "media/track1-edge.mp3",
+        "voice": "ko-KR-InJoonNeural",
+        "generation_sec": 3.252,
+        "mastering_sec": 1.634,
+        "updated_at": "2026-12-27T20:12:25+09:00",
+        "duration_sec": 22.896,
+        "codec": "mp3",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "bit_rate_bps": 192000,
+        "size_bytes": 550701,
+        "integrated_lufs": -14.46,
+        "true_peak_dbtp": -1.25,
+        "lra_lu": 3.2,
+        "target_lufs": -14.0,
+        "target_tp_dbtp": -1.0
+      },
+      "qwen3": {
+        "file": "media/track1-qwen3.mp3",
+        "provider": "hf",
+        "model_size": "1.7B",
+        "language": "Korean",
+        "use_xvector_only": false,
+        "status_msg": "Voice clone generation completed successfully!",
+        "generation_sec": 29.467,
+        "mastering_sec": 4.048,
+        "updated_at": "2026-12-27T20:30:08+09:00",
+        "duration_sec": 14.434,
+        "codec": "mp3",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "bit_rate_bps": 192000,
+        "size_bytes": 347949,
+        "integrated_lufs": -14.33,
+        "true_peak_dbtp": -1.39,
+        "lra_lu": 1.1,
+        "target_lufs": -14.0,
+        "target_tp_dbtp": -1.0,
+        "tail_padding_sec": 0.45
+      }
+    },
+    "track2": {
+      "id": "track2",
+      "label": "트랙 2",
+      "category": "정보·설명체",
+      "text_chars": 147,
+      "edge": {
+        "file": "media/track2-edge.mp3",
+        "voice": "ko-KR-InJoonNeural",
+        "generation_sec": 3.238,
+        "mastering_sec": 1.616,
+        "updated_at": "2026-12-27T20:12:30+09:00",
+        "duration_sec": 20.448,
+        "codec": "mp3",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "bit_rate_bps": 192000,
+        "size_bytes": 491949,
+        "integrated_lufs": -14.46,
+        "true_peak_dbtp": -1.24,
+        "lra_lu": 3.0,
+        "target_lufs": -14.0,
+        "target_tp_dbtp": -1.0
+      },
+      "qwen3": {
+        "file": "media/track2-qwen3.mp3",
+        "provider": "hf",
+        "model_size": "1.7B",
+        "language": "Korean",
+        "use_xvector_only": false,
+        "status_msg": "Voice clone generation completed successfully!",
+        "generation_sec": 30.048,
+        "mastering_sec": 3.131,
+        "updated_at": "2026-12-27T20:30:11+09:00",
+        "duration_sec": 18.656,
+        "codec": "mp3",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "bit_rate_bps": 192000,
+        "size_bytes": 449325,
+        "integrated_lufs": -14.25,
+        "true_peak_dbtp": -1.4,
+        "lra_lu": 2.6,
+        "target_lufs": -14.0,
+        "target_tp_dbtp": -1.0,
+        "tail_padding_sec": 0.45
+      }
+    }
+  },
+  "updated_at": "2026-12-27T20:30:11+09:00"
+}
