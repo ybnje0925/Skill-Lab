@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Skill-Lab · 전체 회차 &amp; 향후 실험 과제</title>
+<title>Skill-Lab · 전체 회차 &amp; 설치 스킬 · 향후 실험 과제</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="episodes/series.css">
+<script src="installed-skills-data.js" defer></script>
+<script src="installed-skills.js" defer></script>
 <script src="backlog.js" defer></script>
 <style>
 *{box-sizing:border-box}
@@ -15,6 +17,7 @@ h1,h2,h3,p{margin:0}
 h1{font-size:clamp(34px,4vw,56px);letter-spacing:-.07em;line-height:1.25}
 .intro{padding:clamp(30px,5vw,68px) 0 32px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px}
 .intro p{margin-top:12px;font-size:17px;color:#536179}
+.intro-jumps{display:flex;flex-wrap:wrap;gap:10px}
 .intro-jump{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#fff;border:1px solid #d5dce9;font-size:14px;font-weight:700;color:#254bce;text-decoration:none}
 .intro-jump:hover{border-color:#294fe6;background:#f0f4ff}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:56px}
@@ -38,6 +41,72 @@ a:focus-visible,button:focus-visible{outline:3px solid #294fe6;outline-offset:2p
 .ep-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .ep-stat{display:inline-block;padding:4px 10px;border-radius:999px;background:#eef2ff;color:#2145c8;font-size:12.5px;font-weight:700}
 
+/* Installed Skills section */
+.installed-section{padding:44px 0 56px;border-top:1px solid #dce1ea}
+.installed-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:22px}
+.installed-head h2{font-size:clamp(26px,2.8vw,38px);letter-spacing:-.06em;line-height:1.25;margin-top:6px}
+.installed-head p{color:#536179;font-size:15.5px;margin-top:8px;max-width:760px}
+.installed-summary-pills{display:flex;flex-wrap:wrap;gap:8px}
+.installed-summary-pill{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;background:#eef2ff;color:#2145c8;font-size:13px;font-weight:700}
+.installed-summary-pill.subtle{background:#fff;border:1px solid #d5dce9;color:#35415c}
+.installed-toolbar{display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
+.installed-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.installed-tab{border:1px solid #d2d9e6;background:#fff;color:#35415c;padding:8px 14px;border-radius:999px;font:700 13.5px/1.3 inherit;cursor:pointer;transition:background .14s ease,border-color .14s ease,color .14s ease}
+.installed-tab:hover{border-color:#294fe6;color:#294fe6}
+.installed-tab[aria-pressed="true"]{background:#294fe6;border-color:#294fe6;color:#fff}
+.installed-controls-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px}
+.installed-filters-right{display:flex;flex-wrap:wrap;align-items:center;gap:10px;flex:1 1 420px;min-width:0}
+.installed-search-wrap{position:relative;flex:1 1 260px;max-width:440px;min-width:0}
+.installed-search{width:100%;height:40px;padding:0 36px 0 14px;border-radius:10px;border:1px solid #cdd5e3;background:#fff;color:#172035;font:500 14px/1.4 inherit}
+.installed-search::placeholder{color:#7c889e}
+.installed-search:focus{outline:none;border-color:#294fe6;box-shadow:0 0 0 3px rgba(41,79,230,.14)}
+.installed-search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#eef1f7;color:#4a5670;width:24px;height:24px;border-radius:999px;font:700 14px/1 sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.installed-search-clear:hover{background:#dce3f0;color:#172035}
+.installed-search-clear[hidden]{display:none}
+.untested-toggle{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;border:1px solid #cdd5e3;background:#fff;color:#35415c;font:700 13.5px/1 inherit;cursor:pointer;white-space:nowrap;transition:background .14s ease,border-color .14s ease,color .14s ease}
+.untested-toggle:hover{border-color:#294fe6;color:#294fe6}
+.untested-toggle .toggle-dot{width:16px;height:16px;border-radius:5px;border:1.5px solid #9aa6be;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;line-height:1;color:transparent;transition:background .14s ease,border-color .14s ease}
+.untested-toggle[aria-pressed="true"]{background:#eef2ff;border-color:#294fe6;color:#1f43c8}
+.untested-toggle[aria-pressed="true"] .toggle-dot{background:#294fe6;border-color:#294fe6;color:#fff}
+.installed-status{font-size:13.5px;font-weight:700;color:#536179}
+.installed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.skill-card{display:flex;flex-direction:column;gap:10px;padding:18px 20px;background:#fff;border:1px solid #dce1ea;border-radius:16px;min-width:0}
+.skill-card:hover,.skill-card:focus-within{border-color:#294fe6}
+.skill-card-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.skill-card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.skill-cat{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:#f0f3f9;color:#33415c;font-size:12px;font-weight:700}
+.skill-pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700}
+.skill-pill-api{background:#fff3e0;color:#9a5200}
+.skill-pill-custom{background:#f3ebff;color:#5b28b6}
+.skill-status{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+.skill-status-done{background:#294fe6;color:#fff}
+.skill-status-done:hover{background:#1c3ebf;text-decoration:none}
+.skill-status-ready{background:#e7f6ee;color:#116b3d}
+.skill-name{font:700 16.5px/1.35 Consolas,"Pretendard","Malgun Gothic",monospace;color:#172035;letter-spacing:-.02em;overflow-wrap:anywhere;word-break:break-word}
+.skill-desc{font-size:14px;color:#414d66;line-height:1.6}
+.installed-empty{padding:36px 20px;text-align:center;background:#fff;border:1px dashed #c8d1e2;border-radius:16px;color:#536179}
+.installed-empty p{font-size:15px;margin-bottom:14px}
+.installed-empty button{border:1px solid #294fe6;background:#294fe6;color:#fff;padding:9px 16px;border-radius:10px;font:700 13.5px/1.2 inherit;cursor:pointer}
+.installed-empty button:hover{background:#1c3ebf}
+.installed-empty[hidden]{display:none}
+.installed-all{margin-top:24px;background:#fff;border:1px solid #dce1ea;border-radius:16px;overflow:hidden}
+.installed-all summary{list-style:none;cursor:pointer;padding:16px 20px;font-weight:700;font-size:15px;color:#172035;display:flex;align-items:center;justify-content:space-between;gap:12px;user-select:none}
+.installed-all summary::-webkit-details-marker{display:none}
+.installed-all summary::after{content:"펼치기 ▾";font-size:13px;font-weight:700;color:#254bce;flex-shrink:0}
+.installed-all[open] summary{border-bottom:1px solid #e7ebf3;background:#f8faff}
+.installed-all[open] summary::after{content:"접기 ▴"}
+.installed-all-body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:18px}
+.dir-group-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13.5px;color:#172035}
+.dir-group-head span{font-size:12px;font-weight:700;color:#5a6680;background:#f0f3f9;padding:2px 8px;border-radius:999px}
+.dir-chips{display:flex;flex-wrap:wrap;gap:6px}
+.dir-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:8px;background:#f5f7fb;border:1px solid #e1e6f0;color:#33415c;font:600 12.5px/1.3 Consolas,monospace;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.dir-chip-tested{background:#eef2ff;border-color:#c7d4ff;color:#1f43c8}
+.dir-chip-tested:hover{background:#294fe6;border-color:#294fe6;color:#fff}
+.dir-chip-tested em,.dir-chip-custom em{font-style:normal;font:700 10.5px/1 "Pretendard","Malgun Gothic",sans-serif;padding:2px 5px;border-radius:999px;background:rgba(37,75,206,.12)}
+.dir-chip-tested:hover em{background:rgba(255,255,255,.22);color:#fff}
+.dir-chip-custom{background:#f5f0ff;border-color:#dac9ff;color:#5b28b6}
+.dir-empty{color:#536179;font-size:14px}
+
 /* Backlog section */
 .backlog-section{padding:44px 0 72px;border-top:1px solid #dce1ea}
 .backlog-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:22px}
@@ -54,11 +123,15 @@ a:focus-visible,button:focus-visible{outline:3px solid #294fe6;outline-offset:2p
 .backlog-card:hover{border-color:#294fe6}
 .backlog-card[hidden]{display:none}
 .backlog-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.backlog-badges{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .backlog-cat{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:#f0f3f9;color:#33415c;font-size:12.5px;font-weight:700}
 .backlog-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#eef2ff;color:#2145c8}
 .backlog-badge.new{background:#e7f6ee;color:#116b3d}
 .backlog-badge.planned{background:#fff3e0;color:#9a5200}
 .backlog-badge.finale{background:#f3ebff;color:#5b28b6}
+.backlog-install{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid transparent}
+.backlog-install.installed{background:#e7f6ee;border-color:#bfe8d1;color:#116b3d}
+.backlog-install.not-installed{background:#f3f5f9;border-color:#d8dfe9;color:#525f7a}
 .backlog-card h3{font-size:20px;letter-spacing:-.045em;line-height:1.3}
 .backlog-source{font:600 12.5px Consolas,monospace;color:#5a6680}
 .backlog-desc{font-size:14.5px;color:#39445c;line-height:1.6}
@@ -78,9 +151,15 @@ a:focus-visible,button:focus-visible{outline:3px solid #294fe6;outline-offset:2p
   .featured .links{margin-inline:calc(50% + var(--inset)) var(--inset);padding-inline:0}
 }
 @media(max-width:850px){
-  .grid,.backlog-grid{grid-template-columns:1fr;max-width:570px;margin-inline:auto}
-  .intro,.backlog-head,.backlog-controls{max-width:570px;margin-inline:auto}
-  .text,.backlog-card{padding:18px 20px}
+  .grid,.backlog-grid,.installed-grid{grid-template-columns:1fr;max-width:570px;margin-inline:auto}
+  .intro,.backlog-head,.backlog-controls,.installed-head,.installed-toolbar,.installed-empty,.installed-all{max-width:570px;margin-inline:auto}
+  .text,.backlog-card,.skill-card{padding:18px 18px}
+  .installed-controls-row{flex-direction:column;align-items:stretch;gap:10px}
+  .installed-filters-right{flex:none;width:100%}
+  .installed-search-wrap{max-width:none;flex:1 1 100%;width:100%}
+  .untested-toggle{width:fit-content}
+  .installed-all summary{padding:14px 16px;font-size:14px}
+  .installed-all-body{padding:14px 16px 18px}
 }
 </style>
 </head>
@@ -90,6 +169,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #294fe6;outline-offset:2p
     <a class="series-home" href="index.html">Skill-Lab</a>
     <nav class="series-local" aria-label="메인 섹션 이동">
       <a href="#completed">완료 8편</a>
+      <a href="#installed">설치 스킬</a>
       <a href="#backlog">향후 과제 10종</a>
       <a href="SERIES_PLAN.md">기획안</a>
     </nav>
@@ -101,7 +181,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #294fe6;outline-offset:2p
     <h1>스킬 하나 켰을 뿐인데</h1>
     <p>같은 요청을 두고 스킬에 따라 달라진 결과를 실측 수치와 화면으로 비교합니다.</p>
   </div>
-  <a class="intro-jump" href="#backlog">향후 실험 과제 10종 보기 ↓</a>
+  <div class="intro-jumps">
+    <a class="intro-jump" href="#installed">설치 스킬 40선 ↓</a>
+    <a class="intro-jump" href="#backlog">향후 과제 10종 ↓</a>
+  </div>
 </div>
 
 <section id="completed" aria-label="완료된 에피소드">
@@ -198,12 +281,55 @@ a:focus-visible,button:focus-visible{outline:3px solid #294fe6;outline-offset:2p
 </div>
 </section>
 
+<section class="installed-section" id="installed" aria-label="현재 설치된 주요 스킬">
+  <div class="installed-head">
+    <div>
+      <span class="section-eyebrow">INSTALLED SKILLS · 194 TOTAL · 40 CURATED</span>
+      <h2>현재 설치된 주요 스킬</h2>
+      <p>총 194개 설치됨(중복 제거 기준) · 실전 활용도가 높은 주요 스킬 40선을 카테고리별로 정리했습니다. 이미 실험한 스킬은 완료 회차 비교 페이지로 바로 이동합니다.</p>
+    </div>
+    <div class="installed-summary-pills" aria-label="설치 스킬 집계 요약">
+      <span class="installed-summary-pill">총 194개 설치됨</span>
+      <span class="installed-summary-pill subtle">주요 스킬 40선 · 프로젝트 커스텀 1개 포함</span>
+    </div>
+  </div>
+
+  <div class="installed-toolbar">
+    <div class="installed-tabs" id="installed-tabs" role="group" aria-label="설치 스킬 카테고리 필터"></div>
+    <div class="installed-controls-row">
+      <div class="installed-filters-right">
+        <div class="installed-search-wrap">
+          <input type="search" id="installed-search" class="installed-search" placeholder="스킬명(영문) 또는 한국어 키워드 검색..." aria-label="설치 스킬 검색" autocomplete="off">
+          <button type="button" id="installed-search-clear" class="installed-search-clear" aria-label="검색어 지우기" hidden>×</button>
+        </div>
+        <button type="button" id="installed-untested-toggle" class="untested-toggle" aria-pressed="false">
+          <span class="toggle-dot" aria-hidden="true">✓</span>
+          <span>미실험만 보기</span>
+        </button>
+      </div>
+      <span class="installed-status" id="installed-status">주요 스킬 40개 표시 중 (전체 설치 194개)</span>
+    </div>
+  </div>
+
+  <div class="installed-grid" id="installed-grid"></div>
+
+  <div class="installed-empty" id="installed-empty" hidden>
+    <p>조건에 맞는 주요 스킬이 없습니다. 아래 전체 194개 목록에서 찾거나 필터를 초기화해 보세요.</p>
+    <button type="button" id="installed-empty-reset">필터 초기화</button>
+  </div>
+
+  <details class="installed-all" id="installed-all-details">
+    <summary id="installed-all-summary">설치된 전체 194개 스킬 이름 보기</summary>
+    <div class="installed-all-body" id="installed-all-body"></div>
+  </details>
+</section>
+
 <section class="backlog-section" id="backlog" aria-label="향후 실험 과제 Backlog">
   <div class="backlog-head">
     <div>
       <span class="section-eyebrow">UPCOMING BACKLOG · 10 CANDIDATES</span>
       <h2>향후 실험 과제</h2>
-      <p>다음 회차로 검증할 스킬 후보 10종입니다. 신규 외부 스킬은 아직 설치하지 않고 공식 저장소와 실험 주제를 먼저 정리해 두었습니다.</p>
+      <p>다음 회차로 검증할 스킬 후보 10종입니다. 이미 설치된 6종과 미설치 외부 후보 4종을 한눈에 구분해 공식 저장소와 실험 주제를 정리해 두었습니다.</p>
     </div>
   </div>
 
@@ -222,7 +348,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #294fe6;outline-offset:2p
     <article class="backlog-card" data-category="디자인·UI">
       <div class="backlog-top">
         <span class="backlog-cat">디자인·UI</span>
-        <span class="backlog-badge new">후보 · 신규 추가</span>
+        <div class="backlog-badges">
+          <span class="backlog-install not-installed">미설치 후보</span>
+          <span class="backlog-badge new">후보 · 신규 추가</span>
+        </div>
       </div>
       <h3>taste</h3>
       <div class="backlog-source">Leonxlnx/taste-skill · design-taste-frontend</div>
@@ -239,7 +368,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #294fe6;outline-offset:2p
     <article class="backlog-card" data-category="영상·미디어">
       <div class="backlog-top">
         <span class="backlog-cat">영상·미디어</span>
-        <span class="backlog-badge new">후보 · 신규 추가</span>
+        <div class="backlog-badges">
+          <span class="backlog-install not-installed">미설치 후보</span>
+          <span class="backlog-badge new">후보 · 신규 추가</span>
+        </div>
       </div>
       <h3>하이핏 (Hypit)</h3>
       <div class="backlog-source">hypit-ai/hypit</div>
@@ -256,7 +388,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #294fe6;outline-offset:2p
     <article class="backlog-card" data-category="코딩·아키텍처">
       <div class="backlog-top">
         <span class="backlog-cat">코딩·아키텍처</span>
-        <span class="backlog-badge new">후보 · 신규 추가</span>
+        <div class="backlog-badges">
+          <span class="backlog-install not-installed">미설치 후보</span>
+          <span class="backlog-badge new">후보 · 신규 추가</span>
+        </div>
       </div>
       <h3>포니테일 (ponytail)</h3>
       <div class="backlog-source">DietrichGebert/ponytail</div>
@@ -273,7 +408,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #294fe6;outline-offset:2p
     <article class="backlog-card" data-category="문서·자동화">
       <div class="backlog-top">
         <span class="backlog-cat">문서·자동화 / 메타</span>
-        <span class="backlog-badge finale">피날레 예정</span>
+        <div class="backlog-badges">
+          <span class="backlog-install installed">설치됨</span>
+          <span class="backlog-badge finale">피날레 예정</span>
+        </div>
       </div>
       <h3>skill-creator</h3>
       <div class="backlog-source">Anthropic 공식 · anthropics/skills</div>
@@ -290,7 +428,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #294fe6;outline-offset:2p
     <article class="backlog-card" data-category="코딩·아키텍처">
       <div class="backlog-top">
         <span class="backlog-cat">코딩·아키텍처 / 검증</span>
-        <span class="backlog-badge planned">예정</span>
+        <div class="backlog-badges">
+          <span class="backlog-install not-installed">미설치 후보</span>
+          <span class="backlog-badge planned">예정</span>
+        </div>
       </div>
       <h3>verify</h3>
       <div class="backlog-source">보리스 처니 방식 · 사전 조사 완료</div>
@@ -307,7 +448,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #294fe6;outline-offset:2p
     <article class="backlog-card" data-category="영상·미디어">
       <div class="backlog-top">
         <span class="backlog-cat">영상·미디어</span>
-        <span class="backlog-badge">후보</span>
+        <div class="backlog-badges">
+          <span class="backlog-install installed">설치됨</span>
+          <span class="backlog-badge">후보</span>
+        </div>
       </div>
       <h3>remotion-best-practices</h3>
       <div class="backlog-source">remotion-dev/skills</div>
@@ -324,7 +468,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #294fe6;outline-offset:2p
     <article class="backlog-card" data-category="디자인·UI">
       <div class="backlog-top">
         <span class="backlog-cat">디자인·UI / 프론트엔드</span>
-        <span class="backlog-badge">후보</span>
+        <div class="backlog-badges">
+          <span class="backlog-install installed">설치됨</span>
+          <span class="backlog-badge">후보</span>
+        </div>
       </div>
       <h3>vercel-react-best-practices</h3>
       <div class="backlog-source">vercel-labs/agent-skills</div>
@@ -341,7 +488,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #294fe6;outline-offset:2p
     <article class="backlog-card" data-category="문서·자동화">
       <div class="backlog-top">
         <span class="backlog-cat">문서·자동화</span>
-        <span class="backlog-badge">후보</span>
+        <div class="backlog-badges">
+          <span class="backlog-install installed">설치됨</span>
+          <span class="backlog-badge">후보</span>
+        </div>
       </div>
       <h3>xlsx / pptx / pdf</h3>
       <div class="backlog-source">Anthropic 공식 · anthropics/skills (오피스 문서 자동화)</div>
@@ -358,7 +508,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #294fe6;outline-offset:2p
     <article class="backlog-card" data-category="코딩·아키텍처">
       <div class="backlog-top">
         <span class="backlog-cat">코딩·아키텍처 / 검증</span>
-        <span class="backlog-badge">후보</span>
+        <div class="backlog-badges">
+          <span class="backlog-install installed">설치됨</span>
+          <span class="backlog-badge">후보</span>
+        </div>
       </div>
       <h3>diagnosing-bugs / code-review</h3>
       <div class="backlog-source">mattpocock/skills</div>
@@ -375,7 +528,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #294fe6;outline-offset:2p
     <article class="backlog-card" data-category="코딩·아키텍처">
       <div class="backlog-top">
         <span class="backlog-cat">코딩·아키텍처</span>
-        <span class="backlog-badge">후보</span>
+        <div class="backlog-badges">
+          <span class="backlog-install installed">설치됨</span>
+          <span class="backlog-badge">후보</span>
+        </div>
       </div>
       <h3>domain-modeling / codebase-design</h3>
       <div class="backlog-source">mattpocock/skills</div>

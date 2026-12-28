@@ -49,22 +49,37 @@ episodes/<NN>-<slug>/
 
 ---
 
+## 2-1. 현재 설치된 스킬 현황 (Installed Skills · 총 194개)
+
+> 루트 `index.html`의 **현재 설치된 주요 스킬** 섹션과 동기화됩니다. 중복 제거 기준 총 **194개**(공용 설치 스킬 193개 + 프로젝트 커스텀 스킬 1개 `qwen3-voice-clone`) 중 실전 활용도가 높은 **주요 스킬 40선**을 5개 카테고리로 큐레이션하고, 나머지 스킬 이름도 접이식 전체 목록으로 제공합니다.
+
+| 카테고리 | 큐레이션 주요 스킬 | 전체 설치 수 | 완료 회차 연계 |
+|---|---:|---:|---|
+| **디자인·UI** | 10개 | 30개 | EP.01 (`frontend-design`, `ui-ux-pro-max`), EP.02 (`slides`, `frontend-slides`) |
+| **기획·개발** | 8개 | 39개 | EP.03 (`grill-me`), EP.08 (`brainstorming`, `writing-plans`, `tdd`, `verification-before-completion`) |
+| **글·문서** | 7개 | 15개 | EP.04 (`humanizer`, `im-not-ai`) |
+| **영상·음성** | 9개 | 86개 | EP.06 (`hyperframes`, `hyperframes-registry`), EP.07 (`qwen3-voice-clone` · 커스텀) |
+| **자동화·메타** | 6개 | 24개 | EP.05 (`agent-browser`) |
+| **합계** | **40개** | **194개** | **8편 완료 · 미실험 주요 스킬 31개** |
+
+---
+
 ## 3. 향후 실험 과제 (Upcoming Backlog · 10종)
 
-> 아래 10개 과제는 루트 `index.html`의 **향후 실험 과제** 섹션과 100% 동기화됩니다. 신규 후보(`taste`, `Hypit`, `ponytail`)는 로컬에 설치하지 않고 공식 출처와 실험 주제를 먼저 등록했습니다.
+> 아래 10개 과제는 루트 `index.html`의 **향후 실험 과제** 섹션과 100% 동기화됩니다. 이미 설치된 스킬 6종(`설치됨`)과 아직 설치하지 않은 외부 후보 4종(`미설치 후보`: `taste`, `Hypit`, `ponytail`, `verify`)을 구분해 관리합니다.
 
-| # | 스킬 / 도구 | 공식 출처 | 카테고리 | 상태 | 핵심 포인트 & 예상 실험 주제 |
-|---:|---|---|---|---|---|
-| 1 | **`taste`** (`design-taste-frontend`) | `Leonxlnx/taste-skill` | 디자인·UI | 후보 · 신규 추가 | AI 슬롭(뻔한 보라 그라디언트·획일적 카드)을 걷어내는 디자인 감각 규칙 + 실제 브라우저 시각 검수 루프. 랜딩페이지 3파전(없음 vs `taste` vs `frontend-design`). |
-| 2 | **하이핏 (`Hypit`)** | `hypit-ai/hypit` | 영상·미디어 | 후보 · 신규 추가 | 바이럴 영상 스타일 복제 및 워드 앵커(`.svml`) 기반 Video-as-Code 에이전트 스킬. 15초 숏폼 싱크·수정 속도 비교. |
-| 3 | **포니테일 (`ponytail`)** | `DietrichGebert/ponytail` | 코딩·아키텍처 | 후보 · 신규 추가 | “게으른 시니어 개발자” 철학으로 과잉 구현·불필요한 추상화·토큰 낭비를 줄이는 미니멀 코딩 스킬(`full`/`lite`/`ultra`, `/ponytail-review`). EP.08 영수증 파서 리매치(`superpowers` vs `ponytail`). |
-| 4 | **`skill-creator`** | Anthropic 공식 (`anthropics/skills`) | 문서·자동화 / 메타 | 피날레 예정 | 나만의 커스텀 스킬 설계·제작·eval 벤치마크 검증. 내 블로그 문체·검수 스킬 제작 및 Before/After 비교. |
-| 5 | **`verify`** | 보리스 처니 방식 ([사전 조사](episodes/07-verify/RESEARCH.md)) | 코딩·아키텍처 / 검증 | 예정 | 프로젝트별 실제 실행·자가 검증 루프 스킬(조사 완료). 소스 검토 vs 프로젝트별 실행 검증 버그 포착률 비교. |
-| 6 | **`remotion-best-practices`** | `remotion-dev/skills` | 영상·미디어 | 후보 | React/TSX 코드 기반 영상 제작, EP.06 HyperFrames와 15초 모션 포스터 리매치 후보. |
-| 7 | **`vercel-react-best-practices`** | `vercel-labs/agent-skills` | 디자인·UI / 프론트엔드 | 후보 | React·Next.js 워터폴 제거·번들·렌더 성능 최적화 실측 비교. |
-| 8 | **`xlsx` / `pptx` / `pdf`** | Anthropic 공식 (`anthropics/skills`) | 문서·자동화 | 후보 | 수식 오류 0건 엑셀 재무모델·발표자료·PDF 자동 생성 및 수식/레이아웃 검수 비교. |
-| 9 | **`diagnosing-bugs` / `code-review`** | `mattpocock/skills` | 코딩·아키텍처 / 검증 | 후보 | 추측 대신 재현·로그 기반 근본 원인 디버깅 & PR 양축(표준+스펙) 코드 리뷰 결함 탐지율 비교. |
-| 10 | **`domain-modeling` / `codebase-design`** | `mattpocock/skills` | 코딩·아키텍처 | 후보 | 용어집(`GLOSSARY.md`)·ADR 기반 도메인 경계 및 깊은 모듈 설계의 요구사항 변경 내성 비교. |
+| # | 스킬 / 도구 | 공식 출처 | 카테고리 | 설치 여부 | 상태 | 핵심 포인트 & 예상 실험 주제 |
+|---:|---|---|---|---|---|---|
+| 1 | **`taste`** (`design-taste-frontend`) | `Leonxlnx/taste-skill` | 디자인·UI | 미설치 후보 | 후보 · 신규 추가 | AI 슬롭(뻔한 보라 그라디언트·획일적 카드)을 걷어내는 디자인 감각 규칙 + 실제 브라우저 시각 검수 루프. 랜딩페이지 3파전(없음 vs `taste` vs `frontend-design`). |
+| 2 | **하이핏 (`Hypit`)** | `hypit-ai/hypit` | 영상·미디어 | 미설치 후보 | 후보 · 신규 추가 | 바이럴 영상 스타일 복제 및 워드 앵커(`.svml`) 기반 Video-as-Code 에이전트 스킬. 15초 숏폼 싱크·수정 속도 비교. |
+| 3 | **포니테일 (`ponytail`)** | `DietrichGebert/ponytail` | 코딩·아키텍처 | 미설치 후보 | 후보 · 신규 추가 | “게으른 시니어 개발자” 철학으로 과잉 구현·불필요한 추상화·토큰 낭비를 줄이는 미니멀 코딩 스킬(`full`/`lite`/`ultra`, `/ponytail-review`). EP.08 영수증 파서 리매치(`superpowers` vs `ponytail`). |
+| 4 | **`skill-creator`** | Anthropic 공식 (`anthropics/skills`) | 문서·자동화 / 메타 | 설치됨 | 피날레 예정 | 나만의 커스텀 스킬 설계·제작·eval 벤치마크 검증. 내 블로그 문체·검수 스킬 제작 및 Before/After 비교. |
+| 5 | **`verify`** | 보리스 처니 방식 ([사전 조사](episodes/07-verify/RESEARCH.md)) | 코딩·아키텍처 / 검증 | 미설치 후보 | 예정 | 프로젝트별 실제 실행·자가 검증 루프 스킬(조사 완료). 소스 검토 vs 프로젝트별 실행 검증 버그 포착률 비교. |
+| 6 | **`remotion-best-practices`** | `remotion-dev/skills` | 영상·미디어 | 설치됨 | 후보 | React/TSX 코드 기반 영상 제작, EP.06 HyperFrames와 15초 모션 포스터 리매치 후보. |
+| 7 | **`vercel-react-best-practices`** | `vercel-labs/agent-skills` | 디자인·UI / 프론트엔드 | 설치됨 | 후보 | React·Next.js 워터폴 제거·번들·렌더 성능 최적화 실측 비교. |
+| 8 | **`xlsx` / `pptx` / `pdf`** | Anthropic 공식 (`anthropics/skills`) | 문서·자동화 | 설치됨 | 후보 | 수식 오류 0건 엑셀 재무모델·발표자료·PDF 자동 생성 및 수식/레이아웃 검수 비교. |
+| 9 | **`diagnosing-bugs` / `code-review`** | `mattpocock/skills` | 코딩·아키텍처 / 검증 | 설치됨 | 후보 | 추측 대신 재현·로그 기반 근본 원인 디버깅 & PR 양축(표준+스펙) 코드 리뷰 결함 탐지율 비교. |
+| 10 | **`domain-modeling` / `codebase-design`** | `mattpocock/skills` | 코딩·아키텍처 | 설치됨 | 후보 | 용어집(`GLOSSARY.md`)·ADR 기반 도메인 경계 및 깊은 모듈 설계의 요구사항 변경 내성 비교. |
 
 ---
 
